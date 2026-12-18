@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b35">
+  <meta name="description" content="MoneyHero – dein lokaler Einkaufs- und Sparassistent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>MoneyHero</title>
+  <style>
+    :root{--forest:#173b35;--forest2:#24564a;--mint:#c9f1d8;--bg:#f3f7f4;--ink:#172522;--muted:#71817a;--line:#e4ebe6;--white:#fff;--gold:#e8b95d}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:90px}
+    header{background:var(--bg);padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+    .brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:var(--forest);display:grid;place-items:center;color:var(--mint);font-size:25px;font-weight:900;box-shadow:0 5px 14px #173b3525}
+    h1{font-size:21px;margin:0;color:var(--forest);letter-spacing:-.5px}.tag{font-size:11px;color:var(--muted)}
+    .privacy{font-size:10px;color:var(--forest);background:#e2f2e8;padding:7px 10px;border-radius:20px;font-weight:700}
+    main{max-width:680px;margin:auto;padding:8px 16px 24px}.screen{display:none}.screen.active{display:block}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:1px;color:#c9f1d8;text-transform:uppercase}
+    .hero{background:linear-gradient(135deg,#173b35,#285d4f);color:white;padding:22px;border-radius:24px;box-shadow:0 12px 25px #173b3520}
+    .hero .amount{font-size:34px;font-weight:850;margin:8px 0 2px;letter-spacing:-1px}.hero small{color:#d2e7dc}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}.tile,.panel,.item{background:white;border:1px solid var(--line);border-radius:18px;padding:15px}
+    .tile strong{display:block;font-size:23px;color:var(--forest)}.tile span{font-size:11px;color:var(--muted)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+    .tip{background:#e8f4ec;border:1px solid #d5e9db;padding:14px;border-radius:17px;font-size:13px;line-height:1.45}
+    .btn{border:0;border-radius:14px;background:var(--forest);color:white;font-weight:750;padding:13px 16px;font-size:14px;cursor:pointer}.btn.secondary{background:#e6f2e9;color:var(--forest)}.btn.full{width:100%}
+    .list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}.item b{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.price{font-weight:800;color:var(--forest);white-space:nowrap}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10}
+    nav button{border:0;background:transparent;color:#7a8982;font-size:10px;font-weight:700;display:grid;gap:3px;justify-items:center;min-width:55px}nav button span{font-size:20px}nav button.active{color:var(--forest)}
+    label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}input,select{width:100%;border:1px solid #dce5df;border-radius:12px;padding:12px;background:white;font:inherit;color:var(--ink)}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bar{height:8px;background:#edf2ee;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:#4f9879;border-radius:9px}
+    .empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+    .fab{position:fixed;right:18px;bottom:82px;width:58px;height:58px;border:0;border-radius:20px;background:var(--gold);color:#24372f;font-size:27px;font-weight:900;box-shadow:0 8px 20px #0002;z-index:8}
+    .hidden{display:none!important}.hint{font-size:11px;color:var(--muted);line-height:1.45}
+    @media(min-width:650px){main{padding-top:18px}.hero{padding:28px}.hero .amount{font-size:42px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">€</div><div><h1>MoneyHero</h1><div class="tag">Shop smart. Save more.</div></div></div>
+  <div class="privacy">● NUR AUF DIESEM GERÄT</div>
+</header>
+<main>
+  <section id="home" class="screen active">
+    <div class="hero"><div class="eyebrow">Dein Finanzüberblick</div><div class="amount" id="monthTotal">0,00 €</div><small>Ausgaben im aktuellen Monat</small></div>
+    <div class="stats">
+      <div class="tile"><strong id="receiptCount">0</strong><span>Erfasste Artikel</span></div>
+      <div class="tile"><strong id="categoryCount">0</strong><span>Kategorien</span></div>
+    </div>
+    <div class="tip" id="insight">💡 Starte mit deinem ersten Einkauf. MoneyHero sammelt deine Daten lokal und erstellt mit der Zeit aussagekräftige Vergleiche.</div>
+    <div class="section-head"><h2>Letzte Einkäufe</h2><button class="btn secondary" onclick="showScreen('receipts')">Alle ansehen</button></div>
+    <div id="recent" class="list"><div class="empty">Noch keine Einkäufe erfasst.</div></div>
+  </section>
+
+  <section id="receipts" class="screen">
+    <div class="section-head"><h2>Deine Einkäufe</h2><span class="muted" id="receiptTotal">0 Artikel</span></div>
+    <div class="panel">
+      <h3 style="margin:0 0 4px">Artikel manuell erfassen</h3>
+      <div class="hint">Der Beleg-Scan kommt als nächster Entwicklungsschritt. Bis dahin kannst du Positionen schon erfassen.</div>
+      <form id="itemForm">
+        <label>Produktname</label><input id="productName" placeholder="z. B. Milch 1,5 %" required>
+        <div class="formgrid">
+          <div><label>Preis (€)</label><input id="productPrice" type="number" step="0.01" min="0.01" placeholder="1,09" required></div>
+          <div><label>Kategorie</label><select id="productCategory"><option>Lebensmittel</option><option>Getränke</option><option>Drogerie</option><option>Tierbedarf</option><option>Haushalt</option><option>Kleidung</option><option>Sonstiges</option></select></div>
+        </div>
+        <div class="formgrid">
+          <div><label>Menge</label><input id="productQty" type="number" min="0.01" step="0.01" value="1"></div>
+          <div><label>Geschäft (optional)</label><input id="productStore" placeholder="z. B. Aldi"></div>
+        </div>
+        <label>Kaufdatum</label><input id="productDate" type="date" required>
+        <button class="btn full" style="margin-top:14px">Artikel speichern</button>
+      </form>
+    </div>
+    <div class="section-head"><h2>Alle Positionen</h2></div><div id="allItems" class="list"></div>
+  </section>
+
+  <section id="categories" class="screen">
+    <div class="section-head"><h2>Kategorien</h2><span class="muted">Gesamter Zeitraum</span></div>
+    <div id="categoryList" class="list"><div class="empty">Noch keine Daten vorhanden.</div></div>
+  </section>
+
+  <section id="analysis" class="screen">
+    <div class="section-head"><h2>Analyse & Sparpotenzial</h2></div>
+    <div class="panel"><div class="muted">Bisher erfasste Ausgaben</div><div style="font-size:30px;font-weight:850;color:var(--forest);margin:5px 0" id="allTimeTotal">0,00 €</div><div class="hint">MoneyHero zeigt erst dann konkrete Sparhinweise, wenn genügend echte Einkaufsdaten vorliegen. Es werden keine Sparbeträge erfunden.</div></div>
+    <div class="section-head"><h2>Monatsvergleich</h2></div><div id="monthlyList" class="list"><div class="empty">Sammle Einkäufe für deinen ersten Vergleich.</div></div>
+    <div class="section-head"><h2>Was kommt als Nächstes?</h2></div>
+    <div class="tip">📊 Preisentwicklung, Verbrauchsprognosen, Vorratsverwaltung und automatische Sparhinweise werden in den nächsten Ausbaustufen ergänzt.</div>
+  </section>
+
+  <section id="settings" class="screen">
+    <div class="section-head"><h2>Einstellungen</h2></div>
+    <div class="panel">
+      <b>Datenschutz</b><p class="hint">Deine Einkaufsdaten werden in diesem Prototyp lokal im Speicher deines Browsers abgelegt. Es gibt keine Konten und keine Cloud-Synchronisierung.</p>
+      <b>Datensicherung</b><p class="hint">Wenn du Browserdaten löschst oder die Website-Daten entfernst, können Einträge verloren gehen. Export/Import wird ergänzt.</p>
+      <button class="btn secondary full" onclick="exportData()">Daten exportieren (JSON)</button>
+      <button class="btn secondary full" style="margin-top:9px" onclick="document.getElementById('importFile').click()">Daten importieren</button>
+      <input id="importFile" class="hidden" type="file" accept="application/json">
+      <button class="btn full" style="margin-top:18px;background:#9c3939" onclick="clearData()">Alle lokalen Daten löschen</button>
+    </div>
+    <p class="hint">MoneyHero · Entwicklungsprototyp 0.1 · Nicht für Steuer- oder Anlageberatung geeignet.</p>
+  </section>
+</main>
+<button class="fab" aria-label="Artikel hinzufügen" onclick="showScreen('receipts')">＋</button>
+<nav>
+  <button class="active" data-screen="home" onclick="showScreen('home')"><span>⌂</span>Start</button>
+  <button data-screen="receipts" onclick="showScreen('receipts')"><span>▤</span>Belege</button>
+  <button data-screen="categories" onclick="showScreen('categories')"><span>▦</span>Kategorien</button>
+  <button data-screen="analysis" onclick="showScreen('analysis')"><span>◷</span>Analyse</button>
+  <button data-screen="settings" onclick="showScreen('settings')"><span>⚙</span>Mehr</button>
+</nav>
+<script>
+const KEY='moneyhero_items_v1';
+let entries=load();
+const fmt=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));document.querySelector('.fab').classList.toggle('hidden',id==='settings')}
+function monthKey(date){return date.slice(0,7)}
+function render(){
+ const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ const month=entries.filter(x=>monthKey(x.date)===ym);
+ const total=month.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById('monthTotal').textContent=fmt(total);
+ document.getElementById('receiptCount').textContent=entries.length;
+ document.getElementById('categoryCount').textContent=new Set(entries.map(x=>x.category)).size;
+ document.getElementById('receiptTotal').textContent=entries.length+' Artikel';
+ document.getElementById('allTimeTotal').textContent=fmt(entries.reduce((s,x)=>s+x.price*x.qty,0));
+ const row=x=>`<div class="item"><div><b>${esc(x.name)}</b><small>${esc(x.category)} · ${esc(x.store||'Kein Geschäft')} · ${x.date} · Menge: ${x.qty}</small></div><div class="price">${fmt(x.price*x.qty)}</div></div>`;
+ document.getElementById('recent').innerHTML=entries.length?entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(row).join(''):'<div class="empty">Noch keine Einkäufe erfasst.</div>';
+ document.getElementById('allItems').innerHTML=entries.length?entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(row).join(''):'<div class="empty">Noch keine Artikel erfasst.</div>';
+ const groups={};entries.forEach(x=>groups[x.category]=(groups[x.category]||0)+x.price*x.qty);
+ const sum=Object.values(groups).reduce((a,b)=>a+b,0);
+ document.getElementById('categoryList').innerHTML=Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="panel"><div style="display:flex;justify-content:space-between"><b>${esc(k)}</b><b>${fmt(v)}</b></div><div class="bar"><i style="width:${sum?100*v/sum:0}%"></i></div><div class="muted">${sum?(100*v/sum).toFixed(1):0}% deiner erfassten Ausgaben</div></div>`).join('')||'<div class="empty">Noch keine Daten vorhanden.</div>';
+ const months={};entries.forEach(x=>months[monthKey(x.date)]=(months[monthKey(x.date)]||0)+x.price*x.qty);
+ document.getElementById('monthlyList').innerHTML=Object.entries(months).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>`<div class="item"><b>${k}</b><span class="price">${fmt(v)}</span></div>`).join('')||'<div class="empty">Sammle Einkäufe für deinen ersten Vergleich.</div>';
+ const insight=document.getElementById('insight');
+ if(entries.length>=5){const top=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0];insight.textContent='📌 Deine bisher größte erfasste Ausgabenkategorie ist '+top[0]+' mit '+fmt(top[1])+'. Das ist eine Auswertung deiner Eingaben, noch keine Aussage darüber, ob du zu viel kaufst.'}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('itemForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('productName').value.trim(),price=Number(document.getElementById('productPrice').value),qty=Number(document.getElementById('productQty').value);
+ if(!name||!(price>0)||!(qty>0))return;
+ entries.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,price,qty,category:document.getElementById('productCategory').value,store:document.getElementById('productStore').value.trim(),date:document.getElementById('productDate').value});
+ e.target.reset();document.getElementById('productQty').value='1';document.getElementById('productDate').value=new Date().toISOString().slice(0,10);save();showScreen('receipts');
+});
+function exportData(){const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moneyhero-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();entries=data;save();alert('Import erfolgreich.')}catch(err){alert('Datei konnte nicht importiert werden.')}e.target.value=''});
+function clearData(){if(confirm('Wirklich alle MoneyHero-Daten auf diesem Gerät löschen?')){entries=[];save()}}
+document.getElementById('productDate').value=new Date().toISOString().slice(0,10);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
