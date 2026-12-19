@@ -1095,5 +1095,269 @@ applyColors();
 })();
 </script>
 
+
+&lt;script&gt;
+(function () {
+  const section = document.getElementById('receipts');
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.style.marginBottom = '14px';
+
+  panel.innerHTML = `
+    &lt;h3 style="margin-top:0"&gt;📸 Beleg scannen&lt;/h3&gt;
+    &lt;p class="hint"&gt;Fotografiere deinen Kassenzettel oder wähle ein Bild aus.&lt;/p&gt;
+    &lt;button type="button" class="btn full" id="mhCamera"&gt;📷 Kamera öffnen&lt;/button&gt;
+    &lt;button type="button" class="btn secondary full" id="mhGallery" style="margin-top:8px"&gt;🖼️ Galerie öffnen&lt;/button&gt;
+    &lt;input type="file" id="mhCamFile" accept="image/*" capture="environment" hidden&gt;
+    &lt;input type="file" id="mhGalFile" accept="image/*" hidden&gt;
+    &lt;p id="mhStatus" class="hint" role="status"&gt;&lt;/p&gt;
+    &lt;div id="mhReview" hidden&gt;
+      &lt;h3&gt;Erkannte Positionen&lt;/h3&gt;
+      &lt;label&gt;Geschäft&lt;/label&gt;
+      &lt;input id="mhStore" placeholder="Geschäft überprüfen"&gt;
+      &lt;label&gt;Einkaufsdatum&lt;/label&gt;
+      &lt;input id="mhDate" type="date"&gt;
+      &lt;div id="mhRows"&gt;&lt;/div&gt;
+      &lt;button type="button" class="btn secondary full" id="mhAdd" style="margin-top:10px"&gt;+ Position hinzufügen&lt;/button&gt;
+      &lt;button type="button" class="btn full" id="mhSave" style="margin-top:10px"&gt;Alle Positionen speichern&lt;/button&gt;
+      &lt;button type="button" class="btn secondary full" id="mhCancel" style="margin-top:8px"&gt;Abbrechen&lt;/button&gt;
+      &lt;details style="margin-top:12px"&gt;
+        &lt;summary&gt;Erkannten Text anzeigen&lt;/summary&gt;
+        &lt;pre id="mhText" style="white-space:pre-wrap;overflow-wrap:anywhere"&gt;&lt;/pre&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  `;
+
+  const heading = section.querySelector('.section-head');
+  heading.after(panel);
+
+  const $ = id => document.getElementById(id);
+  const cats = [
+    'Lebensmittel','Getränke','Drogerie','Tierbedarf',
+    'Haushalt','Kleidung','Sonstiges'
+  ];
+
+  const today = () => {
+    const d = new Date();
+    return d.getFullYear() + '-' +
+      String(d.getMonth()+1).padStart(2,'0') + '-' +
+      String(d.getDate()).padStart(2,'0');
+  };
+
+  function category(name) {
+    const n = name.toLowerCase();
+    if (/hund|katze|tierfutter|tierbedarf|hundefutter|leckerl|whiskas|pedigree|vet.concept/.test(n)) return 'Tierbedarf';
+    if (/wasser|cola|saft|bier|limonade|getränk|eistee|energy|schorle/.test(n)) return 'Getränke';
+    if (/shampoo|seife|dusch|zahnpasta|deo|creme|duschgel|duschbad/.test(n)) return 'Drogerie';
+    if (/waschmittel|spül|reiniger|müllbeutel|küchenrolle|toilettenpapier/.test(n)) return 'Haushalt';
+    if (/shirt|hose|socken|jacke|schuhe|pullover/.test(n)) return 'Kleidung';
+    if (/milch|brot|käse|butter|ei\b|eier|nudel|reis|fleisch|wurst|obst|apfel|äpfel|banane|tomate|joghurt|quark|schokolade|chips|keks|zucker|mehl|pizza|kartoffel|salat|öl\b|süß|nuss|hähnchen|fisch|brötchen|müsli/.test(n)) return 'Lebensmittel';
+    return 'Sonstiges';
+  }
+
+  function addRow(name='', price='', qty=1, cat='Sonstiges') {
+    const row = document.createElement('div');
+    row.className = 'panel mh-scan-row';
+    row.style.marginTop = '10px';
+
+    row.innerHTML = `
+      &lt;label&gt;Produktname&lt;/label&gt;
+      &lt;input class="mh-name" required&gt;
+      &lt;div class="formgrid"&gt;
+        &lt;div&gt;&lt;label&gt;Einzelpreis (€)&lt;/label&gt;
+        &lt;input class="mh-price" type="number" step="0.01" min="0.01"&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label&gt;Menge&lt;/label&gt;
+        &lt;input class="mh-qty" type="number" step="0.01" min="0.01"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;label&gt;Kategorie&lt;/label&gt;
+      &lt;select class="mh-cat"&gt;&lt;/select&gt;
+      &lt;button type="button" class="btn secondary mh-remove" style="margin-top:8px"&gt;Position entfernen&lt;/button&gt;
+    `;
+
+    row.querySelector('.mh-name').value = name;
+    row.querySelector('.mh-price').value = price;
+    row.querySelector('.mh-qty').value = qty;
+
+    const select = row.querySelector('.mh-cat');
+    cats.forEach(c => select.add(new Option(c,c)));
+    select.value = cat;
+    row.querySelector('.mh-remove').onclick = () => row.remove();
+    $('mhRows').appendChild(row);
+  }
+
+  function parseReceipt(raw) {
+    const lines = raw.split(/\n/).map(s => s.trim()).filter(Boolean);
+    const store = lines.slice(0,5).find(s =>
+      /aldi|lidl|rewe|edeka|penny|netto|kaufland|norma|dm\b|rossmann|fressnapf|tegut|globus|mueller/i.test(s)
+    ) || '';
+
+    $('mhStore').value = store;
+    $('mhDate').value = today();
+
+    const dateMatch = raw.match(/\b(\d{2})[./](\d{2})[./](\d{4})\b/);
+    if(dateMatch) {
+      const d = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+      if(!isNaN(Date.parse(d))) $('mhDate').value = d;
+    }
+
+    let count = 0;
+    for(const line of lines) {
+      if(/summe|gesamt|total|gegeben|rückgeld|wechselgeld|barzahlung|kartenzahlung|mwst|ust\b|steuer|rabatt|pfand|visa|mastercard|zahlung|ec.cash|uhr|tel\.|iban/i.test(line)) continue;
+
+      const m = line.match(/^(.*?)\s+(\d{1,5}[,.]\d{2})\s*[A-Z*]?\s*$/);
+      if(!m) continue;
+
+      let name = m[1].trim().replace(/^\d{5,}\s*/, '');
+      const price = Number(m[2].replace(',','.'));
+
+      if(!/[a-zäöüß]/i.test(name) || price <= 0) continue;
+      if(/^\d/.test(name)) continue;
+
+      addRow(name, price.toFixed(2), 1, category(name));
+      count++;
+    }
+
+    if(!count) addRow();
+    return count;
+  }
+
+  let busy = false;
+  let libraryPromise;
+
+  function loadOCR() {
+    if(window.Tesseract) return Promise.resolve();
+    if(libraryPromise) return libraryPromise;
+
+    libraryPromise = new Promise((resolve,reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.onload = resolve;
+      s.onerror = () => {
+        s.remove();
+        libraryPromise = null;
+        reject(new Error('Texterkennung konnte nicht geladen werden.'));
+      };
+      document.head.appendChild(s);
+    });
+
+    return libraryPromise;
+  }
+
+  async function scan(file) {
+    if(!file || busy) return;
+    if(!$('mhReview').hidden &&
+      !confirm('Die bisherige Prüfung verwerfen?')) return;
+
+    busy = true;
+    $('mhCamera').disabled = true;
+    $('mhGallery').disabled = true;
+    $('mhStatus').textContent = 'Texterkennung wird geladen …';
+    let worker;
+
+    try {
+      await loadOCR();
+      worker = await Tesseract.createWorker('deu+eng', 1, {
+        logger: m => {
+          if(m.status === 'recognizing text') {
+            $('mhStatus').textContent =
+              'Beleg wird gelesen: ' + Math.round(m.progress*100) + ' %';
+          } else {
+            $('mhStatus').textContent = 'Erkennung wird vorbereitet …';
+          }
+        }
+      });
+
+      const result = await worker.recognize(file);
+      const raw = result.data.text || '';
+
+      $('mhRows').replaceChildren();
+      $('mhText').textContent = raw;
+      const count = parseReceipt(raw);
+      $('mhReview').hidden = false;
+
+      $('mhStatus').textContent = count
+        ? count + ' mögliche Positionen erkannt. Bitte alles kontrollieren.'
+        : 'Keine sicheren Positionen erkannt. Bitte manuell ergänzen.';
+      $('mhReview').scrollIntoView({behavior:'smooth',block:'start'});
+    } catch(e) {
+      $('mhStatus').textContent =
+        'Scan fehlgeschlagen. Internetverbindung prüfen und erneut versuchen.';
+    } finally {
+      if(worker) await worker.terminate();
+      busy = false;
+      $('mhCamera').disabled = false;
+      $('mhGallery').disabled = false;
+    }
+  }
+
+  $('mhCamera').onclick = () => $('mhCamFile').click();
+  $('mhGallery').onclick = () => $('mhGalFile').click();
+
+  ['mhCamFile','mhGalFile'].forEach(id => {
+    $(id).onchange = e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      scan(f);
+    };
+  });
+
+  $('mhAdd').onclick = () => addRow();
+
+  $('mhCancel').onclick = () => {
+    if(busy) return;
+    $('mhReview').hidden = true;
+    $('mhRows').replaceChildren();
+    $('mhStatus').textContent = 'Scan verworfen.';
+  };
+
+  $('mhSave').onclick = () => {
+    if(busy) return;
+
+    const rows = [...$('mhRows').querySelectorAll('.mh-scan-row')];
+    const date = $('mhDate').value;
+    const store = $('mhStore').value.trim();
+
+    if(!rows.length || !date) {
+      alert('Bitte mindestens eine Position und ein Datum angeben.');
+      return;
+    }
+
+    const batch = [];
+    for(const row of rows) {
+      const name = row.querySelector('.mh-name').value.trim();
+      const price = Number(row.querySelector('.mh-price').value);
+      const qty = Number(row.querySelector('.mh-qty').value);
+      const category = row.querySelector('.mh-cat').value;
+
+      if(!name || !Number.isFinite(price) || price <= 0 ||
+        !Number.isFinite(qty) || qty <= 0) {
+        alert('Bitte alle Positionen vollständig überprüfen.');
+        return;
+      }
+
+      batch.push({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2),
+        name, price, qty, category, store, date, note:''
+      });
+    }
+
+    if(!confirm(batch.length + ' Positionen wirklich speichern?')) return;
+
+    const previous = entries.slice();
+    try {
+      entries.push(...batch);
+      save();
+    } catch(e) {
+      entries = previous;
+      alert('Speichern fehlgeschlagen. Gerätespeicher überprüfen.');
+      return;
+    }
+
+    $('mhReview').hidden = true;
+    $('mhRows').replaceChildren();
+    $('mhStatus').textContent = '✓ ' + batch.length + ' Positionen gespeichert.';
+  };
+})();
+&lt;/script&gt;
 </body>
 </html>
