@@ -1,4 +1,251 @@
-<button class="fab" id="quickAdd" type="button"
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+#scanDialog {
+  width: 94%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+#scanStatus {
+  padding: 12px;
+  white-space: pre-wrap;
+}
+#scanResults .scanItem {
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+</style>
+
+<script>
+(function() {
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.style.marginBottom = "16px";
+
+  panel.innerHTML = `
+    <h2>📸 Belegscanner</h2>
+    <p>Scanne einen Kassenbon oder wähle ein Foto.</p>
+    <button class="btn full" id="startScan">
+      Beleg scannen
+    </button>
+    <input type="file" id="scanFile"
+      accept="image/*" hidden>
+  `;
+
+  document.getElementById("receipts").prepend(panel);
+
+  const dialog = document.createElement("dialog");
+  dialog.id = "scanDialog";
+  dialog.innerHTML = `
+    <h2>Belegerkennung</h2>
+    <div id="scanStatus"></div>
+    <label>Geschäft</label>
+    <input id="scanStore">
+    <label>Kaufdatum</label>
+    <input id="scanDate" type="date">
+    <div id="scanResults"></div>
+    <button class="btn full" id="saveScan">
+      Artikel speichern
+    </button>
+    <button class="btn secondary full"
+      id="closeScan" style="margin-top:10px">
+      Schließen
+    </button>
+  `;
+  document.body.appendChild(dialog);
+
+  const el = id => document.getElementById(id);
+  let busy = false;
+
+  el("startScan").onclick = () => el("scanFile").click();
+
+  el("closeScan").onclick = () => {
+    if (!busy) dialog.close();
+  };
+
+  dialog.addEventListener("cancel", e => {
+    if (busy) e.preventDefault();
+  });
+
+  function categoryFor(name) {
+    const n = name.toLowerCase();
+
+    if (/hund|katze|futter|tier/.test(n))
+      return "Tierbedarf";
+
+    if (/wasser|saft|cola|limonade|bier|getränk/.test(n))
+      return "Getränke";
+
+    if (/seife|shampoo|zahnpasta|deo/.test(n))
+      return "Drogerie";
+
+    if (/reiniger|spül|waschmittel|papier/.test(n))
+      return "Haushalt";
+
+    return "Lebensmittel";
+  }
+
+  el("scanFile").onchange = async function() {
+    const file = this.files[0];
+    this.value = "";
+    if (!file || busy) return;
+
+    busy = true;
+    el("scanResults").replaceChildren();
+    el("saveScan").disabled = true;
+    el("scanStore").value = "";
+    el("scanDate").value = today();
+    el("scanStatus").textContent =
+      "Scanner wird geladen …";
+
+    dialog.showModal();
+    let worker;
+
+    try {
+      if (!window.Tesseract)
+        throw new Error("Scanner konnte nicht geladen werden.");
+
+      worker = await Tesseract.createWorker("deu", 1, {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            el("scanStatus").textContent =
+              "Erkennung: " +
+              Math.round(m.progress * 100) + "%";
+          }
+        }
+      });
+
+      const result = await worker.recognize(file);
+      const text = result.data.text;
+      const lines = text.split("\n")
+        .map(s => s.trim()).filter(Boolean);
+
+      const date = text.match(
+        /\b(\d{2})[./](\d{2})[./](\d{4})\b/
+      );
+
+      if (date) {
+        el("scanDate").value =
+          date[3] + "-" + date[2] + "-" + date[1];
+      }
+
+      el("scanStore").value = lines[0] || "";
+
+      let count = 0;
+
+      for (const line of lines) {
+        if (/summe|gesamt|mwst|gegeben|rückgeld|barzahlung|kartenzahlung|ec-karte|steuer|rabatt|eur\b/i.test(line))
+          continue;
+
+        const match = line.match(
+          /^(.*?)\s+(\d{1,4}[,.]\d{2})\s*[A-Z*]?\s*$/i
+        );
+
+        if (!match) continue;
+
+        const name = match[1].trim();
+        const price = Number(match[2].replace(",", "."));
+
+        if (name.length < 2 || price <= 0) continue;
+
+        const row = document.createElement("div");
+        row.className = "scanItem";
+
+        row.innerHTML = `
+          <label>Produkt</label>
+          <input class="sName">
+          <label>Preis (€)</label>
+          <input class="sPrice" type="number"
+            step="0.01" min="0.01">
+          <label>Menge</label>
+          <input class="sQty" type="number"
+            step="0.01" min="0.01" value="1">
+          <label>Kategorie</label>
+          <select class="sCategory"></select>
+        `;
+
+        row.querySelector(".sName").value = name;
+        row.querySelector(".sPrice").value = price;
+
+        const select = row.querySelector(".sCategory");
+
+        categories.forEach(c => {
+          select.add(new Option(c, c));
+        });
+
+        select.value = categoryFor(name);
+        el("scanResults").appendChild(row);
+        count++;
+      }
+
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Erkannten Text anzeigen";
+
+      const raw = document.createElement("pre");
+      raw.style.whiteSpace = "pre-wrap";
+      raw.textContent = text;
+
+      details.append(summary, raw);
+      el("scanResults").appendChild(details);
+
+      el("scanStatus").textContent = count
+        ? count + " mögliche Artikel erkannt. Bitte überprüfen."
+        : "Keine Artikel erkannt. Bitte ein schärferes Foto versuchen.";
+
+      el("saveScan").disabled = count === 0;
+
+    } catch (error) {
+      el("scanStatus").textContent =
+        "Fehler: " + error.message +
+        "\nBitte Internetverbindung prüfen.";
+    } finally {
+      if (worker) await worker.terminate();
+      busy = false;
+    }
+  };
+
+  el("saveScan").onclick = function() {
+    if (busy) return;
+
+    const rows = el("scanResults")
+      .querySelectorAll(".scanItem");
+
+    const newItems = [];
+
+    for (const row of rows) {
+      const name = row.querySelector(".sName").value.trim();
+      const price = Number(row.querySelector(".sPrice").value);
+      const qty = Number(row.querySelector(".sQty").value);
+
+      if (!name || !Number.isFinite(price) ||
+          !Number.isFinite(qty) || price <= 0 || qty <= 0) {
+        alert("Bitte alle Artikel überprüfen.");
+        return;
+      }
+
+      newItems.push({
+        id: Date.now() + "-" + Math.random(),
+        name,
+        price,
+        qty,
+        category: row.querySelector(".sCategory").value,
+        store: el("scanStore").value.trim(),
+        date: el("scanDate").value || today(),
+        note: ""
+      });
+    }
+
+    entries.push(...newItems);
+    save();
+    dialog.close();
+    showScreen("receipts");
+  };
+})();
+</script><button class="fab" id="quickAdd" type="button"
 aria-label="Eintrag hinzufügen"
 onclick="openQuickAdd()">＋</button>
 
