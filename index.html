@@ -151,4 +151,155 @@ document.getElementById('productDate').value=new Date().toISOString().slice(0,10
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>
+
+<script>
+(function () {
+  const originalRender = render;
+  let editingEntry = null;
+
+  const dialog = document.createElement('dialog');
+  dialog.style.cssText =
+    'width:92%;max-width:450px;border:0;border-radius:20px;padding:20px;';
+  document.body.appendChild(dialog);
+
+  dialog.innerHTML = `
+    <form id="editEntryForm">
+      <h2>Eintrag bearbeiten</h2>
+
+      <label>Produktname</label>
+      <input id="editName" required>
+
+      <label>Einzelpreis (€)</label>
+      <input id="editPrice" type="number"
+        min="0.01" step="0.01" required>
+
+      <label>Menge</label>
+      <input id="editQty" type="number"
+        min="0.01" step="0.01" required>
+
+      <label>Kategorie</label>
+      <select id="editCategory">
+        <option>Lebensmittel</option>
+        <option>Getränke</option>
+        <option>Drogerie</option>
+        <option>Tierbedarf</option>
+        <option>Haushalt</option>
+        <option>Kleidung</option>
+        <option>Sonstiges</option>
+      </select>
+
+      <label>Geschäft</label>
+      <input id="editStore">
+
+      <label>Kaufdatum</label>
+      <input id="editDate" type="date" required>
+
+      <label>Eigene Notiz</label>
+      <textarea id="editNote" rows="3"
+        style="width:100%;padding:10px;border-radius:10px;"
+        placeholder="Optional"></textarea>
+
+      <button class="btn full" type="submit"
+        style="margin-top:15px">Änderungen speichern</button>
+
+      <button class="btn secondary full" type="button"
+        id="cancelEdit" style="margin-top:8px">
+        Abbrechen
+      </button>
+    </form>
+  `;
+
+  const field = id => dialog.querySelector('#' + id);
+
+  function openEditor(entry) {
+    editingEntry = entry;
+    field('editName').value = entry.name;
+    field('editPrice').value = entry.price;
+    field('editQty').value = entry.qty;
+    field('editCategory').value = entry.category;
+    field('editStore').value = entry.store || '';
+    field('editDate').value = entry.date;
+    field('editNote').value = entry.note || '';
+    dialog.showModal();
+  }
+
+  field('cancelEdit').onclick = () => dialog.close();
+
+  field('editEntryForm').onsubmit = event => {
+    event.preventDefault();
+    if (!editingEntry) return;
+
+    const name = field('editName').value.trim();
+    if (!name) return;
+
+    Object.assign(editingEntry, {
+      name,
+      price: Number(field('editPrice').value),
+      qty: Number(field('editQty').value),
+      category: field('editCategory').value,
+      store: field('editStore').value.trim(),
+      date: field('editDate').value,
+      note: field('editNote').value.trim()
+    });
+
+    dialog.close();
+    editingEntry = null;
+    save();
+  };
+
+  function addControls(containerId, limit) {
+    const container = document.getElementById(containerId);
+    let sorted = entries.slice().sort(
+      (a, b) => b.date.localeCompare(a.date)
+    );
+
+    if (limit) sorted = sorted.slice(0, limit);
+
+    container.querySelectorAll('.item').forEach((el, i) => {
+      const entry = sorted[i];
+      if (!entry) return;
+
+      el.style.flexWrap = 'wrap';
+
+      const controls = document.createElement('div');
+      controls.style.cssText =
+        'width:100%;display:flex;gap:8px;';
+
+      const edit = document.createElement('button');
+      edit.className = 'btn secondary';
+      edit.textContent = '✏️ Bearbeiten';
+      edit.onclick = () => openEditor(entry);
+
+      const remove = document.createElement('button');
+      remove.className = 'btn';
+      remove.style.background = '#a83232';
+      remove.textContent = 'Löschen';
+      remove.onclick = () => {
+        if (confirm('Diesen Eintrag wirklich löschen?')) {
+          entries = entries.filter(x => x !== entry);
+          save();
+        }
+      };
+
+      controls.append(edit, remove);
+      el.appendChild(controls);
+
+      if (entry.note) {
+        const note = document.createElement('small');
+        note.style.width = '100%';
+        note.textContent = 'Notiz: ' + entry.note;
+        el.appendChild(note);
+      }
+    });
+  }
+
+  render = function () {
+    originalRender();
+    addControls('allItems');
+    addControls('recent', 5);
+  };
+
+  render();
+})();
+</script>
 </body></html>
