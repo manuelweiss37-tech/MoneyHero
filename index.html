@@ -3,67 +3,74 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142e29">
 <title>MoneyHero</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
 
 <style>
 :root{
---forest:#173b35;
---heroEnd:#285d4f;
---gold:#e8b95d;
---home:#173b35;
---receipts:#173b35;
---categories:#173b35;
---analysis:#173b35;
---settings:#173b35;
---bg:#f3f7f4;
---ink:#172522;
---muted:#65756d;
---line:#e0e8e2;
---accent:var(--forest);
+--home:#176b50;
+--receipts:#2459b8;
+--categories:#7844b8;
+--analysis:#b45320;
+--settings:#40536d;
+--bg:#edf2f7;
+--surface:#ffffff;
+--ink:#172334;
+--muted:#465569;
+--border:#ccd5e0;
+--accent:#176b50;
+--on:#ffffff;
+--radius:24px;
 }
 *{box-sizing:border-box}
 body{
 margin:0;
+font-family:system-ui,-apple-system,Arial,sans-serif;
 background:var(--bg);
 color:var(--ink);
-font:16px system-ui,sans-serif;
-padding-bottom:90px;
+padding-bottom:100px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{
+outline:3px solid #e6a500;
+outline-offset:3px;
 }
 header{
 position:sticky;
 top:0;
-z-index:5;
-background:var(--bg);
-padding:16px;
+z-index:20;
 display:flex;
 align-items:center;
 justify-content:space-between;
-gap:8px;
+padding:14px 18px;
+background:var(--surface);
+border-bottom:1px solid var(--border);
 }
-.brand{display:flex;gap:10px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
 .logo{
-background:var(--forest);
-color:white;
-border-radius:15px;
-padding:8px 14px;
-font-size:26px;
-font-weight:bold;
+width:48px;height:48px;
+border-radius:17px;
+display:grid;place-items:center;
+font-size:28px;font-weight:900;
+background:var(--home);
+color:var(--logo-text,#fff);
+box-shadow:0 5px 15px #0002;
 }
-h1{font-size:21px;margin:0;color:var(--forest)}
-h2{font-size:19px;margin:12px 0}
-h3{margin:0 0 8px;font-size:17px}
-.hint,small{font-size:12px;color:var(--muted)}
+h1{font-size:23px;margin:0;letter-spacing:-1px}
+h2{font-size:22px;margin:20px 0 12px;letter-spacing:-.6px}
+h3{font-size:18px;margin:0 0 10px}
+small,.hint{color:var(--muted);font-size:13px}
 .privacy{
-font-size:10px;
-background:#e1eee5;
-padding:8px;
-border-radius:20px;
+font-size:10px;font-weight:700;
+background:var(--bg);
+border:1px solid var(--border);
+padding:8px 10px;border-radius:20px;
 }
-main{max-width:680px;margin:auto;padding:8px 16px}
+main{max-width:760px;margin:auto;padding:16px}
 .screen{display:none}
 .screen.active{display:block}
 #home{--accent:var(--home)}
@@ -72,126 +79,213 @@ main{max-width:680px;margin:auto;padding:8px 16px}
 #analysis{--accent:var(--analysis)}
 #settings{--accent:var(--settings)}
 .hero{
-background:linear-gradient(135deg,var(--home),var(--heroEnd));
-color:white;
-padding:22px;
-border-radius:24px;
+background:var(--accent);
+color:var(--on);
+border-radius:30px;
+padding:25px;
+box-shadow:0 8px 24px #0002;
+position:relative;
+overflow:hidden;
 }
-.amount{font-size:36px;font-weight:800;margin:8px 0}
+.hero:after{
+content:"";
+position:absolute;
+width:150px;height:150px;
+border-radius:50%;
+background:currentColor;
+opacity:.07;
+right:-55px;top:-60px;
+pointer-events:none;
+}
+.amount{
+font-size:clamp(32px,8vw,48px);
+font-weight:850;
+letter-spacing:-2px;
+margin:8px 0;
+}
+.hero small{color:inherit;opacity:.95}
 .stats,.formgrid{
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
-.stats{margin:14px 0}
+.stats{margin:16px 0}
 .tile,.panel,.item{
-background:white;
-border:1px solid var(--line);
-border-radius:18px;
-padding:15px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:18px;
+box-shadow:0 4px 14px #0000000a;
 }
-.panel{margin:10px 0}
 .tile strong{
 display:block;
-color:var(--home);
-font-size:24px;
+font-size:28px;
+font-weight:800;
 }
-.tile span{font-size:12px}
+.tile span{font-size:13px;color:var(--muted)}
+.panel{margin:12px 0}
 .section-head{
 display:flex;
 align-items:center;
 justify-content:space-between;
-margin:16px 0 8px;
+gap:10px;
 }
-.btn,button{cursor:pointer;font:inherit}
 .btn{
 border:0;
-border-radius:13px;
+border-radius:16px;
 background:var(--accent);
-color:white;
-padding:12px;
-font-weight:700;
+color:var(--on);
+padding:13px 17px;
+font-weight:750;
+transition:transform .15s,filter .15s;
 }
-.secondary{background:#e5eee7;color:var(--accent)}
-.full{width:100%;margin-top:8px}
+.btn:active{transform:scale(.97)}
+.btn:hover{filter:brightness(.95)}
+.secondary{
+background:var(--bg);
+color:var(--ink);
+border:1px solid var(--border);
+}
+.danger{background:#a51d35;color:white}
+.full{width:100%;margin-top:9px}
 .tip{
-background:#e5efe8;
-padding:14px;
-border-radius:15px;
+background:var(--surface);
+border-left:5px solid var(--accent);
+border-radius:18px;
+padding:16px;
 font-size:14px;
 }
-.list{display:grid;gap:8px}
+.list{display:grid;gap:10px}
 .item{
 display:flex;
-justify-content:space-between;
 align-items:center;
-gap:8px;
+justify-content:space-between;
 flex-wrap:wrap;
+gap:10px;
 }
-.item small{display:block}
-.price{color:var(--accent);font-weight:bold}
-.actions{width:100%;display:flex;gap:8px}
-.actions button{font-size:12px;padding:8px}
+.item small{display:block;margin-top:4px}
+.price{font-weight:800;font-size:19px}
+.actions{display:flex;gap:8px;width:100%}
+.actions button{font-size:13px;padding:9px 13px}
 label{
 display:block;
-font-size:13px;
-font-weight:650;
-margin:10px 0 4px;
+font-size:14px;
+font-weight:700;
+margin:12px 0 5px;
 }
 input,select,textarea{
 width:100%;
-padding:11px;
-border:1px solid #cdd9d0;
-border-radius:10px;
-background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:12px;
+background:var(--surface);
 color:var(--ink);
-font:inherit;
+min-width:0;
 }
-input[type=color]{height:42px;padding:3px}
+input[type=color]{
+width:52px;height:46px;
+padding:3px;
+border-radius:12px;
+cursor:pointer;
+}
 nav{
 position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:white;
+bottom:0;left:0;right:0;
+z-index:30;
 display:flex;
 justify-content:space-around;
-border-top:1px solid var(--line);
-padding:8px 2px calc(8px + env(safe-area-inset-bottom));
-z-index:10;
+gap:2px;
+background:var(--surface);
+border-top:1px solid var(--border);
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+box-shadow:0 -4px 20px #0000000b;
 }
 nav button{
-background:none;
+flex:1;
 border:0;
+border-radius:16px;
+background:transparent;
 color:var(--muted);
+padding:8px 1px;
 font-size:10px;
+font-weight:650;
 display:grid;
-gap:2px;
 justify-items:center;
+gap:3px;
 }
-nav button span{font-size:20px}
-nav button.active{color:var(--forest);font-weight:bold}
+nav button span{font-size:23px;line-height:1.2}
+nav button.active{
+background:var(--nav-color);
+color:var(--nav-text);
+}
 .bar{
-height:8px;
-background:#e6eee8;
-border-radius:8px;
-overflow:hidden;
-margin:8px 0;
-}
-.bar i{display:block;height:100%;background:var(--accent)}
-[hidden]{display:none!important}
-dialog{
-border:0;
+height:10px;
+background:var(--bg);
 border-radius:20px;
+overflow:hidden;
+margin:12px 0 2px;
+}
+.bar i{
+display:block;height:100%;
+background:var(--accent);
+border-radius:20px;
+}
+.color-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid var(--border);
+}
+.color-row label{margin:0}
+.color-row:last-child{border:0}
+.swatches{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin:12px 0;
+}
+.swatch{
+border:2px solid var(--border);
+border-radius:18px;
+padding:10px 4px;
+background:var(--surface);
+color:var(--ink);
+font-size:11px;
+font-weight:700;
+}
+.swatch i{
+display:block;
+height:32px;
+border-radius:11px;
+margin-bottom:5px;
+}
+.preview{
+border-radius:22px;
+padding:18px;
+margin-top:12px;
+font-weight:750;
+}
+dialog{
+border:1px solid var(--border);
+border-radius:26px;
 width:92%;
 max-width:460px;
 max-height:85vh;
 overflow:auto;
+background:var(--surface);
+color:var(--ink);
 }
-dialog::backdrop{background:#0007}
-.danger{background:#a33838;color:white}
-.empty{padding:16px;color:var(--muted);font-size:13px}
+dialog::backdrop{background:#0008}
+[hidden]{display:none!important}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{padding:18px;color:var(--muted)}
+@media(max-width:380px){
+main{padding:10px}
+.privacy{display:none}
+.panel,.tile,.item{padding:13px}
+}
 </style>
 </head>
 
@@ -204,25 +298,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 <small>Shop smart. Save more.</small>
 </div>
 </div>
-<div class="privacy">● NUR AUF DIESEM GERÄT</div>
+<div class="privacy">● LOKAL</div>
 </header>
 
 <main>
-
 <section id="home" class="screen active">
 <div class="hero">
-Dein Finanzüberblick
-<div class="amount" id="monthTotal"></div>
-<small style="color:white">Ausgaben im aktuellen Monat</small>
+Ausgaben diesen Monat
+<div class="amount" id="monthTotal">0,00 €</div>
+<small>Dein Finanzüberblick</small>
 </div>
 
 <div class="stats">
 <div class="tile">
-<strong id="count"></strong>
+<strong id="count">0</strong>
 <span>Erfasste Artikel</span>
 </div>
 <div class="tile">
-<strong id="catCount"></strong>
+<strong id="catCount">0</strong>
 <span>Kategorien</span>
 </div>
 </div>
@@ -231,42 +324,31 @@ Dein Finanzüberblick
 
 <div class="section-head">
 <h2>Letzte Einkäufe</h2>
-<button class="btn secondary" onclick="show('receipts')">
-Alle ansehen
-</button>
+<button class="btn secondary" onclick="show('receipts')">Alle</button>
 </div>
 <div id="recent" class="list"></div>
 </section>
 
 <section id="receipts" class="screen">
-<h2>Deine Einkäufe</h2>
+<h2>Deine Belege</h2>
 
 <div class="panel">
 <h3>📸 Beleg scannen</h3>
 <p class="hint">
-Foto aufnehmen oder auswählen. Die Texterkennung läuft auf deinem Gerät.
-Zum Laden der Texterkennung wird Internet benötigt.
+Fotografiere einen Kassenzettel oder wähle ein Bild aus.
+Die Texterkennung benötigt beim Laden Internet.
 </p>
 
-<button class="btn full" id="camera">
-📷 Kamera öffnen
-</button>
+<button class="btn full" id="camera">📷 Kamera öffnen</button>
+<button class="btn secondary full" id="gallery">🖼 Galerie öffnen</button>
 
-<button class="btn secondary full" id="gallery">
-🖼️ Galerie öffnen
-</button>
-
-<input id="camFile" type="file"
-accept="image/*" capture="environment" hidden>
-
-<input id="galFile" type="file"
-accept="image/*" hidden>
+<input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+<input type="file" id="galFile" accept="image/*" hidden>
 
 <p id="status" role="status" class="hint"></p>
 
 <div id="review" hidden>
 <h3>Scan überprüfen</h3>
-
 <label>Geschäft</label>
 <input id="scanStore">
 
@@ -275,17 +357,9 @@ accept="image/*" hidden>
 
 <div id="scanRows"></div>
 
-<button class="btn secondary full" id="addRow">
-+ Position hinzufügen
-</button>
-
-<button class="btn full" id="saveScan">
-Positionen speichern
-</button>
-
-<button class="btn secondary full" id="cancelScan">
-Verwerfen
-</button>
+<button class="btn secondary full" id="addRow">+ Position hinzufügen</button>
+<button class="btn full" id="saveScan">Alle Positionen speichern</button>
+<button class="btn secondary full" id="cancelScan">Scan verwerfen</button>
 
 <details>
 <summary>Erkannten Text ansehen</summary>
@@ -304,13 +378,11 @@ Verwerfen
 <div class="formgrid">
 <div>
 <label>Einzelpreis (€)</label>
-<input id="price" type="number"
-step="0.01" min="0.01" required>
+<input id="price" type="number" step="0.01" min="0.01" required>
 </div>
 <div>
 <label>Menge</label>
-<input id="qty" type="number"
-step="0.01" min="0.01" value="1" required>
+<input id="qty" type="number" step="0.01" min="0.01" value="1" required>
 </div>
 </div>
 
@@ -328,7 +400,7 @@ step="0.01" min="0.01" value="1" required>
 </div>
 
 <h2>Alle Positionen</h2>
-<div class="list" id="all"></div>
+<div id="all" class="list"></div>
 </section>
 
 <section id="categories" class="screen">
@@ -339,55 +411,58 @@ step="0.01" min="0.01" value="1" required>
 <section id="analysis" class="screen">
 <h2>Analyse & Sparpotenzial</h2>
 
-<div class="panel">
+<div class="hero">
 Gesamtausgaben
-<div class="amount" id="total"></div>
+<div class="amount" id="total">0,00 €</div>
 </div>
 
 <h2>Monatsvergleich</h2>
 <div id="months" class="list"></div>
 
-<p class="hint">
-Auswertung der erfassten Einkäufe.
-</p>
+<h2>Ausgaben nach Kategorie</h2>
+<div id="analysisGroups" class="list"></div>
 </section>
 
 <section id="settings" class="screen">
-<h2>Einstellungen</h2>
+<h2>Design & Einstellungen</h2>
 
 <div class="panel">
-<h3>Farben anpassen</h3>
-<div id="colors"></div>
-<button class="btn secondary full" id="resetColors">
-Standardfarben
-</button>
+<h3>🌈 Fertige Designs</h3>
+<p class="hint">Wähle ein Design als Grundlage. Anschließend kannst du jede Farbe einzeln ändern.</p>
+<div id="presets" class="swatches"></div>
 </div>
 
 <div class="panel">
-<h3>Datensicherung</h3>
-
+<h3>🎨 Eigene Farben</h3>
 <p class="hint">
-Deine Daten werden lokal gespeichert.
-Bitte regelmäßig eine Sicherung erstellen.
+Wähle beliebige Farben für jede Seite.
+Die Schriftfarbe wird automatisch für besseren Kontrast angepasst.
 </p>
 
-<button class="btn full" id="export">
-JSON exportieren
-</button>
+<div id="colors"></div>
 
-<button class="btn secondary full" id="import">
-JSON importieren
-</button>
+<div id="preview" class="preview">MoneyHero – Vorschau</div>
 
-<input type="file" id="importFile"
-accept="application/json,.json" hidden>
-
-<button class="btn danger full" id="clear">
-Alle Artikel löschen
+<button class="btn secondary full" id="resetColors">
+Standarddesign wiederherstellen
 </button>
 </div>
-</section>
 
+<div class="panel">
+<h3>💾 Datensicherung</h3>
+<p class="hint">
+Deine Einkaufsdaten werden lokal auf deinem Gerät gespeichert.
+Erstelle regelmäßig eine Sicherung.
+</p>
+
+<button class="btn full" id="export">JSON exportieren</button>
+<button class="btn secondary full" id="import">JSON importieren</button>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<button class="btn danger full" id="clear">Alle Artikel löschen</button>
+</div>
+</section>
 </main>
 
 <nav id="nav"></nav>
@@ -396,16 +471,14 @@ Alle Artikel löschen
 <form id="editForm">
 <h2>Artikel bearbeiten</h2>
 
-<label>Name</label>
+<label>Produktname</label>
 <input id="eName" required>
 
 <label>Einzelpreis (€)</label>
-<input id="ePrice" type="number"
-step="0.01" min="0.01" required>
+<input id="ePrice" type="number" min="0.01" step="0.01" required>
 
 <label>Menge</label>
-<input id="eQty" type="number"
-step="0.01" min="0.01" required>
+<input id="eQty" type="number" min="0.01" step="0.01" required>
 
 <label>Kategorie</label>
 <select id="eCat"></select>
@@ -420,11 +493,7 @@ step="0.01" min="0.01" required>
 <textarea id="eNote"></textarea>
 
 <button class="btn full">Speichern</button>
-
-<button type="button" class="btn secondary full"
-id="closeEdit">
-Abbrechen
-</button>
+<button type="button" class="btn secondary full" id="closeEdit">Abbrechen</button>
 </form>
 </dialog>
 
@@ -436,30 +505,29 @@ const KEY='moneyhero_items_v1';
 const CK='moneyhero_colors_v1';
 
 const cats=[
-'Lebensmittel',
-'Getränke',
-'Drogerie',
-'Tierbedarf',
-'Haushalt',
-'Kleidung',
-'Sonstiges'
+'Lebensmittel','Getränke','Drogerie','Tierbedarf',
+'Haushalt','Kleidung','Sonstiges'
 ];
 
 const defaults={
-forest:'#173b35',
+forest:'#176b50',
 heroEnd:'#285d4f',
 gold:'#e8b95d',
-home:'#173b35',
-receipts:'#173b35',
-categories:'#173b35',
-analysis:'#173b35',
-settings:'#173b35'
+home:'#176b50',
+receipts:'#2459b8',
+categories:'#7844b8',
+analysis:'#b45320',
+settings:'#40536d',
+bg:'#edf2f7',
+surface:'#ffffff',
+ink:'#172334',
+muted:'#465569',
+border:'#ccd5e0'
 };
 
 function read(k,f){
-try{
-return JSON.parse(localStorage.getItem(k))??f;
-}catch{return f}
+try{return JSON.parse(localStorage.getItem(k))??f}
+catch{return f}
 }
 
 let entries=read(KEY,[]);
@@ -468,12 +536,11 @@ if(!Array.isArray(entries))entries=[];
 let colors={...defaults,...read(CK,{})};
 
 const money=n=>Number(n).toLocaleString('de-DE',{
-style:'currency',
-currency:'EUR'
+style:'currency',currency:'EUR'
 });
 
 const today=()=>{
-let d=new Date();
+const d=new Date();
 return d.getFullYear()+'-'+
 String(d.getMonth()+1).padStart(2,'0')+'-'+
 String(d.getDate()).padStart(2,'0');
@@ -481,16 +548,82 @@ String(d.getDate()).padStart(2,'0');
 
 const uid=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
 
-const esc=s=>String(s??'').replace(
-/[&<>"']/g,
-c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c])
-);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+
+function validColor(c){
+return typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c);
+}
+
+function luminance(c){
+const rgb=[1,3,5].map(i=>{
+let v=parseInt(c.slice(i,i+2),16)/255;
+return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);
+});
+return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+
+function contrast(a,b){
+let x=luminance(a),y=luminance(b);
+return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}
+
+function readable(bg){
+return contrast(bg,'#ffffff')>=contrast(bg,'#000000')
+?'#ffffff':'#000000';
+}
+
+function safeText(fg,bg){
+if(contrast(fg,bg)>=4.5)return fg;
+return readable(bg);
+}
+
+function applyColors(){
+const root=document.documentElement;
+for(const k of Object.keys(defaults)){
+if(!validColor(colors[k]))colors[k]=defaults[k];
+}
+
+for(const k of ['home','receipts','categories','analysis','settings','forest','heroEnd','gold','bg','surface','border']){
+root.style.setProperty('--'+k,colors[k]);
+}
+
+let ink=safeText(colors.ink,colors.surface);
+let muted=safeText(colors.muted,colors.surface);
+
+root.style.setProperty('--ink',ink);
+root.style.setProperty('--muted',muted);
+root.style.setProperty('--logo-text',readable(colors.home));
+
+for(const id of ['home','receipts','categories','analysis','settings']){
+$(id).style.setProperty('--on',readable(colors[id]));
+}
+
+document.querySelectorAll('nav button').forEach(b=>{
+const c=colors[b.dataset.id];
+b.style.setProperty('--nav-color',c);
+b.style.setProperty('--nav-text',readable(c));
+});
+
+document.querySelector('meta[name=theme-color]').content=colors.home;
+
+const p=$('preview');
+if(p){
+p.style.background=colors.home;
+p.style.color=readable(colors.home);
+}
+}
+
+function saveColors(){
+try{
+localStorage.setItem(CK,JSON.stringify(colors));
+}catch{
+alert('Farben konnten nicht gespeichert werden.');
+}
+applyColors();
+}
 
 function persist(next){
 try{
@@ -498,29 +631,18 @@ localStorage.setItem(KEY,JSON.stringify(next));
 entries=next;
 render();
 return true;
-}catch(e){
+}catch{
 alert('Speichern fehlgeschlagen. Gerätespeicher prüfen.');
 return false;
 }
 }
 
-function applyColors(){
-for(const k of Object.keys(defaults)){
-if(/^#[0-9a-f]{6}$/i.test(colors[k])){
-document.documentElement.style.setProperty(
-'--'+k,colors[k]
-);
-}
-}
-document.querySelector('meta[name=theme-color]').content=colors.forest;
-}
-
 function show(id){
-document.querySelectorAll('.screen').forEach(
-x=>x.classList.toggle('active',x.id===id)
+document.querySelectorAll('.screen').forEach(x=>
+x.classList.toggle('active',x.id===id)
 );
-document.querySelectorAll('nav button').forEach(
-x=>x.classList.toggle('active',x.dataset.id===id)
+document.querySelectorAll('nav button').forEach(x=>
+x.classList.toggle('active',x.dataset.id===id)
 );
 window.scrollTo(0,0);
 }
@@ -530,9 +652,9 @@ for(const [id,label,icon] of [
 ['receipts','Belege','▤'],
 ['categories','Kategorien','▦'],
 ['analysis','Analyse','◷'],
-['settings','Mehr','⚙']
+['settings','Design','⚙']
 ]){
-let b=document.createElement('button');
+const b=document.createElement('button');
 b.dataset.id=id;
 b.innerHTML='<span>'+icon+'</span>'+label;
 b.onclick=()=>show(id);
@@ -563,7 +685,7 @@ $('editForm').onsubmit=e=>{
 e.preventDefault();
 if(!editing||!$('eName').value.trim())return;
 
-let updated={
+const updated={
 ...editing,
 name:$('eName').value.trim(),
 price:+$('ePrice').value,
@@ -588,32 +710,29 @@ return;
 }
 
 for(const x of items){
-let d=document.createElement('div');
+const d=document.createElement('div');
 d.className='item';
 
 d.innerHTML=
 '<div><b>'+esc(x.name)+'</b><small>'+
-esc(x.category)+' · '+
-esc(x.store||'Kein Geschäft')+' · '+
-esc(x.date)+' · Menge: '+esc(x.qty)+
-'</small>'+
-(x.note?'<small>'+esc(x.note)+'</small>':'')+
-'</div><div class="price">'+
-money(x.price*x.qty)+'</div>';
+esc(x.category)+' · '+esc(x.store||'Kein Geschäft')+
+'</small><small>'+esc(x.date)+' · Menge: '+esc(x.qty)+
+'</small>'+(x.note?'<small>'+esc(x.note)+'</small>':'')+
+'</div><div class="price">'+money(x.price*x.qty)+'</div>';
 
-let a=document.createElement('div');
+const a=document.createElement('div');
 a.className='actions';
 
-let b=document.createElement('button');
+const b=document.createElement('button');
 b.className='btn secondary';
-b.textContent='✏️ Bearbeiten';
+b.textContent='✏ Bearbeiten';
 b.onclick=()=>edit(x);
 
-let c=document.createElement('button');
+const c=document.createElement('button');
 c.className='btn danger';
 c.textContent='Löschen';
 c.onclick=()=>{
-if(confirm('Artikel löschen?')){
+if(confirm('Artikel wirklich löschen?')){
 persist(entries.filter(y=>y!==x));
 }
 };
@@ -625,8 +744,8 @@ el.append(d);
 }
 
 function render(){
-let sum=entries.reduce((s,x)=>s+x.price*x.qty,0);
-let month=today().slice(0,7);
+const sum=entries.reduce((s,x)=>s+x.price*x.qty,0);
+const month=today().slice(0,7);
 
 $('monthTotal').textContent=money(
 entries.filter(x=>x.date.startsWith(month))
@@ -634,45 +753,41 @@ entries.filter(x=>x.date.startsWith(month))
 );
 
 $('count').textContent=entries.length;
-$('catCount').textContent=new Set(
-entries.map(x=>x.category)
-).size;
-
+$('catCount').textContent=new Set(entries.map(x=>x.category)).size;
 $('total').textContent=money(sum);
 
-let sorted=entries.slice().sort(
-(a,b)=>b.date.localeCompare(a.date)
-);
-
+const sorted=entries.slice().sort((a,b)=>b.date.localeCompare(a.date));
 list($('recent'),sorted.slice(0,5));
 list($('all'),sorted);
 
-let groups={};
-let months={};
+const groups=Object.create(null);
+const months=Object.create(null);
 
 for(const x of entries){
 groups[x.category]=(groups[x.category]||0)+x.price*x.qty;
-let m=x.date.slice(0,7);
+const m=x.date.slice(0,7);
 months[m]=(months[m]||0)+x.price*x.qty;
 }
 
-let g=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+const g=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
 
 $('insight').textContent=g.length
-?'Größte Ausgabenkategorie: '+g[0][0]+
-' mit '+money(g[0][1])+'.'
+?'Größte Ausgabenkategorie: '+g[0][0]+' mit '+money(g[0][1])+'.'
 :'Starte mit deinem ersten Einkauf.';
 
-$('groups').innerHTML=g.map(([k,v])=>
+const groupHTML=g.map(([k,v])=>
 '<div class="panel"><b>'+esc(k)+' · '+money(v)+
 '</b><div class="bar"><i style="width:'+
 (sum?100*v/sum:0)+'%"></i></div></div>'
 ).join('')||'<p class="hint">Noch keine Daten.</p>';
 
+$('groups').innerHTML=groupHTML;
+$('analysisGroups').innerHTML=groupHTML;
+
 $('months').innerHTML=Object.entries(months)
 .sort().reverse().map(([k,v])=>
 '<div class="item">'+esc(k)+
-' <b class="price">'+money(v)+'</b></div>'
+'<b class="price">'+money(v)+'</b></div>'
 ).join('')||'<p class="hint">Noch keine Daten.</p>';
 }
 
@@ -681,7 +796,7 @@ $('date').value=today();
 $('manual').onsubmit=e=>{
 e.preventDefault();
 
-let x={
+const x={
 id:uid(),
 name:$('name').value.trim(),
 price:+$('price').value,
@@ -700,72 +815,129 @@ $('date').value=today();
 }
 };
 
-const colorLabels={
-forest:'Hauptfarbe',
-heroEnd:'Verlauf Ende',
-gold:'Akzent',
-home:'Start',
+const labels={
+home:'Startseite',
 receipts:'Belege',
 categories:'Kategorien',
 analysis:'Analyse',
-settings:'Einstellungen'
+settings:'Einstellungen',
+bg:'Hintergrund',
+surface:'Karten und Eingabefelder',
+ink:'Schriftfarbe',
+muted:'Nebeninformationen',
+border:'Rahmen',
+forest:'Logo',
+heroEnd:'Verlaufsfarbe',
+gold:'Akzentfarbe'
 };
 
 function colorUI(){
 $('colors').replaceChildren();
 
 for(const k of Object.keys(defaults)){
-let l=document.createElement('label');
-l.textContent=colorLabels[k];
+const row=document.createElement('div');
+row.className='color-row';
 
-let i=document.createElement('input');
+const l=document.createElement('label');
+l.textContent=labels[k];
+l.htmlFor='color-'+k;
+
+const i=document.createElement('input');
 i.type='color';
+i.id='color-'+k;
 i.value=colors[k];
 
 i.oninput=()=>{
 colors[k]=i.value;
-applyColors();
-try{
-localStorage.setItem(CK,JSON.stringify(colors));
-}catch{
-alert('Farbe konnte nicht gespeichert werden.');
-}
+saveColors();
 };
 
-l.append(i);
-$('colors').append(l);
+row.append(l,i);
+$('colors').append(row);
 }
+}
+
+const presets=[
+{
+name:'Emerald',
+colors:['#176b50','#2459b8','#7844b8','#b45320','#40536d','#edf2f7','#ffffff','#172334','#465569','#ccd5e0']
+},
+{
+name:'Ocean',
+colors:['#005c99','#006d77','#4338ca','#0369a1','#334155','#e8f4fa','#ffffff','#102a43','#40566c','#b9d5e5']
+},
+{
+name:'Midnight',
+colors:['#273c75','#1d4ed8','#6d28d9','#9a3412','#334155','#101827','#1e293b','#f8fafc','#cbd5e1','#475569']
+},
+{
+name:'Sunset',
+colors:['#b93815','#9d174d','#7e22ce','#a16207','#713f12','#fff3e8','#ffffff','#38231b','#705347','#ead1bd']
+},
+{
+name:'Lavender',
+colors:['#6d28d9','#4338ca','#a21caf','#be185d','#5b21b6','#f3e8ff','#ffffff','#30194d','#654c7c','#d8bce9']
+},
+{
+name:'Forest',
+colors:['#285430','#365b70','#53622d','#8b4513','#374e3d','#eef3e7','#ffffff','#203322','#465c47','#c5d3bd']
+},
+{
+name:'Rose',
+colors:['#be185d','#9f1239','#7e22ce','#c2410c','#831843','#fff1f5','#ffffff','#3f1527','#76485b','#edc4d2']
+},
+{
+name:'Dark',
+colors:['#087f8c','#2563eb','#9333ea','#c2410c','#475569','#111111','#222222','#ffffff','#d1d5db','#484848']
+}
+];
+
+const presetKeys=[
+'home','receipts','categories','analysis','settings',
+'bg','surface','ink','muted','border'
+];
+
+for(const p of presets){
+const b=document.createElement('button');
+b.className='swatch';
+b.innerHTML='<i style="background:'+p.colors[0]+'"></i>'+p.name;
+b.onclick=()=>{
+presetKeys.forEach((k,i)=>colors[k]=p.colors[i]);
+colors.forest=colors.home;
+colors.heroEnd=colors.home;
+saveColors();
+colorUI();
+};
+$('presets').append(b);
 }
 
 $('resetColors').onclick=()=>{
 colors={...defaults};
-localStorage.setItem(CK,JSON.stringify(colors));
-applyColors();
+saveColors();
 colorUI();
 };
 
 $('export').onclick=()=>{
-let u=URL.createObjectURL(new Blob(
+const u=URL.createObjectURL(new Blob(
 [JSON.stringify(entries,null,2)],
 {type:'application/json'}
 ));
-
-let a=document.createElement('a');
+const a=document.createElement('a');
 a.href=u;
 a.download='moneyhero-backup.json';
 a.click();
-setTimeout(()=>URL.revokeObjectURL(u),1000);
+setTimeout(()=>URL.revokeObjectURL(u),1500);
 };
 
 $('import').onclick=()=>$('importFile').click();
 
 $('importFile').onchange=async e=>{
-let f=e.target.files[0];
+const f=e.target.files[0];
 e.target.value='';
 if(!f)return;
 
 try{
-let a=JSON.parse(await f.text());
+const a=JSON.parse(await f.text());
 
 if(!Array.isArray(a)||!a.every(x=>
 x&&typeof x.name==='string'&&
@@ -791,10 +963,10 @@ if(confirm('Wirklich alle Artikel löschen?'))persist([]);
 function guess(n){
 n=n.toLowerCase();
 
-if(/hund|katze|futter|tierbedarf|leckerl|pedigree/.test(n))
+if(/hund|katze|futter|tierbedarf|leckerl|pedigree|vet.concept/.test(n))
 return 'Tierbedarf';
 
-if(/wasser|cola|saft|bier|limonade|eistee|getränk/.test(n))
+if(/wasser|cola|saft|bier|limonade|eistee|getränk|energy/.test(n))
 return 'Getränke';
 
 if(/shampoo|seife|dusch|zahnpasta|deo|creme/.test(n))
@@ -813,31 +985,26 @@ return 'Sonstiges';
 }
 
 function scanRow(name='',price='',qty=1,cat='Sonstiges'){
-let d=document.createElement('div');
+const d=document.createElement('div');
 d.className='panel scanRow';
 
 d.innerHTML=
 '<label>Produkt</label><input class="n">'+
-'<div class="formgrid"><div>'+
-'<label>Einzelpreis (€)</label>'+
-'<input class="p" type="number" min="0.01" step="0.01">'+
-'</div><div><label>Menge</label>'+
-'<input class="q" type="number" min="0.01" step="0.01">'+
-'</div></div>'+
+'<div class="formgrid"><div><label>Einzelpreis (€)</label>'+
+'<input class="p" type="number" min="0.01" step="0.01"></div>'+
+'<div><label>Menge</label>'+
+'<input class="q" type="number" min="0.01" step="0.01"></div></div>'+
 '<label>Kategorie</label><select class="c"></select>'+
-'<button class="btn secondary full remove">'+
-'Position entfernen</button>';
+'<button type="button" class="btn secondary full remove">Position entfernen</button>';
 
 d.querySelector('.n').value=name;
 d.querySelector('.p').value=price;
 d.querySelector('.q').value=qty;
 
-cats.forEach(c=>
-d.querySelector('.c').add(new Option(c,c))
-);
-
+cats.forEach(c=>d.querySelector('.c').add(new Option(c,c)));
 d.querySelector('.c').value=cat;
 d.querySelector('.remove').onclick=()=>d.remove();
+
 $('scanRows').append(d);
 }
 
@@ -849,7 +1016,7 @@ if(window.Tesseract)return Promise.resolve();
 if(ocr)return ocr;
 
 ocr=new Promise((resolve,reject)=>{
-let s=document.createElement('script');
+const s=document.createElement('script');
 s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
 s.onload=resolve;
 s.onerror=()=>{
@@ -866,8 +1033,7 @@ return ocr;
 async function scan(f){
 if(!f||busy)return;
 
-if(!$('review').hidden&&
-!confirm('Bisherigen Scan verwerfen?'))return;
+if(!$('review').hidden&&!confirm('Bisherigen Scan verwerfen?'))return;
 
 busy=true;
 $('camera').disabled=true;
@@ -881,16 +1047,15 @@ await loadOCR();
 
 w=await Tesseract.createWorker('deu+eng',1,{
 logger:m=>{
-$('status').textContent=
-m.status==='recognizing text'
+$('status').textContent=m.status==='recognizing text'
 ?'Beleg wird gelesen: '+Math.round(m.progress*100)+' %'
 :'Erkennung wird vorbereitet …';
 }
 });
 
-let r=await w.recognize(f);
-let raw=r.data.text||'';
-let lines=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
+const r=await w.recognize(f);
+const raw=r.data.text||'';
+const lines=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
 
 $('scanRows').replaceChildren();
 $('raw').textContent=raw;
@@ -901,23 +1066,22 @@ $('scanStore').value=lines.slice(0,6).find(s=>
 
 $('scanDate').value=today();
 
-let dm=raw.match(/\b(\d{2})[./](\d{2})[./](\d{4})\b/);
-
+const dm=raw.match(/\b(\d{2})[./](\d{2})[./](\d{4})\b/);
 if(dm){
-let d=dm[3]+'-'+dm[2]+'-'+dm[1];
+const d=dm[3]+'-'+dm[2]+'-'+dm[1];
 if(!isNaN(Date.parse(d)))$('scanDate').value=d;
 }
 
 let count=0;
 
-for(let line of lines){
+for(const line of lines){
 if(/summe|gesamt|total|gegeben|rückgeld|zahlung|mwst|steuer|rabatt|pfand|visa|mastercard|iban|kartenzahlung/i.test(line))continue;
 
-let m=line.match(/^(.*?)\s+(\d{1,5}[,.]\d{2})\s*[A-Z*]?\s*$/);
+const m=line.match(/^(.*?)\s+(\d{1,5}[,.]\d{2})\s*[A-Z*]?\s*$/);
 if(!m)continue;
 
-let n=m[1].trim().replace(/^\d{5,}\s*/,'');
-let p=Number(m[2].replace(',','.'));
+const n=m[1].trim().replace(/^\d{5,}\s*/,'');
+const p=Number(m[2].replace(',','.'));
 
 if(!/[a-zäöüß]/i.test(n)||p<=0||/^\d/.test(n))continue;
 
@@ -929,15 +1093,13 @@ if(!count)scanRow();
 
 $('review').hidden=false;
 $('status').textContent=count+
-' mögliche Positionen erkannt. Bitte Namen, Mengen und Preise kontrollieren.';
+' mögliche Positionen erkannt. Bitte alles kontrollieren.';
 
 }catch(e){
 $('status').textContent=
 'Scan fehlgeschlagen. Internetverbindung prüfen und erneut versuchen.';
 }finally{
-if(w){
-try{await w.terminate()}catch{}
-}
+if(w){try{await w.terminate()}catch{}}
 busy=false;
 $('camera').disabled=false;
 $('gallery').disabled=false;
@@ -949,7 +1111,7 @@ $('gallery').onclick=()=>$('galFile').click();
 
 for(const id of ['camFile','galFile']){
 $(id).onchange=e=>{
-let f=e.target.files[0];
+const f=e.target.files[0];
 e.target.value='';
 scan(f);
 };
@@ -967,21 +1129,21 @@ $('status').textContent='Scan verworfen.';
 $('saveScan').onclick=()=>{
 if(busy)return;
 
-let rows=[...document.querySelectorAll('.scanRow')];
-let date=$('scanDate').value;
-let store=$('scanStore').value.trim();
-let batch=[];
+const rows=[...document.querySelectorAll('.scanRow')];
+const date=$('scanDate').value;
+const store=$('scanStore').value.trim();
+const batch=[];
 
 if(!rows.length||!date){
 alert('Positionen und Datum fehlen.');
 return;
 }
 
-for(let d of rows){
-let name=d.querySelector('.n').value.trim();
-let price=+d.querySelector('.p').value;
-let qty=+d.querySelector('.q').value;
-let category=d.querySelector('.c').value;
+for(const d of rows){
+const name=d.querySelector('.n').value.trim();
+const price=+d.querySelector('.p').value;
+const qty=+d.querySelector('.q').value;
+const category=d.querySelector('.c').value;
 
 if(!name||!Number.isFinite(price)||price<=0||
 !Number.isFinite(qty)||qty<=0){
@@ -990,14 +1152,7 @@ return;
 }
 
 batch.push({
-id:uid(),
-name,
-price,
-qty,
-category,
-store,
-date,
-note:''
+id:uid(),name,price,qty,category,store,date,note:''
 });
 }
 
@@ -1014,8 +1169,7 @@ colorUI();
 render();
 show('home');
 
-if('serviceWorker' in navigator&&
-location.protocol.startsWith('http')){
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 </script>
