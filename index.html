@@ -1,196 +1,187 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b35">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
 <link rel="manifest" href="/MoneyHero/manifest.webmanifest">
 <title>MoneyHero</title>
 
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---bg:#f1f5f2;
---card:#ffffff;
---soft:#e7eee9;
---primary:#173b35;
---accent:#30775d;
---ink:#20352c;
---muted:#708078;
---line:#d5e0d8;
---danger:#b83d46;
---green:#29965d;
---orange:#d99532;
---radius:13px;
---shadow:0 2px 8px #173b3508;
-}
-@media(prefers-color-scheme:dark){
-:root{
---bg:#111a16;
---card:#1b2821;
---soft:#24352b;
---primary:#a4dfba;
---accent:#337c59;
---ink:#e7f1e9;
---muted:#a0b2a6;
---line:#34473b;
---shadow:none;
-}
+color-scheme:dark;
+--bg:#090a0d;
+--card:#17191f;
+--soft:#22252d;
+--primary:#36e4df;
+--accent:#13c7d0;
+--ink:#f3f5fa;
+--muted:#a1a7b6;
+--line:#ffffff22;
+--danger:#ff8196;
+--green:#63dfb2;
+--orange:#ffd29b;
+--purple:#c3a3ff;
+--radius:17px;
+--shadow:0 5px 18px #0005;
 }
 [hidden]{display:none!important}
 body{
 margin:0;
-background:var(--bg);
 color:var(--ink);
 font:14px/1.45 system-ui,Arial,sans-serif;
-padding-bottom:85px;
+background:
+radial-gradient(ellipse at 100% 0%,#123c43 0%,transparent 34%),
+radial-gradient(ellipse at 0% 60%,#1d192b 0%,transparent 35%),
+#090a0d;
+background-attachment:fixed;
+padding-bottom:calc(90px + env(safe-area-inset-bottom));
 }
 header,main{max-width:680px;margin:auto}
 header{
-display:flex;align-items:center;gap:9px;
-padding:12px 14px 5px;
+display:flex;align-items:center;gap:10px;
+padding:14px 15px 7px;
 }
 .logo{
-width:34px;height:34px;
+width:37px;height:37px;
 display:grid;place-items:center;
-background:#173b35;color:white;
-border-radius:11px;font-size:21px;font-weight:700;
+background:linear-gradient(145deg,#c1fffb,#35e3df 48%,#138b9f);
+color:#07252c;border-radius:12px;
+font-size:23px;font-weight:800;
+border:1px solid #b5ffff;
+box-shadow:0 0 17px #31e5dc55,inset 0 2px 3px #ffffff90;
 }
 h1,h2,h3,p{margin:0}
-h1{font-size:21px;letter-spacing:-.7px}
-h2{font-size:18px;letter-spacing:-.35px}
+h1{font-size:22px;letter-spacing:-.9px}
+h2{font-size:18px;letter-spacing:-.4px}
 h3{font-size:15px}
 small,.muted{color:var(--muted);font-size:12px}
 main{padding:9px 12px}
 .screen{display:none}
 .screen.active{display:block}
 .hero{
-background:linear-gradient(125deg,#173b35,#32634c);
-color:white;
-padding:15px 17px;
-border-radius:17px;
-box-shadow:var(--shadow);
+position:relative;overflow:hidden;
+background:
+radial-gradient(ellipse at 100% 0%,#3adfdc45,transparent 58%),
+linear-gradient(135deg,#252a32,#10151c 55%,#12343b);
+border:1px solid #71e9e65c;
+border-top-color:#b4faff80;
+border-radius:21px;padding:15px 17px;
+box-shadow:0 6px 24px #0007,0 0 20px #20ddd51a,inset 0 1px 1px #ffffff45;
 }
-.hero small{color:#d1e5d7}
+.hero:before{
+content:"";position:absolute;top:0;left:8%;
+width:65%;height:1px;
+background:linear-gradient(90deg,transparent,#baffff,transparent);
+}
+.hero small{color:#c0d0d9}
 .amount{
-font-size:30px;font-weight:750;
-letter-spacing:-1px;margin:2px 0;
+font-size:32px;font-weight:750;
+letter-spacing:-1.5px;margin:3px 0;
+color:#eaffff;text-shadow:0 0 18px #36e9df45;
 }
-.panel,.tile,.item{
-background:var(--card);
+.panel,.tile,.item,.scanrow{
+background:linear-gradient(145deg,#24272f,#16191f 55%,#11141a);
 border:1px solid var(--line);
+border-top-color:#ffffff38;
 border-radius:var(--radius);
 padding:12px;
-box-shadow:var(--shadow);
+box-shadow:var(--shadow),inset 0 1px 0 #ffffff08;
 margin-bottom:8px;
 }
 .stats,.grid{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
-gap:7px;
+gap:8px;
 }
-.stats{margin:8px 0}
-.tile{
-padding:10px 12px;
-margin:0;
-background:linear-gradient(145deg,var(--card),var(--soft));
-}
+.stats{margin:9px 0}
+.tile{padding:10px 12px;margin:0}
 .tile strong{
-font-size:20px;letter-spacing:-.5px;
-display:block;margin:2px 0;
+font-size:21px;letter-spacing:-.6px;
+display:block;margin:2px 0;color:#e5faff;
 }
+.tile:nth-child(2) strong{color:#b6a7ff}
+.tile:nth-child(3) strong{color:#ffd39e}
+.tile:nth-child(4) strong{color:#f3a8c8}
 button{
-border:1px solid transparent;
-border-radius:10px;
-padding:9px 12px;
+border:1px solid #aafff780;
+border-radius:11px;padding:9px 12px;
 font:600 13px system-ui,Arial,sans-serif;
-cursor:pointer;
-background:var(--accent);
-color:white;
-touch-action:manipulation;
-transition:background .15s,transform .15s;
+cursor:pointer;touch-action:manipulation;
+background:linear-gradient(145deg,#8bfff5,#30e0d9 55%,#12aebd);
+color:#071b20;
+box-shadow:inset 0 1px 0 #ffffff80,0 3px 10px #13cfc52b;
+transition:transform .15s,filter .15s;
 }
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45}
 .full{width:100%;margin-top:7px}
-.secondary{
-background:var(--soft);
-color:var(--ink);
-border-color:var(--line);
+.secondary,.hero .secondary{
+background:linear-gradient(145deg,#30343e,#191c24);
+color:#e0e5ef;border-color:#ffffff25;
+box-shadow:inset 0 1px 0 #ffffff10;
 }
-.danger{background:var(--danger);color:white}
+.danger{background:#522332;color:#ffd1d8;border-color:#ff829650}
 label{
-display:block;
-font-size:12px;
-color:var(--muted);
-margin:9px 0 3px;
+display:block;font-size:12px;
+color:var(--muted);margin:9px 0 3px;
 }
 input,select,textarea{
-width:100%;
-padding:8px 10px;
-border:1px solid var(--line);
-border-radius:9px;
-background:var(--card);
-color:var(--ink);
-font-size:15px;
-min-height:37px;
+width:100%;padding:8px 10px;
+border:1px solid #ffffff26;border-radius:10px;
+background:#10131b;color:var(--ink);
+font-size:15px;min-height:37px;
 }
 input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}
 input:focus,select:focus,textarea:focus{
-outline:2px solid #65a985;outline-offset:1px;
+outline:2px solid #32e5dc;outline-offset:1px;
 }
 nav{
 position:fixed;bottom:0;left:0;right:0;
 display:flex;justify-content:space-around;
 padding:5px 5px calc(5px + env(safe-area-inset-bottom));
-background:var(--card);
-border-top:1px solid var(--line);
-box-shadow:0 -3px 14px #00000009;
-z-index:20;
+background:#11141bf2;
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-top:1px solid #ffffff25;
+box-shadow:0 -5px 25px #0006;z-index:20;
 }
 nav button{
 flex:1;background:transparent;color:var(--muted);
-border:0;border-radius:12px;
-padding:4px 2px;font-size:10px;
+box-shadow:none;border:1px solid transparent;
+border-radius:12px;padding:4px 2px;font-size:10px;
 }
 nav button span{
 display:block;font-size:21px;line-height:1.2;
 }
 nav button.active{
-background:var(--soft);
-color:var(--primary);
+background:linear-gradient(145deg,#1c444b,#142a33);
+border-color:#48e8de45;color:#69f7ef;
 }
 .itemTop{
 display:flex;justify-content:space-between;
-align-items:center;gap:8px;
-width:100%;text-align:left;
+align-items:center;gap:8px;width:100%;text-align:left;
 background:transparent;color:var(--ink);
-padding:0;border:0;
+padding:0;border:0;box-shadow:none;
 }
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
-.price{
-font-weight:700;color:var(--primary);
-white-space:nowrap;
-}
-.itemActions{
-display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
-}
+.price{font-weight:700;color:var(--primary);white-space:nowrap}
+.itemActions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .itemActions button{flex:1;padding:7px;font-size:12px}
 .section{margin:13px 0 7px}
-.scanrow{
-border:1px solid var(--line);
-border-radius:11px;padding:9px;margin:8px 0;
-background:var(--soft);
-}
+.scanrow{padding:10px;margin:8px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%;accent-color:var(--accent)}
 #addArticle{
 position:fixed;right:18px;
 bottom:calc(76px + env(safe-area-inset-bottom));
 width:49px;height:49px;border-radius:50%;
-background:var(--accent);color:white;
-font-size:29px;font-weight:400;
-padding:0;box-shadow:0 4px 12px #173b3540;
+background:linear-gradient(145deg,#b1fff8,#24e4d8 50%,#079bad);
+color:#06282c;border:1px solid #caffff;
+font-size:29px;font-weight:400;padding:0;
+box-shadow:0 0 12px #22e8dc80,0 0 28px #22e8dc40,inset 0 2px 3px #ffffff80;
 z-index:19;
 }
 #home{padding-bottom:58px}
@@ -199,13 +190,10 @@ position:relative;width:100%;margin:10px auto;
 overflow:hidden;border-radius:10px;
 background:#111;touch-action:none;user-select:none;
 }
-#cropImage{
-display:block;width:100%;height:auto;
-pointer-events:none;
-}
+#cropImage{display:block;width:100%;height:auto;pointer-events:none}
 #cropOverlay{position:absolute;inset:0;touch-action:none}
 #cropRect{
-position:absolute;border:2px solid #68ffac;
+position:absolute;border:2px solid #49f4e7;
 box-shadow:0 0 0 9999px #0009;
 cursor:move;touch-action:none;
 }
@@ -213,10 +201,9 @@ cursor:move;touch-action:none;
 position:absolute;width:34px;height:34px;
 display:grid;place-items:center;touch-action:none;
 }
-.handle::after{
+.handle:after{
 content:"";width:16px;height:16px;
-border:2px solid white;background:#168b52;
-border-radius:50%;
+border:2px solid white;background:#18cfc7;border-radius:50%;
 }
 .handle[data-h="tl"]{left:0;top:0;transform:translate(-50%,-50%)}
 .handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
@@ -224,26 +211,27 @@ border-radius:50%;
 .handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
 dialog{
 width:calc(100% - 24px);max-width:470px;
-border:1px solid var(--line);
-border-radius:18px;background:var(--card);
-color:var(--ink);padding:16px;
-max-height:88vh;overflow:auto;
+border:1px solid #ffffff35;border-radius:20px;
+background:linear-gradient(145deg,#252932,#11141c);
+color:var(--ink);padding:16px;max-height:88vh;overflow:auto;
+box-shadow:0 12px 50px #0009;
 }
-dialog::backdrop{background:#0008}
+dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
 .track{
-height:6px;background:var(--line);
-border-radius:20px;overflow:hidden;margin:6px 0;
+height:6px;background:#ffffff16;border-radius:20px;
+overflow:hidden;margin:6px 0;
 }
 .fill{
-height:100%;background:var(--green);
+height:100%;
+background:linear-gradient(90deg,#148ca9,#39eee1);
 border-radius:20px;transition:width .25s;
+box-shadow:0 0 10px #2ce3d650;
 }
 .line{
 display:flex;justify-content:space-between;
 align-items:center;gap:7px;margin:4px 0;
 }
 .hero .track{background:#ffffff33}
-.hero .fill{background:#8ee4b0}
 .warn{color:var(--orange)}
 .bad{color:var(--danger)}
 .good{color:var(--green)}
@@ -259,7 +247,8 @@ th{color:var(--muted)}
 td:last-child,th:last-child{text-align:right}
 .notice{
 padding:9px;border-radius:10px;
-background:var(--soft);margin:7px 0;font-size:13px;
+background:#ffffff0b;margin:7px 0;font-size:13px;
+border:1px solid #ffffff12;
 }
 .docPreview{
 width:100%;max-height:350px;object-fit:contain;
@@ -269,10 +258,8 @@ border-radius:10px;margin-top:8px;
 display:inline-block;background:var(--soft);
 border-radius:20px;padding:3px 8px;font-size:11px;
 }
-.groupTitle{
-font-size:12px;color:var(--muted);
-font-weight:650;letter-spacing:.5px;
-margin:14px 3px 5px;text-transform:uppercase;
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
@@ -328,7 +315,7 @@ margin:14px 3px 5px;text-transform:uppercase;
 
 <div id="cropControls" hidden>
 <h3 class="section">Ausschnitt einstellen</h3>
-<small>Grüne Ecken an den Beleg anpassen.</small>
+<small>Türkise Ecken an den Beleg anpassen.</small>
 <div id="cropStage">
 <img id="cropImage" alt="Beleg" draggable="false">
 <div id="cropOverlay">
@@ -440,7 +427,6 @@ margin:14px 3px 5px;text-transform:uppercase;
 
 <section id="settings" class="screen">
 <h2 class="section">Mehr</h2>
-
 <div class="panel">
 <h3>🧾 Steuerunterlagen</h3>
 <p class="muted">Arztkosten, Apothekenbelege und weitere Unterlagen.</p>
@@ -508,7 +494,7 @@ margin:14px 3px 5px;text-transform:uppercase;
 <h2 id="docTitle">Steuerunterlage</h2>
 <form id="docForm">
 <label>Bezeichnung</label><input id="docName" required>
-<label>Datum</label><input id="docDate" type="date" required>
+<label>Datum</label><input type="date" id="docDate" required>
 <label>Betrag (€)</label><input id="docAmount" type="number" min="0" step=".01" required>
 <label>Kategorie</label>
 <select id="docCategory">
@@ -551,6 +537,19 @@ const cats=[
 "Tierbedarf","Haushalt","Kleidung","Elektronik",
 "Tabak","Sonstiges"
 ];
+
+const catColors={
+"Lebensmittel":"#ffd39e",
+"Getränke":"#45e5e3",
+"Süßigkeiten":"#f5a8d1",
+"Drogerie":"#c3a3ff",
+"Tierbedarf":"#ffb48e",
+"Haushalt":"#8bbcff",
+"Kleidung":"#d6a5ff",
+"Elektronik":"#8de6ff",
+"Tabak":"#d8bd9a",
+"Sonstiges":"#b9bfce"
+};
 
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -612,15 +611,18 @@ function cost(x){return round((Number(x.price)||0)*(Number(x.qty)||1))}
 function sum(a){return round(a.reduce((s,x)=>s+cost(x),0))}
 function monthOf(x){return String(x.date||"").slice(0,7)}
 function monthEntries(m){return entries.filter(x=>monthOf(x)===m)}
+
 function previousMonth(m){
 const [y,n]=m.split("-").map(Number);
 const d=new Date(y,n-2,1);
 return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 }
+
 function daysInMonth(m){
 const [y,n]=m.split("-").map(Number);
 return new Date(y,n,0).getDate();
 }
+
 function dateDE(s){
 const a=String(s||"").split("-");
 return a.length===3?a.reverse().join("."):s;
@@ -745,6 +747,7 @@ const line=document.createElement("div");
 line.className="line";
 const name=document.createElement("span");
 name.textContent=k;
+name.style.color=catColors[k]||"var(--ink)";
 const amount=document.createElement("small");
 amount.textContent=money(spent)+" / "+money(v);
 line.append(name,amount);
@@ -770,7 +773,7 @@ $("forecast").textContent=money(spent/day*days);
 
 const pct=configured?spent/b.total*100:0;
 $("homeBar").style.width=clamp(pct,0,100)+"%";
-$("homeBar").style.background=pct>=100?"#ff6868":"#8ee4b0";
+$("homeBar").style.background=pct>=100?"#ff6868":"linear-gradient(90deg,#168fa9,#49eee2)";
 $("budgetStatus").textContent=configured?
 Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig · "+money(b.total)+" Budget":
 "Budget noch nicht eingestellt";
@@ -787,6 +790,7 @@ $("homeCategories").hidden=!categoryBudgetList("homeCategoryList",m);
 cats.forEach(c=>{
 const label=document.createElement("label");
 label.textContent=c+" (€)";
+label.style.color=catColors[c];
 const input=document.createElement("input");
 input.type="number";input.min="0";input.step=".01";
 input.dataset.cat=c;input.placeholder="Optional";
@@ -904,6 +908,7 @@ const sub=document.createElement("small");
 sub.style.display="block";
 sub.textContent=(x.category||"Sonstiges")+" · "+
 (x.store?x.store+" · ":"")+dateDE(x.date)+" · Menge: "+(x.qty||1);
+sub.style.color=catColors[x.category]||"var(--muted)";
 left.append(name,sub);
 const price=document.createElement("span");
 price.className="price";price.textContent=money(cost(x));
@@ -1014,9 +1019,12 @@ const all=sum(items);
 const line=document.createElement("div");
 line.className="line";
 const a=document.createElement("span");a.textContent=k;
+a.style.color=catColors[k]||"var(--ink)";
 const b=document.createElement("b");b.textContent=money(v);
 line.append(a,b);
-$("categoryList").append(line,progressBar(v,all));
+const bar=progressBar(v,all);
+bar.firstChild.style.background=catColors[k]||"var(--primary)";
+$("categoryList").append(line,bar);
 });
 
 const months=new Map();
