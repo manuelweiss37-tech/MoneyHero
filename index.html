@@ -75,11 +75,17 @@ background:transparent;color:var(--muted);padding:5px;font-size:11px;
 }
 nav button span{display:block;font-size:23px}
 nav button.active{color:var(--primary);font-weight:bold}
-.itemTop{display:flex;justify-content:space-between;gap:10px}
+
+.itemTop{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;cursor:pointer;width:100%;text-align:left;
+background:transparent;color:var(--ink);padding:0;
+}
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
 .price{font-weight:bold;color:var(--primary);white-space:nowrap}
 .itemActions{display:flex;gap:8px;margin-top:12px}
 .itemActions button{flex:1;padding:8px;font-size:13px}
+.arrow{color:var(--muted);font-size:15px;margin-left:6px}
 .section{margin:18px 0 12px}
 .scanrow{
 border:1px solid var(--line);border-radius:12px;
@@ -87,6 +93,7 @@ padding:12px;margin:12px 0;
 }
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%}
+
 #addArticle{
 position:fixed;right:20px;
 bottom:calc(86px + env(safe-area-inset-bottom));
@@ -96,6 +103,7 @@ font-weight:400;display:grid;place-items:center;padding:0;
 box-shadow:0 4px 14px #0005;z-index:19;
 }
 #home{padding-bottom:75px}
+
 #cropStage{
 position:relative;width:100%;margin:18px auto;
 overflow:hidden;border-radius:10px;background:#111;
@@ -124,6 +132,7 @@ border-radius:50%;box-shadow:0 1px 5px #0008;
 .handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
 .handle[data-h="bl"]{left:0;bottom:0;transform:translate(-50%,50%)}
 .handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
+
 dialog{
 width:calc(100% - 28px);max-width:480px;
 border:1px solid var(--line);border-radius:20px;
@@ -141,7 +150,6 @@ dialog::backdrop{background:#0009}
 </header>
 
 <main>
-
 <section id="home" class="screen active">
 <div class="hero">
 Ausgaben diesen Monat
@@ -225,8 +233,8 @@ Dein Finanzüberblick
 <button class="full">Artikel speichern</button>
 </form>
 </div>
-
 <h2 class="section">Alle Einkäufe</h2>
+<p class="muted">Tippe auf einen Artikel, um ihn zu bearbeiten oder zu löschen.</p>
 <div id="allItems"></div>
 </section>
 
@@ -253,7 +261,6 @@ Gesamtausgaben
 <input type="file" id="backup" accept=".json" hidden>
 </div>
 </section>
-
 </main>
 
 <button id="addArticle" aria-label="Artikel hinzufügen">+</button>
@@ -441,9 +448,12 @@ editingIndex=-1;
 }else entries=old;
 };
 
+/* Artikel mit ausklappbaren Optionen */
+
 function list(target,items){
 const box=$(target);
 box.replaceChildren();
+
 if(!items.length){
 box.textContent="Noch keine Einkäufe.";
 return;
@@ -451,15 +461,24 @@ return;
 
 items.forEach(x=>{
 const index=entries.indexOf(x);
+
 const row=document.createElement("div");
 row.className="item";
 
-const top=document.createElement("div");
+const top=document.createElement("button");
+top.type="button";
 top.className="itemTop";
+top.setAttribute("aria-expanded","false");
 
 const left=document.createElement("div");
+
 const name=document.createElement("b");
 name.textContent=x.name;
+
+const arrow=document.createElement("span");
+arrow.className="arrow";
+arrow.textContent="▾";
+name.append(arrow);
 
 const sub=document.createElement("small");
 sub.style.display="block";
@@ -471,19 +490,30 @@ left.append(name,sub);
 const price=document.createElement("span");
 price.className="price";
 price.textContent=money(Number(x.price)*(Number(x.qty)||1));
+
 top.append(left,price);
 
 const actions=document.createElement("div");
 actions.className="itemActions";
+actions.hidden=true;
+
+top.onclick=()=>{
+actions.hidden=!actions.hidden;
+top.setAttribute("aria-expanded",String(!actions.hidden));
+arrow.textContent=actions.hidden?"▾":"▴";
+};
 
 const edit=document.createElement("button");
+edit.type="button";
 edit.className="secondary";
 edit.textContent="✏️ Bearbeiten";
 edit.onclick=()=>editEntry(index);
 
 const del=document.createElement("button");
+del.type="button";
 del.className="secondary";
 del.textContent="🗑️ Löschen";
+
 del.onclick=()=>{
 if(!confirm("Artikel wirklich löschen?"))return;
 const old=entries.slice();
@@ -526,6 +556,7 @@ row.textContent=k+" – "+money(v);
 box.append(row);
 });
 }
+
 groups("categoryList",x=>x.category||"Sonstiges");
 groups("months",x=>String(x.date).slice(0,7));
 }
@@ -534,6 +565,7 @@ $("itemForm").onsubmit=e=>{
 e.preventDefault();
 const name=$("name").value.trim();
 if(!name)return;
+
 entries.push({
 id:Date.now()+"-"+Math.random(),
 name,
@@ -543,6 +575,7 @@ category:$("category").value,
 store:$("store").value.trim(),
 date:$("date").value
 });
+
 if(save()){
 e.target.reset();
 $("date").value=today();
@@ -576,8 +609,10 @@ if(busy||drag||!selectedFile)return;
 const handle=e.target.closest(".handle");
 if(!handle&&!e.target.closest("#cropRect"))return;
 e.preventDefault();
+
 const b=overlay.getBoundingClientRect();
 if(!b.width||!b.height)return;
+
 drag={
 id:e.pointerId,
 mode:handle?handle.dataset.h:"move",
@@ -591,11 +626,13 @@ overlay.setPointerCapture(e.pointerId);
 overlay.addEventListener("pointermove",e=>{
 if(!drag||drag.id!==e.pointerId)return;
 e.preventDefault();
+
 const dx=(e.clientX-drag.px)/drag.bw;
 const dy=(e.clientY-drag.py)/drag.bh;
 const s=drag.start;
 const minX=Math.min(.15,35/drag.bw);
 const minY=Math.min(.15,35/drag.bh);
+
 if(drag.mode==="move"){
 crop.x=clamp(s.x+dx,0,1-s.w);
 crop.y=clamp(s.y+dy,0,1-s.h);
@@ -613,6 +650,7 @@ drawCrop();
 function endDrag(e){
 if(drag&&drag.id===e.pointerId)drag=null;
 }
+
 overlay.addEventListener("pointerup",endDrag);
 overlay.addEventListener("pointercancel",endDrag);
 overlay.addEventListener("lostpointercapture",endDrag);
@@ -644,6 +682,7 @@ selectFile(file);
 function loadOCR(){
 if(window.Tesseract)return Promise.resolve();
 if(ocrPromise)return ocrPromise;
+
 ocrPromise=new Promise((resolve,reject)=>{
 const s=document.createElement("script");
 s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
@@ -665,9 +704,11 @@ const sy=clamp(Math.round(crop.y*h),0,h-1);
 const sw=clamp(Math.round(crop.w*w),1,w-sx);
 const sh=clamp(Math.round(crop.h*h),1,h-sy);
 const scale=Math.min(3,3600/Math.max(sw,sh));
+
 const canvas=document.createElement("canvas");
 canvas.width=Math.max(1,Math.round(sw*scale));
 canvas.height=Math.max(1,Math.round(sh*scale));
+
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
 ctx.fillStyle="#fff";
 ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -678,16 +719,19 @@ bitmap.close();
 const img=ctx.getImageData(0,0,canvas.width,canvas.height);
 const d=img.data;
 const hist=new Array(256).fill(0);
+
 for(let i=0;i<d.length;i+=4){
 const g=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);
 d[i]=d[i+1]=d[i+2]=g;
 hist[g]++;
 }
+
 const pixels=d.length/4;
 let low=0,high=255,n=0;
 while(low<255&&n<pixels*.01)n+=hist[low++];
 n=0;
 while(high>low&&n<pixels*.01)n+=hist[high--];
+
 const range=Math.max(1,high-low);
 for(let i=0;i<d.length;i+=4){
 const g=clamp((d[i]-low)*255/range,0,255);
@@ -700,6 +744,7 @@ return canvas;
 function addRow(name="",price="",qty=1){
 const row=document.createElement("div");
 row.className="scanrow";
+
 row.innerHTML=`
 <label>Produkt</label><input class="sName">
 <div class="grid">
@@ -711,6 +756,7 @@ row.innerHTML=`
 <label>Kategorie</label><select class="sCat"></select>
 <button type="button" class="secondary full sRemove">
 Position entfernen</button>`;
+
 row.querySelector(".sName").value=name;
 row.querySelector(".sPrice").value=price;
 row.querySelector(".sQty").value=qty;
@@ -732,21 +778,26 @@ return /summe|gesamt|mwst|mehrwert|umsatzsteuer|steuer|netto|brutto|rückgeld|ge
 function extractItems(text){
 const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
 const items=[];
+
 for(const line of lines){
 if(isNoise(line))continue;
 if(/\d[.,]\d{2}\s*%/.test(line))continue;
 if(/\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b/.test(line))continue;
 if(/^\d{4}-\d{2}-\d{2}/.test(line))continue;
 if(/^\d{1,2}:\d{2}/.test(line))continue;
+
 const m=line.match(/^(.+?)\s+(\d{1,4}[,.]\d{2})\s*(?:[A-Z*]|\d{1,2})?\s*$/i);
 if(!m)continue;
+
 let name=m[1].trim();
 const price=Number(m[2].replace(",","."));
+
 if(name.length<3||price<=0||price>9999)continue;
 if(!/[a-zäöüß]/i.test(name))continue;
 if(isNoise(name))continue;
 if(/drogerie|straße|strasse|bücher|nürnberg|gmbh|telefon|www|^dm$/i.test(name))continue;
 if(/^\d+\s*[xX]\s*\d/.test(name))continue;
+
 name=name.replace(/\s+[A-Z]\s*$/,"").trim();
 if(!name||isNoise(name))continue;
 items.push({name,price,qty:1});
@@ -782,7 +833,9 @@ $("scanRows").replaceChildren();
 const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
 $("scanStore").value=lines[0]||"";
 $("scanDate").value=today();
+
 if(/\bdm\b|drogerie/i.test(text))$("scanStore").value="dm";
+
 const date=text.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
 if(date){
 const day=Number(date[1]),month=Number(date[2]);
@@ -791,8 +844,10 @@ $("scanDate").value=date[3]+"-"+
 String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
 }
 }
+
 items.forEach(x=>addRow(x.name,x.price,x.qty));
 if(!items.length)addRow();
+
 $("rawText").textContent=text;
 $("review").hidden=false;
 $("status").textContent=items.length?
@@ -816,6 +871,7 @@ try{
 await loadOCR();
 $("status").textContent="Bild wird optimiert …";
 const image=await prepare(selectedFile);
+
 worker=await Tesseract.createWorker("deu+eng",1,{
 logger:m=>{
 if(m.status==="recognizing text"){
@@ -833,26 +889,32 @@ tessedit_pageseg_mode:"6",
 preserve_interword_spaces:"1",
 user_defined_dpi:"300"
 });
+
 const first=await worker.recognize(image);
 const text1=first.data.text||"";
 const items1=extractItems(text1);
 
 $("status").textContent="Zweiter Erkennungsdurchlauf …";
+
 await worker.setParameters({
 tessedit_pageseg_mode:"11",
 preserve_interword_spaces:"1",
 user_defined_dpi:"300"
 });
+
 const second=await worker.recognize(image);
 const text2=second.data.text||"";
 const items2=extractItems(text2);
+
 let best;
 if(scoreItems(items1)>=scoreItems(items2)){
 best=mergeResults(items1,items2);
 }else{
 best=mergeResults(items2,items1);
 }
+
 parseReceipt(text1+"\n\n--- Zweiter Durchlauf ---\n"+text2,best);
+
 }catch(error){
 $("status").textContent="Scan fehlgeschlagen: "+error.message+
 ". Bitte Internetverbindung prüfen.";
@@ -880,15 +942,18 @@ $("status").textContent="Scan abgebrochen.";
 $("saveScan").onclick=()=>{
 const rows=[...$("scanRows").querySelectorAll(".scanrow")];
 const items=[];
+
 for(const r of rows){
 const name=r.querySelector(".sName").value.trim();
 const price=Number(r.querySelector(".sPrice").value);
 const qty=Number(r.querySelector(".sQty").value);
+
 if(!name||!Number.isFinite(price)||price<=0||
 !Number.isFinite(qty)||qty<=0){
 alert("Bitte alle Positionen und Preise überprüfen.");
 return;
 }
+
 items.push({
 id:Date.now()+"-"+Math.random(),
 name,price,qty,
@@ -897,16 +962,20 @@ store:$("scanStore").value.trim(),
 date:$("scanDate").value||today()
 });
 }
+
 if(!items.length)return;
 entries.push(...items);
+
 if(!save()){
 entries.splice(entries.length-items.length,items.length);
 return;
 }
+
 $("review").hidden=true;
 $("cropControls").hidden=true;
 $("status").textContent=items.length+" Artikel gespeichert.";
 selectedFile=null;
+
 if(previewURL){
 URL.revokeObjectURL(previewURL);
 previewURL=null;
@@ -932,12 +1001,14 @@ $("import").onclick=()=>$("backup").click();
 $("backup").onchange=async e=>{
 const file=e.target.files[0];
 if(!file)return;
+
 try{
 const data=JSON.parse(await file.text());
 if(!Array.isArray(data))throw Error();
 if(!data.every(x=>x&&typeof x.name==="string"&&
 Number.isFinite(Number(x.price))&&Number(x.price)>0&&
 Number.isFinite(Number(x.qty))&&Number(x.qty)>0))throw Error();
+
 if(confirm("Vorhandene Daten durch Backup ersetzen?")){
 const old=entries;
 entries=data;
