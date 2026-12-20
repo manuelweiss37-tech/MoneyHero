@@ -8,213 +8,297 @@
 <title>MoneyHero</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---bg:#f3f7f4;--card:#fff;--primary:#173b35;
---ink:#172522;--muted:#697b72;--line:#dce5df;
---accent:#173b35;--danger:#b52d36;--green:#27965d;
---orange:#dc9629;
+--bg:#f1f5f2;
+--card:#ffffff;
+--soft:#e7eee9;
+--primary:#173b35;
+--accent:#30775d;
+--ink:#20352c;
+--muted:#708078;
+--line:#d5e0d8;
+--danger:#b83d46;
+--green:#29965d;
+--orange:#d99532;
+--radius:13px;
+--shadow:0 2px 8px #173b3508;
 }
 @media(prefers-color-scheme:dark){
 :root{
---bg:#101914;--card:#1c2922;--primary:#a4e7c4;
---ink:#edf5f0;--muted:#a4b5ad;--line:#35463e;
+--bg:#111a16;
+--card:#1b2821;
+--soft:#24352b;
+--primary:#a4dfba;
+--accent:#337c59;
+--ink:#e7f1e9;
+--muted:#a0b2a6;
+--line:#34473b;
+--shadow:none;
 }
 }
 [hidden]{display:none!important}
 body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:system-ui,Arial,sans-serif;
-padding-bottom:100px;
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:14px/1.45 system-ui,Arial,sans-serif;
+padding-bottom:85px;
 }
-header,main{max-width:680px;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:12px}
+header,main{max-width:680px;margin:auto}
+header{
+display:flex;align-items:center;gap:9px;
+padding:12px 14px 5px;
+}
 .logo{
-background:var(--accent);color:white;width:46px;height:46px;
-border-radius:15px;display:grid;place-items:center;font-size:26px;
+width:34px;height:34px;
+display:grid;place-items:center;
+background:#173b35;color:white;
+border-radius:11px;font-size:21px;font-weight:700;
 }
 h1,h2,h3,p{margin:0}
-small,.muted{color:var(--muted)}
+h1{font-size:21px;letter-spacing:-.7px}
+h2{font-size:18px;letter-spacing:-.35px}
+h3{font-size:15px}
+small,.muted{color:var(--muted);font-size:12px}
+main{padding:9px 12px}
 .screen{display:none}
 .screen.active{display:block}
 .hero{
-background:linear-gradient(135deg,#173b35,#285d4f);
-color:white;padding:22px;border-radius:22px;
+background:linear-gradient(125deg,#173b35,#32634c);
+color:white;
+padding:15px 17px;
+border-radius:17px;
+box-shadow:var(--shadow);
 }
-.amount{font-size:36px;font-weight:800;margin:6px 0}
+.hero small{color:#d1e5d7}
+.amount{
+font-size:30px;font-weight:750;
+letter-spacing:-1px;margin:2px 0;
+}
 .panel,.tile,.item{
-background:var(--card);border:1px solid var(--line);
-border-radius:16px;padding:15px;margin-bottom:12px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:var(--radius);
+padding:12px;
+box-shadow:var(--shadow);
+margin-bottom:8px;
 }
 .stats,.grid{
-display:grid;grid-template-columns:1fr 1fr;gap:10px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:7px;
 }
-.tile strong{font-size:23px;display:block;margin:4px 0}
-.tile{margin:0}
-.stats{margin:12px 0}
+.stats{margin:8px 0}
+.tile{
+padding:10px 12px;
+margin:0;
+background:linear-gradient(145deg,var(--card),var(--soft));
+}
+.tile strong{
+font-size:20px;letter-spacing:-.5px;
+display:block;margin:2px 0;
+}
 button{
-border:0;border-radius:12px;padding:13px;
-font-size:15px;font-weight:600;cursor:pointer;
-background:var(--accent);color:white;touch-action:manipulation;
+border:1px solid transparent;
+border-radius:10px;
+padding:9px 12px;
+font:600 13px system-ui,Arial,sans-serif;
+cursor:pointer;
+background:var(--accent);
+color:white;
+touch-action:manipulation;
+transition:background .15s,transform .15s;
 }
-button:disabled{opacity:.5}
-.full{width:100%;margin-top:10px}
-.secondary{background:var(--line);color:var(--ink)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+.full{width:100%;margin-top:7px}
+.secondary{
+background:var(--soft);
+color:var(--ink);
+border-color:var(--line);
+}
 .danger{background:var(--danger);color:white}
-label{display:block;font-size:13px;margin:12px 0 5px}
-input,select,textarea{
-width:100%;padding:11px;border-radius:10px;
-border:1px solid var(--line);background:var(--card);
-color:var(--ink);font-size:16px;
+label{
+display:block;
+font-size:12px;
+color:var(--muted);
+margin:9px 0 3px;
 }
-input[type=checkbox]{width:auto}
+input,select,textarea{
+width:100%;
+padding:8px 10px;
+border:1px solid var(--line);
+border-radius:9px;
+background:var(--card);
+color:var(--ink);
+font-size:15px;
+min-height:37px;
+}
+input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}
+input:focus,select:focus,textarea:focus{
+outline:2px solid #65a985;outline-offset:1px;
+}
 nav{
 position:fixed;bottom:0;left:0;right:0;
-background:var(--card);border-top:1px solid var(--line);
 display:flex;justify-content:space-around;
-padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:20;
+padding:5px 5px calc(5px + env(safe-area-inset-bottom));
+background:var(--card);
+border-top:1px solid var(--line);
+box-shadow:0 -3px 14px #00000009;
+z-index:20;
 }
 nav button{
-background:transparent;color:var(--muted);padding:5px;font-size:11px;
+flex:1;background:transparent;color:var(--muted);
+border:0;border-radius:12px;
+padding:4px 2px;font-size:10px;
 }
-nav button span{display:block;font-size:23px}
-nav button.active{color:var(--primary);font-weight:bold}
+nav button span{
+display:block;font-size:21px;line-height:1.2;
+}
+nav button.active{
+background:var(--soft);
+color:var(--primary);
+}
 .itemTop{
-display:flex;justify-content:space-between;align-items:center;
-gap:10px;width:100%;text-align:left;background:transparent;
-color:var(--ink);padding:0;
+display:flex;justify-content:space-between;
+align-items:center;gap:8px;
+width:100%;text-align:left;
+background:transparent;color:var(--ink);
+padding:0;border:0;
 }
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
-.price{font-weight:bold;color:var(--primary);white-space:nowrap}
-.itemActions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.itemActions button{flex:1;padding:8px;font-size:13px}
-.section{margin:18px 0 12px}
+.price{
+font-weight:700;color:var(--primary);
+white-space:nowrap;
+}
+.itemActions{
+display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.itemActions button{flex:1;padding:7px;font-size:12px}
+.section{margin:13px 0 7px}
 .scanrow{
-border:1px solid var(--line);border-radius:12px;
-padding:12px;margin:12px 0;
+border:1px solid var(--line);
+border-radius:11px;padding:9px;margin:8px 0;
+background:var(--soft);
 }
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
-progress{width:100%}
+progress{width:100%;accent-color:var(--accent)}
 #addArticle{
-position:fixed;right:20px;
-bottom:calc(86px + env(safe-area-inset-bottom));
-width:62px;height:62px;border-radius:50%;
-background:var(--accent);color:white;font-size:38px;
-font-weight:400;display:grid;place-items:center;padding:0;
-box-shadow:0 4px 14px #0005;z-index:19;
+position:fixed;right:18px;
+bottom:calc(76px + env(safe-area-inset-bottom));
+width:49px;height:49px;border-radius:50%;
+background:var(--accent);color:white;
+font-size:29px;font-weight:400;
+padding:0;box-shadow:0 4px 12px #173b3540;
+z-index:19;
 }
-#home{padding-bottom:75px}
+#home{padding-bottom:58px}
 #cropStage{
-position:relative;width:100%;margin:18px auto;
-overflow:hidden;border-radius:10px;background:#111;
-touch-action:none;user-select:none;
+position:relative;width:100%;margin:10px auto;
+overflow:hidden;border-radius:10px;
+background:#111;touch-action:none;user-select:none;
 }
 #cropImage{
 display:block;width:100%;height:auto;
-pointer-events:none;-webkit-user-drag:none;
+pointer-events:none;
 }
 #cropOverlay{position:absolute;inset:0;touch-action:none}
 #cropRect{
 position:absolute;border:2px solid #68ffac;
-box-shadow:0 0 0 9999px rgba(0,0,0,.58);
+box-shadow:0 0 0 9999px #0009;
 cursor:move;touch-action:none;
 }
 .handle{
-position:absolute;width:44px;height:44px;
-display:grid;place-items:center;touch-action:none;z-index:3;
+position:absolute;width:34px;height:34px;
+display:grid;place-items:center;touch-action:none;
 }
 .handle::after{
-content:"";width:22px;height:22px;
-border:3px solid white;background:#168b52;border-radius:50%;
+content:"";width:16px;height:16px;
+border:2px solid white;background:#168b52;
+border-radius:50%;
 }
 .handle[data-h="tl"]{left:0;top:0;transform:translate(-50%,-50%)}
 .handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
 .handle[data-h="bl"]{left:0;bottom:0;transform:translate(-50%,50%)}
 .handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
 dialog{
-width:calc(100% - 28px);max-width:480px;
-border:1px solid var(--line);border-radius:20px;
-background:var(--card);color:var(--ink);
-padding:20px;max-height:85vh;overflow:auto;
+width:calc(100% - 24px);max-width:470px;
+border:1px solid var(--line);
+border-radius:18px;background:var(--card);
+color:var(--ink);padding:16px;
+max-height:88vh;overflow:auto;
 }
-dialog::backdrop{background:#0009}
+dialog::backdrop{background:#0008}
 .track{
-height:9px;background:var(--line);border-radius:20px;
-overflow:hidden;margin:8px 0;
+height:6px;background:var(--line);
+border-radius:20px;overflow:hidden;margin:6px 0;
 }
-.fill{height:100%;background:var(--green);border-radius:20px}
+.fill{
+height:100%;background:var(--green);
+border-radius:20px;transition:width .25s;
+}
 .line{
-display:flex;justify-content:space-between;align-items:center;
-gap:8px;margin:6px 0;
+display:flex;justify-content:space-between;
+align-items:center;gap:7px;margin:4px 0;
 }
+.hero .track{background:#ffffff33}
+.hero .fill{background:#8ee4b0}
 .warn{color:var(--orange)}
 .bad{color:var(--danger)}
 .good{color:var(--green)}
-.hero .track{background:#ffffff33}
-.hero .fill{background:#8ee4b0}
-.hero small{color:#d1e6db}
-details{margin-top:10px}
-summary{cursor:pointer;font-weight:600}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px}
 .tableWrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{
-padding:10px 6px;border-bottom:1px solid var(--line);
+padding:7px 5px;border-bottom:1px solid var(--line);
 text-align:left;white-space:nowrap;
 }
 th{color:var(--muted)}
 td:last-child,th:last-child{text-align:right}
 .notice{
-padding:12px;border-radius:12px;background:var(--bg);
-margin:10px 0;font-size:14px;
+padding:9px;border-radius:10px;
+background:var(--soft);margin:7px 0;font-size:13px;
 }
 .docPreview{
 width:100%;max-height:350px;object-fit:contain;
-border-radius:12px;margin-top:10px;
+border-radius:10px;margin-top:8px;
 }
 .tag{
-display:inline-block;background:var(--line);
-border-radius:20px;padding:5px 10px;font-size:12px;
+display:inline-block;background:var(--soft);
+border-radius:20px;padding:3px 8px;font-size:11px;
+}
+.groupTitle{
+font-size:12px;color:var(--muted);
+font-weight:650;letter-spacing:.5px;
+margin:14px 3px 5px;text-transform:uppercase;
 }
 </style>
 </head>
-
 <body>
+
 <header>
 <div class="logo">€</div>
-<div><h1>MoneyHero</h1><small>Shop smart. Save more.</small></div>
+<div><h1>MoneyHero</h1><small>Finanzübersicht</small></div>
 </header>
 
 <main>
 
 <section id="home" class="screen active">
 <div class="hero">
-<small>Dein Monatsbudget</small>
+<small>Verfügbares Monatsbudget</small>
 <div class="amount" id="remaining">–</div>
-<div class="line"><small id="budgetLabel"></small></div>
 <div class="track"><div class="fill" id="homeBar"></div></div>
 <small id="budgetStatus"></small>
-<button class="full secondary" id="setupBudget">
-Budget einstellen
-</button>
+<button class="full secondary" id="setupBudget">Budget einstellen</button>
 </div>
 
 <div class="stats">
-<div class="tile">
-<small>Ausgaben</small>
-<strong id="monthTotal">0,00 €</strong>
-</div>
-<div class="tile">
-<small>Tagesbudget</small>
-<strong id="daily">–</strong>
-</div>
-<div class="tile">
-<small>Monatsprognose</small>
-<strong id="forecast">–</strong>
-</div>
-<div class="tile">
-<small>Enthaltene MwSt.</small>
-<strong id="homeTax">0,00 €</strong>
-</div>
+<div class="tile"><small>Ausgaben</small><strong id="monthTotal">0 €</strong></div>
+<div class="tile"><small>Tagesbudget</small><strong id="daily">–</strong></div>
+<div class="tile"><small>Monatsprognose</small><strong id="forecast">–</strong></div>
+<div class="tile"><small>Enthaltene MwSt.</small><strong id="homeTax">0 €</strong></div>
 </div>
 
 <div class="panel">
@@ -233,17 +317,18 @@ Budget einstellen
 
 <section id="receipts" class="screen">
 <div class="panel">
-<h2>📸 Beleg scannen</h2>
-<p class="muted">Foto aufnehmen oder Bild auswählen.</p>
-<button class="full" id="cameraBtn">📷 Kamera öffnen</button>
-<button class="full secondary" id="galleryBtn">🖼️ Foto auswählen</button>
-<input id="cameraFile" type="file" accept="image/*"
-capture="environment" hidden>
+<h2>Belegscanner</h2>
+<p class="muted">Beleg fotografieren oder auswählen.</p>
+<div class="grid">
+<button class="full" id="cameraBtn">📷 Kamera</button>
+<button class="full secondary" id="galleryBtn">▧ Galerie</button>
+</div>
+<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
 <input id="galleryFile" type="file" accept="image/*" hidden>
 
 <div id="cropControls" hidden>
 <h3 class="section">Ausschnitt einstellen</h3>
-<p class="muted">Grüne Ecken an den Beleg anpassen.</p>
+<small>Grüne Ecken an den Beleg anpassen.</small>
 <div id="cropStage">
 <img id="cropImage" alt="Beleg" draggable="false">
 <div id="cropOverlay">
@@ -256,62 +341,43 @@ capture="environment" hidden>
 </div>
 </div>
 <button class="full secondary" id="resetCrop">Ganzes Bild</button>
-<button class="full" id="startScan">🔍 Beleg erkennen</button>
+<button class="full" id="startScan">Beleg erkennen</button>
 </div>
-<p id="status" role="status"></p>
+<p id="status" class="muted" role="status"></p>
 <progress id="progress" max="100" value="0" hidden></progress>
 </div>
 
 <div id="review" class="panel" hidden>
 <h2>Erkennung überprüfen</h2>
-<p class="muted">Artikel, Preise und MwSt. kontrollieren.</p>
 <label>Geschäft</label><input id="scanStore">
 <label>Kaufdatum</label><input type="date" id="scanDate">
 <div id="scanRows"></div>
-<button class="full secondary" id="addRow">Weitere Position</button>
-<label>Gesamte MwSt. laut Beleg (optional, in €)</label>
-<input id="scanTaxTotal" type="number" step=".01" min="0"
-placeholder="Falls auf dem Beleg angegeben">
-<label>
-<input type="checkbox" id="scanRelevant">
-Möglicherweise steuerlich relevant
-</label>
-<details>
-<summary>Erkannten Originaltext ansehen</summary>
-<pre id="rawText"></pre>
-</details>
-<button class="full" id="saveScan">Geprüfte Artikel speichern</button>
+<button class="full secondary" id="addRow">＋ Position</button>
+<label>Gesamte MwSt. laut Beleg (€)</label>
+<input id="scanTaxTotal" type="number" step=".01" min="0" placeholder="Optional">
+<label><input type="checkbox" id="scanRelevant"> Möglicherweise steuerlich relevant</label>
+<details><summary>Erkannten Text ansehen</summary><pre id="rawText"></pre></details>
+<button class="full" id="saveScan">Artikel speichern</button>
 <button class="full secondary" id="cancelScan">Abbrechen</button>
 </div>
 
 <div class="panel" id="manualPanel">
-<h2>Artikel manuell erfassen</h2>
+<h2>Artikel erfassen</h2>
 <form id="itemForm">
 <label>Produktname</label><input id="name" required>
 <div class="grid">
-<div>
-<label>Einzelpreis (€)</label>
-<input id="price" type="number" step=".01" min=".01" required>
-</div>
-<div>
-<label>Menge</label>
-<input id="qty" type="number" step=".01" min=".01" value="1" required>
-</div>
+<div><label>Einzelpreis (€)</label><input id="price" type="number" step=".01" min=".01" required></div>
+<div><label>Menge</label><input id="qty" type="number" step=".01" min=".01" value="1" required></div>
 </div>
 <label>Kategorie</label><select id="category"></select>
 <label>Geschäft</label><input id="store">
 <label>Datum</label><input type="date" id="date" required>
-<label>Enthaltene MwSt. gesamt (€), optional</label>
-<input id="itemTax" type="number" step=".01" min="0"
-placeholder="Unbekannt">
-<label>
-<input type="checkbox" id="itemRelevant">
-Möglicherweise steuerlich relevant
-</label>
+<label>Enthaltene MwSt. gesamt (€)</label>
+<input id="itemTax" type="number" step=".01" min="0" placeholder="Optional">
+<label><input type="checkbox" id="itemRelevant"> Möglicherweise steuerlich relevant</label>
 <button class="full">Artikel speichern</button>
 </form>
 </div>
-
 <h2 class="section">Alle Einkäufe</h2>
 <div id="allItems"></div>
 </section>
@@ -322,16 +388,9 @@ Möglicherweise steuerlich relevant
 <form id="budgetForm">
 <label>Monat</label><input id="budgetMonth" type="month" required>
 <label>Gesamtbudget (€)</label>
-<input id="budgetAmount" type="number" min="0" step=".01"
-placeholder="z. B. 1200" required>
-<label>
-<input type="checkbox" id="rollover">
-Positives Restbudget des Vormonats übertragen
-</label>
-<details>
-<summary>Optionale Kategorienbudgets</summary>
-<div id="budgetFields"></div>
-</details>
+<input id="budgetAmount" type="number" min="0" step=".01" required>
+<label><input type="checkbox" id="rollover"> Restbudget des Vormonats übertragen</label>
+<details><summary>Kategorienbudgets</summary><div id="budgetFields"></div></details>
 <button class="full">Budget speichern</button>
 </form>
 </div>
@@ -353,42 +412,26 @@ Positives Restbudget des Vormonats übertragen
 <label>Bis</label><input type="date" id="toDate">
 </div>
 </div>
-
 <div class="stats">
-<div class="tile">
-<small>Gesamtausgaben</small>
-<strong id="total">0,00 €</strong>
+<div class="tile"><small>Gesamtausgaben</small><strong id="total">0 €</strong></div>
+<div class="tile"><small>Enthaltene MwSt.</small><strong id="taxTotal">0 €</strong></div>
 </div>
-<div class="tile">
-<small>Enthaltene MwSt.</small>
-<strong id="taxTotal">0,00 €</strong>
-</div>
-</div>
-
 <div class="panel">
 <h3>Mehrwertsteuer</h3>
-<p class="muted">Alle Produkte gemeinsam in einer Tabelle.</p>
 <div class="tableWrap">
 <table>
-<thead>
-<tr>
-<th>Datum</th><th>Artikel / Beleg</th>
-<th>Brutto</th><th>MwSt.</th>
-</tr>
-</thead>
+<thead><tr><th>Datum</th><th>Artikel</th><th>Brutto</th><th>MwSt.</th></tr></thead>
 <tbody id="taxRows"></tbody>
 <tfoot id="taxFoot"></tfoot>
 </table>
 </div>
 <p id="taxHint" class="muted"></p>
-<button class="full secondary" id="exportTax">Tabelle als CSV exportieren</button>
+<button class="full secondary" id="exportTax">CSV exportieren</button>
 </div>
-
 <div class="panel">
 <h3>Ausgaben nach Kategorie</h3>
 <div id="categoryList"></div>
 </div>
-
 <div class="panel">
 <h3>Monatsübersicht</h3>
 <div id="months"></div>
@@ -396,50 +439,40 @@ Positives Restbudget des Vormonats übertragen
 </section>
 
 <section id="settings" class="screen">
-<div class="panel">
-<h2>Einstellungen</h2>
-<p class="muted">Deine Daten werden lokal gespeichert.</p>
-<button class="full secondary" id="export">Daten exportieren</button>
-<button class="full secondary" id="import">Backup importieren</button>
-<input type="file" id="backup" accept=".json,application/json" hidden>
-</div>
+<h2 class="section">Mehr</h2>
 
 <div class="panel">
-<h2>🧾 Steuerunterlagen</h2>
-<p class="muted">
-Arztkosten, Apothekenbelege, Rechnungen und weitere
-möglicherweise steuerlich relevante Unterlagen.
-</p>
-<button class="full" id="newDoc">＋ Steuerunterlage hinzufügen</button>
-
+<h3>🧾 Steuerunterlagen</h3>
+<p class="muted">Arztkosten, Apothekenbelege und weitere Unterlagen.</p>
+<button class="full" id="newDoc">＋ Unterlage hinzufügen</button>
 <label>Steuerjahr</label>
 <select id="docYear"></select>
-
 <div class="notice">
-<div class="line"><span>Gesamtsumme</span><b id="docTotal">0,00 €</b></div>
+<div class="line"><span>Gesamtsumme</span><b id="docTotal">0 €</b></div>
 <div class="line"><span>Unterlagen</span><b id="docCount">0</b></div>
 </div>
-
-<button class="full secondary" id="exportDocs">
-Steuerübersicht als CSV exportieren
-</button>
-<button class="full secondary" id="backupDocs">
-Steuerunterlagen als Backup exportieren
-</button>
-<button class="full secondary" id="importDocs">
-Backup importieren
-</button>
-
+<div class="grid">
+<button class="secondary" id="exportDocs">CSV exportieren</button>
+<button class="secondary" id="backupDocs">Backup exportieren</button>
+</div>
+<button class="full secondary" id="importDocs">Backup importieren</button>
 <div id="docList" class="section"></div>
 </div>
 
 <div class="panel">
 <h3>Markierte Einkäufe</h3>
-<p class="muted">Manuell als möglicherweise steuerlich relevant markiert.</p>
+<p class="muted">Möglicherweise steuerlich relevant.</p>
 <div id="relevantList"></div>
 </div>
-</section>
 
+<div class="panel">
+<h3>⚙ Einstellungen & Backup</h3>
+<p class="muted">Alle Daten werden lokal gespeichert.</p>
+<button class="full secondary" id="export">Gesamtes Backup exportieren</button>
+<button class="full secondary" id="import">Backup importieren</button>
+<input type="file" id="backup" accept=".json,application/json" hidden>
+</div>
+</section>
 </main>
 
 <button id="addArticle" aria-label="Artikel hinzufügen">+</button>
@@ -457,40 +490,26 @@ Backup importieren
 <form id="editForm">
 <label>Produktname</label><input id="editName" required>
 <div class="grid">
-<div>
-<label>Einzelpreis (€)</label>
-<input id="editPrice" type="number" step=".01" min=".01" required>
-</div>
-<div>
-<label>Menge</label>
-<input id="editQty" type="number" step=".01" min=".01" required>
-</div>
+<div><label>Einzelpreis (€)</label><input id="editPrice" type="number" step=".01" min=".01" required></div>
+<div><label>Menge</label><input id="editQty" type="number" step=".01" min=".01" required></div>
 </div>
 <label>Kategorie</label><select id="editCategory"></select>
 <label>Geschäft</label><input id="editStore">
 <label>Datum</label><input type="date" id="editDate" required>
-<label>Enthaltene MwSt. gesamt (€)</label>
-<input id="editTax" type="number" min="0" step=".01"
-placeholder="Unbekannt">
-<label>
-<input type="checkbox" id="editRelevant">
-Möglicherweise steuerlich relevant
-</label>
-<button class="full" type="submit">Änderungen speichern</button>
+<label>Enthaltene MwSt. (€)</label><input id="editTax" type="number" min="0" step=".01">
+<label><input type="checkbox" id="editRelevant"> Steuerlich relevant</label>
+<button class="full">Speichern</button>
 <button class="full danger" type="button" id="deleteEdit">Löschen</button>
 <button class="full secondary" type="button" id="closeEdit">Abbrechen</button>
 </form>
 </dialog>
 
 <dialog id="docDialog">
-<h2 id="docTitle">Steuerunterlage hinzufügen</h2>
+<h2 id="docTitle">Steuerunterlage</h2>
 <form id="docForm">
-<label>Bezeichnung</label>
-<input id="docName" placeholder="z. B. Apothekenrechnung" required>
-<label>Datum</label>
-<input id="docDate" type="date" required>
-<label>Betrag (€)</label>
-<input id="docAmount" type="number" min="0" step=".01" required>
+<label>Bezeichnung</label><input id="docName" required>
+<label>Datum</label><input id="docDate" type="date" required>
+<label>Betrag (€)</label><input id="docAmount" type="number" min="0" step=".01" required>
 <label>Kategorie</label>
 <select id="docCategory">
 <option>Arztkosten</option>
@@ -504,12 +523,11 @@ Möglicherweise steuerlich relevant
 <option>Versicherung</option>
 <option>Sonstiges</option>
 </select>
-<label>Notizen / Grund der möglichen Relevanz</label>
-<textarea id="docNote" rows="3" placeholder="Optional"></textarea>
+<label>Notizen</label><textarea id="docNote" rows="2"></textarea>
 <label>Foto oder PDF</label>
 <input id="docFile" type="file" accept="image/*,application/pdf">
 <p class="muted" id="docFileInfo"></p>
-<button class="full" type="submit">Unterlage speichern</button>
+<button class="full">Unterlage speichern</button>
 <button class="full secondary" type="button" id="closeDoc">Abbrechen</button>
 </form>
 </dialog>
@@ -549,10 +567,8 @@ String(d.getDate()).padStart(2,"0");
 }
 
 function read(key,fallback){
-try{
-const value=JSON.parse(localStorage.getItem(key));
-return value??fallback;
-}catch{return fallback}
+try{return JSON.parse(localStorage.getItem(key))??fallback}
+catch{return fallback}
 }
 
 let entries=read(KEY,[]);
@@ -571,22 +587,28 @@ let viewingDoc=null;
 let currentPage="home";
 
 function persist(){
+const values=[
+[KEY,entries],[BKEY,budgets],
+[TKEY,receiptTaxes],[DKEY,taxDocs]
+];
+const old=values.map(([k])=>[k,localStorage.getItem(k)]);
 try{
-localStorage.setItem(KEY,JSON.stringify(entries));
-localStorage.setItem(BKEY,JSON.stringify(budgets));
-localStorage.setItem(TKEY,JSON.stringify(receiptTaxes));
-localStorage.setItem(DKEY,JSON.stringify(taxDocs));
-render();
-return true;
+values.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
 }catch{
+old.forEach(([k,v])=>{
+try{
+if(v===null)localStorage.removeItem(k);
+else localStorage.setItem(k,v);
+}catch{}
+});
 alert("Speichern fehlgeschlagen. Speicherplatz prüfen und Backup erstellen.");
 return false;
 }
+render();
+return true;
 }
 
-function cost(x){
-return round((Number(x.price)||0)*(Number(x.qty)||1));
-}
+function cost(x){return round((Number(x.price)||0)*(Number(x.qty)||1))}
 function sum(a){return round(a.reduce((s,x)=>s+cost(x),0))}
 function monthOf(x){return String(x.date||"").slice(0,7)}
 function monthEntries(m){return entries.filter(x=>monthOf(x)===m)}
@@ -637,10 +659,8 @@ $("date").value=today();
 
 function page(id){
 if(!$(id)?.classList.contains("screen"))return;
-document.querySelectorAll(".screen").forEach(s=>
-s.classList.toggle("active",s.id===id));
-document.querySelectorAll("nav button").forEach(b=>
-b.classList.toggle("active",b.dataset.page===id));
+document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 $("addArticle").hidden=id!=="home";
 currentPage=id;
 if(id==="budget")loadBudgetForm();
@@ -676,9 +696,7 @@ b.onclick=()=>navigate(b.dataset.page);
 $("addArticle").onclick=()=>{
 navigate("receipts");
 $("manualPanel").scrollIntoView({behavior:"smooth"});
-setTimeout(()=>$("name").focus({preventScroll:true}),350);
 };
-
 $("setupBudget").onclick=()=>navigate("budget");
 
 function budgetInfo(m){
@@ -688,13 +706,9 @@ let carry=0;
 if(b.rollover){
 const prev=previousMonth(m);
 const p=budgets[prev];
-if(p){
-const prevBase=Number(p.amount)||0;
-carry=Math.max(0,prevBase-sum(monthEntries(prev)));
+if(p)carry=Math.max(0,(Number(p.amount)||0)-sum(monthEntries(prev)));
 }
-}
-return {base,carry:round(carry),total:round(base+carry),
-categories:b.categories||{}};
+return {base,carry:round(carry),total:round(base+carry),categories:b.categories||{}};
 }
 
 function progressBar(value,max){
@@ -724,8 +738,7 @@ const box=$(target);
 box.replaceChildren();
 const b=budgetInfo(m);
 const groups=categoryGroups(monthEntries(m));
-const configured=Object.entries(b.categories)
-.filter(([k,v])=>Number(v)>0);
+const configured=Object.entries(b.categories).filter(([k,v])=>Number(v)>0);
 configured.forEach(([k,v])=>{
 const spent=groups.get(k)||0;
 const line=document.createElement("div");
@@ -752,42 +765,31 @@ const daysLeft=days-day+1;
 
 $("monthTotal").textContent=money(spent);
 $("remaining").textContent=configured?money(remaining):"–";
-$("daily").textContent=configured?
-money(Math.max(0,remaining)/daysLeft):"–";
+$("daily").textContent=configured?money(Math.max(0,remaining)/daysLeft):"–";
 $("forecast").textContent=money(spent/day*days);
-$("budgetLabel").textContent=configured?
-"Von "+money(b.total)+" Monatsbudget":
-"Budget noch nicht eingestellt";
 
 const pct=configured?spent/b.total*100:0;
 $("homeBar").style.width=clamp(pct,0,100)+"%";
 $("homeBar").style.background=pct>=100?"#ff6868":"#8ee4b0";
 $("budgetStatus").textContent=configured?
-Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig":
-"Lege dein Budget fest.";
+Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig · "+money(b.total)+" Budget":
+"Budget noch nicht eingestellt";
 
 $("homeTax").textContent=money(taxFor(monthEntries(m),m+"-01",m+"-31").total);
-
-const prev=previousMonth(m);
-const prevSum=sum(monthEntries(prev));
+const prevSum=sum(monthEntries(previousMonth(m)));
 const diff=round(spent-prevSum);
 $("comparison").textContent=prevSum?
-"Vormonat: "+money(prevSum)+" · "+
-(diff>=0?"+":"")+money(diff)+" bisher":
+"Vormonat: "+money(prevSum)+" · Differenz: "+(diff>=0?"+":"")+money(diff):
 "Keine Vergleichsdaten im Vormonat.";
-
 $("homeCategories").hidden=!categoryBudgetList("homeCategoryList",m);
 }
-
-/* BUDGET */
 
 cats.forEach(c=>{
 const label=document.createElement("label");
 label.textContent=c+" (€)";
 const input=document.createElement("input");
 input.type="number";input.min="0";input.step=".01";
-input.dataset.cat=c;
-input.placeholder="Optional";
+input.dataset.cat=c;input.placeholder="Optional";
 $("budgetFields").append(label,input);
 });
 
@@ -801,7 +803,6 @@ $("budgetFields").querySelectorAll("input").forEach(i=>{
 i.value=b.categories?.[i.dataset.cat]??"";
 });
 }
-
 $("budgetMonth").onchange=loadBudgetForm;
 
 $("budgetForm").onsubmit=e=>{
@@ -812,10 +813,7 @@ $("budgetFields").querySelectorAll("input").forEach(i=>{
 if(Number(i.value)>0)categories[i.dataset.cat]=Number(i.value);
 });
 const old=budgets[m];
-budgets[m]={
-amount:Number($("budgetAmount").value),
-rollover:$("rollover").checked,categories
-};
+budgets[m]={amount:Number($("budgetAmount").value),rollover:$("rollover").checked,categories};
 if(persist())alert("Budget gespeichert.");
 else if(old)budgets[m]=old;
 else delete budgets[m];
@@ -837,8 +835,7 @@ l.textContent=money(spent)+" / "+money(b.total);
 p.append(h,l,progressBar(spent,b.total));
 if(b.carry){
 const s=document.createElement("small");
-s.textContent="Übertrag: "+money(b.carry);
-p.append(s);
+s.textContent="Übertrag: "+money(b.carry);p.append(s);
 }
 const c=document.createElement("div");
 c.id="budgetCats-"+m;
@@ -846,8 +843,6 @@ p.append(c);box.append(p);
 categoryBudgetList(c.id,m);
 });
 }
-
-/* ARTIKEL */
 
 function editEntry(index){
 const x=entries[index];
@@ -863,7 +858,6 @@ $("editRelevant").checked=!!x.relevant;
 $("editCategory").replaceChildren(...options(x.category||"Sonstiges"));
 $("editDialog").showModal();
 }
-
 $("closeEdit").onclick=()=>$("editDialog").close();
 
 $("editForm").onsubmit=e=>{
@@ -874,35 +868,29 @@ const price=Number($("editPrice").value);
 const qty=Number($("editQty").value);
 const tax=$("editTax").value===""?null:Number($("editTax").value);
 if(tax!==null&&tax>round(price*qty)){
-alert("MwSt. darf nicht höher als der Bruttopreis sein.");
-return;
+alert("MwSt. darf nicht höher als der Bruttopreis sein.");return;
 }
 entries[editingIndex]={
 ...old,name:$("editName").value.trim(),price,qty,tax,
 category:$("editCategory").value,store:$("editStore").value.trim(),
 date:$("editDate").value,relevant:$("editRelevant").checked
 };
-if(persist()){
-$("editDialog").close();editingIndex=-1;
-}else entries[editingIndex]=old;
+if(persist()){$("editDialog").close();editingIndex=-1}
+else entries[editingIndex]=old;
 };
 
 $("deleteEdit").onclick=()=>{
 if(editingIndex<0||!confirm("Artikel wirklich löschen?"))return;
 const old=entries.slice();
 entries.splice(editingIndex,1);
-if(persist()){
-$("editDialog").close();editingIndex=-1;
-}else entries=old;
+if(persist()){$("editDialog").close();editingIndex=-1}
+else entries=old;
 };
 
 function list(target,items){
 const box=$(target);
 box.replaceChildren();
-if(!items.length){
-box.textContent="Noch keine Einträge.";
-return;
-}
+if(!items.length){box.textContent="Noch keine Einträge.";return}
 items.forEach(x=>{
 const index=entries.indexOf(x);
 const row=document.createElement("div");
@@ -915,8 +903,7 @@ name.textContent=x.name;
 const sub=document.createElement("small");
 sub.style.display="block";
 sub.textContent=(x.category||"Sonstiges")+" · "+
-(x.store?x.store+" · ":"")+dateDE(x.date)+
-" · Menge: "+(x.qty||1);
+(x.store?x.store+" · ":"")+dateDE(x.date)+" · Menge: "+(x.qty||1);
 left.append(name,sub);
 const price=document.createElement("span");
 price.className="price";price.textContent=money(cost(x));
@@ -960,28 +947,23 @@ e.target.reset();$("date").value=today();navigate("home");
 }else entries.pop();
 };
 
-/* GEMEINSAME MWST-TABELLE */
-
 function taxFor(items,from,to){
 const rows=[];
 let total=0,unknown=0;
 const covered=new Set();
 receiptTaxes.filter(r=>r.date>=from&&r.date<=to).forEach(r=>{
 const members=items.filter(x=>x.receiptId===r.id);
-if(!members.length)return;
-if(members.length!==r.count)return;
+if(!members.length||members.length!==r.count)return;
 const gross=sum(members);
 if(Math.abs(gross-r.gross)>.005)return;
 if(r.tax===null||r.tax===undefined)return;
 members.forEach(x=>covered.add(x));
-rows.push({date:r.date,name:r.store||"Kassenbon",
-gross,tax:Number(r.tax)});
+rows.push({date:r.date,name:r.store||"Kassenbon",gross,tax:Number(r.tax)});
 total+=Number(r.tax);
 });
 items.forEach(x=>{
 if(covered.has(x))return;
-const tax=x.tax===null||x.tax===undefined||x.tax===""?
-null:Number(x.tax);
+const tax=x.tax===null||x.tax===undefined||x.tax===""?null:Number(x.tax);
 rows.push({date:x.date,name:x.name,gross:cost(x),tax});
 if(tax===null)unknown++;
 else total+=tax;
@@ -995,8 +977,7 @@ const p=$("analysisPeriod").value;
 const t=today();
 if(p==="month")return [t.slice(0,7)+"-01",t.slice(0,7)+"-31"];
 if(p==="year")return [t.slice(0,4)+"-01-01",t.slice(0,4)+"-12-31"];
-if(p==="custom")return [$("fromDate").value||"0000-01-01",
-$("toDate").value||"9999-12-31"];
+if(p==="custom")return [$("fromDate").value||"0000-01-01",$("toDate").value||"9999-12-31"];
 return ["0000-01-01","9999-12-31"];
 }
 
@@ -1009,8 +990,7 @@ $("taxTotal").textContent=money(tax.total);
 $("taxRows").replaceChildren();
 tax.rows.forEach(r=>{
 const tr=document.createElement("tr");
-[dateDE(r.date),r.name,money(r.gross),
-r.tax===null?"–":money(r.tax)].forEach(v=>{
+[dateDE(r.date),r.name,money(r.gross),r.tax===null?"–":money(r.tax)].forEach(v=>{
 const td=document.createElement("td");
 td.textContent=v;tr.append(td);
 });
@@ -1033,10 +1013,8 @@ const all=sum(items);
 [...groups.entries()].sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
 const line=document.createElement("div");
 line.className="line";
-const a=document.createElement("span");
-a.textContent=k;
-const b=document.createElement("b");
-b.textContent=money(v);
+const a=document.createElement("span");a.textContent=k;
+const b=document.createElement("b");b.textContent=money(v);
 line.append(a,b);
 $("categoryList").append(line,progressBar(v,all));
 });
@@ -1047,11 +1025,9 @@ const m=monthOf(x);
 months.set(m,round((months.get(m)||0)+cost(x)));
 });
 $("months").replaceChildren();
-[...months.entries()].sort((a,b)=>b[0].localeCompare(a[0]))
-.forEach(([m,v])=>{
+[...months.entries()].sort((a,b)=>b[0].localeCompare(a[0])).forEach(([m,v])=>{
 const row=document.createElement("div");
-row.className="line";
-row.textContent=m+" · "+money(v);
+row.className="line";row.textContent=m+" · "+money(v);
 $("months").append(row);
 });
 }
@@ -1080,9 +1056,7 @@ return '"'+s.replace(/"/g,'""')+'"';
 }
 
 function csvDownload(name,lines){
-downloadFile(name,"\ufeff"+
-lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),
-"text/csv;charset=utf-8");
+downloadFile(name,"\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
 }
 
 const num=n=>n===null?"":Number(n).toFixed(2).replace(".",",");
@@ -1092,9 +1066,7 @@ const [from,to]=periodRange();
 const items=entries.filter(x=>x.date>=from&&x.date<=to);
 const t=taxFor(items,from,to);
 const lines=[["Datum","Artikel oder Beleg","Brutto","MwSt."]];
-t.rows.forEach(r=>lines.push([
-r.date,r.name,num(r.gross),num(r.tax)
-]));
+t.rows.forEach(r=>lines.push([r.date,r.name,num(r.gross),num(r.tax)]));
 lines.push(["","Gesamt",num(sum(items)),num(t.total)]);
 csvDownload("MoneyHero-MwSt.csv",lines);
 };
@@ -1153,9 +1125,7 @@ crop={x:l,y:t,w:r-l,h:b-t};
 drawCrop();
 },{passive:false});
 
-function endDrag(e){
-if(drag&&drag.id===e.pointerId)drag=null;
-}
+function endDrag(e){if(drag&&drag.id===e.pointerId)drag=null}
 overlay.addEventListener("pointerup",endDrag);
 overlay.addEventListener("pointercancel",endDrag);
 overlay.addEventListener("lostpointercapture",endDrag);
@@ -1232,10 +1202,7 @@ ctx.putImageData(img,0,0);
 return canvas;
 }
 
-function cleanLine(s){
-return s.replace(/[|]/g," ").replace(/\s+/g," ").trim();
-}
-
+function cleanLine(s){return s.replace(/[|]/g," ").replace(/\s+/g," ").trim()}
 function isNoise(line){
 return /summe|gesamt|mwst|mehrwert|umsatzsteuer|steuer|netto|brutto|rückgeld|gegeben|zahlung|bezahlt|mastercard|visa|payback|punkte|punktestand|fiskal|signatur|öffnungszeiten|kartennr|kartenzahlung|terminal|transaktion|rabatt|pfand|barzahlung/i.test(line);
 }
@@ -1261,9 +1228,7 @@ return items;
 }
 
 function scoreItems(items){
-return items.reduce((s,x)=>s+3+
-(/[a-zäöüß]{3}/i.test(x.name)?2:0)+
-(x.price<100?1:0),0);
+return items.reduce((s,x)=>s+3+(/[a-zäöüß]{3}/i.test(x.name)?2:0)+(x.price<100?1:0),0);
 }
 
 function mergeResults(a,b){
@@ -1287,13 +1252,11 @@ row.className="scanrow";
 row.innerHTML=`
 <label>Produkt</label><input class="sName">
 <div class="grid">
-<div><label>Einzelpreis €</label>
-<input class="sPrice" type="number" step=".01" min=".01"></div>
-<div><label>Menge</label>
-<input class="sQty" type="number" step=".01" min=".01"></div>
+<div><label>Einzelpreis €</label><input class="sPrice" type="number" step=".01" min=".01"></div>
+<div><label>Menge</label><input class="sQty" type="number" step=".01" min=".01"></div>
 </div>
 <label>Kategorie</label><select class="sCat"></select>
-<label>Enthaltene MwSt. gesamt (€), optional</label>
+<label>Enthaltene MwSt. gesamt (€)</label>
 <input class="sTax" type="number" step=".01" min="0" placeholder="Unbekannt">
 <button type="button" class="secondary full sRemove">Position entfernen</button>`;
 row.querySelector(".sName").value=name;
@@ -1317,8 +1280,7 @@ const date=text.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
 if(date){
 const day=Number(date[1]),month=Number(date[2]);
 if(day>=1&&day<=31&&month>=1&&month<=12){
-$("scanDate").value=date[3]+"-"+
-String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+$("scanDate").value=date[3]+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
 }
 }
 items.forEach(x=>addRow(x.name,x.price,x.qty));
@@ -1355,16 +1317,14 @@ $("progress").value=p;
 }
 });
 await worker.setParameters({
-tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",
-user_defined_dpi:"300"
+tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"300"
 });
 const first=await worker.recognize(image);
 const text1=first.data.text||"";
 const items1=extractItems(text1);
 $("status").textContent="Zweiter Erkennungsdurchlauf …";
 await worker.setParameters({
-tessedit_pageseg_mode:"11",preserve_interword_spaces:"1",
-user_defined_dpi:"300"
+tessedit_pageseg_mode:"11",preserve_interword_spaces:"1",user_defined_dpi:"300"
 });
 const second=await worker.recognize(image);
 const text2=second.data.text||"";
@@ -1373,13 +1333,9 @@ const best=scoreItems(items1)>=scoreItems(items2)?
 mergeResults(items1,items2):mergeResults(items2,items1);
 parseReceipt(text1+"\n\n--- Zweiter Durchlauf ---\n"+text2,best);
 }catch(error){
-$("status").textContent="Scan fehlgeschlagen: "+error.message+
-". Bitte Internetverbindung prüfen.";
+$("status").textContent="Scan fehlgeschlagen: "+error.message+". Internetverbindung prüfen.";
 }finally{
-if(worker){
-try{await worker.terminate()}catch{}
-worker=null;
-}
+if(worker){try{await worker.terminate()}catch{}worker=null}
 busy=false;
 $("cameraBtn").disabled=false;
 $("galleryBtn").disabled=false;
@@ -1408,8 +1364,7 @@ const price=Number(r.querySelector(".sPrice").value);
 const qty=Number(r.querySelector(".sQty").value);
 const taxValue=r.querySelector(".sTax").value;
 const tax=taxValue===""?null:Number(taxValue);
-if(!name||!Number.isFinite(price)||price<=0||
-!Number.isFinite(qty)||qty<=0){
+if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<=0){
 alert("Bitte alle Positionen und Preise überprüfen.");return;
 }
 if(tax!==null&&(!Number.isFinite(tax)||tax<0||tax>round(price*qty))){
@@ -1421,22 +1376,16 @@ category:r.querySelector(".sCat").value,store,date
 });
 }
 if(!items.length)return;
-const totalTax=$("scanTaxTotal").value===""?
-null:Number($("scanTaxTotal").value);
-if(totalTax!==null&&
-(!Number.isFinite(totalTax)||totalTax<0||totalTax>sum(items))){
+const totalTax=$("scanTaxTotal").value===""?null:Number($("scanTaxTotal").value);
+if(totalTax!==null&&(!Number.isFinite(totalTax)||totalTax<0||totalTax>sum(items))){
 alert("Gesamte MwSt. bitte überprüfen.");return;
 }
 if(totalTax!==null){
 const known=items.reduce((s,x)=>s+(x.tax||0),0);
 if(known>totalTax+.005){
-alert("Die einzelnen Steuerbeträge sind höher als die Gesamtsteuer.");
-return;
+alert("Einzelne Steuerbeträge sind höher als die Gesamtsteuer.");return;
 }
-receiptTaxes.push({
-id:receiptId,date,store,tax:totalTax,
-gross:sum(items),count:items.length
-});
+receiptTaxes.push({id:receiptId,date,store,tax:totalTax,gross:sum(items),count:items.length});
 }
 entries.push(...items);
 if(!persist()){
@@ -1465,17 +1414,14 @@ reader.readAsDataURL(file);
 function openDoc(id=null){
 editingDocId=id;
 const d=taxDocs.find(x=>x.id===id);
-$("docTitle").textContent=d?
-"Steuerunterlage bearbeiten":"Steuerunterlage hinzufügen";
+$("docTitle").textContent=d?"Steuerunterlage bearbeiten":"Steuerunterlage hinzufügen";
 $("docName").value=d?.name||"";
 $("docDate").value=d?.date||today();
 $("docAmount").value=d?.amount??"";
 $("docCategory").value=d?.category||"Sonstiges";
 $("docNote").value=d?.note||"";
 $("docFile").value="";
-$("docFileInfo").textContent=d?.fileName?
-"Gespeicherte Datei: "+d.fileName:
-"Optional: Foto oder PDF hinzufügen.";
+$("docFileInfo").textContent=d?.fileName?"Gespeicherte Datei: "+d.fileName:"Optional: Foto oder PDF hinzufügen.";
 $("docDialog").showModal();
 }
 
@@ -1496,20 +1442,15 @@ if(!file.type.startsWith("image/")&&file.type!=="application/pdf"){
 alert("Bitte ein Bild oder PDF auswählen.");return;
 }
 if(file.size>2500000){
-alert("Bitte eine Datei unter 2,5 MB auswählen, damit der lokale Speicher nicht überläuft.");
-return;
+alert("Bitte eine Datei unter 2,5 MB auswählen.");return;
 }
-try{
-data=await fileToDataURL(file);
-fileName=file.name;
-}catch(err){alert(err.message);return}
+try{data=await fileToDataURL(file);fileName=file.name}
+catch(err){alert(err.message);return}
 }
 const doc={
-id:existing?.id||uid(),
-name,date:$("docDate").value,
+id:existing?.id||uid(),name,date:$("docDate").value,
 amount:Number($("docAmount").value),
-category:$("docCategory").value,
-note:$("docNote").value.trim(),
+category:$("docCategory").value,note:$("docNote").value.trim(),
 data,fileName
 };
 if(existing)taxDocs=taxDocs.map(d=>d.id===existing.id?doc:d);
@@ -1526,7 +1467,7 @@ const selected=$("docYear").value||today().slice(0,4);
 const years=new Set([today().slice(0,4),selected]);
 taxDocs.forEach(d=>{if(d.date)years.add(d.date.slice(0,4))});
 $("docYear").replaceChildren();
-["all",...Array.from(years).sort().reverse()].forEach(y=>{
+["all",...Array.from(years).filter(y=>y!=="all").sort().reverse()].forEach(y=>{
 const o=document.createElement("option");
 o.value=y;o.textContent=y==="all"?"Alle Jahre":y;
 o.selected=y===selected;
@@ -1539,40 +1480,31 @@ $("docTotal").textContent=money(docs.reduce((s,d)=>s+Number(d.amount||0),0));
 $("docCount").textContent=docs.length;
 const box=$("docList");
 box.replaceChildren();
-if(!docs.length){
-box.textContent="Noch keine Steuerunterlagen für dieses Jahr.";
-return;
-}
+if(!docs.length){box.textContent="Noch keine Steuerunterlagen für dieses Jahr.";return}
 docs.forEach(d=>{
 const row=document.createElement("div");
 row.className="item";
-const h=document.createElement("h3");
-h.textContent=d.name;
+const h=document.createElement("h3");h.textContent=d.name;
 const sub=document.createElement("small");
 sub.textContent=dateDE(d.date)+" · "+d.category;
 const amount=document.createElement("div");
-amount.className="price";
-amount.textContent=money(d.amount);
+amount.className="price";amount.textContent=money(d.amount);
 row.append(h,sub,amount);
 if(d.note){
 const p=document.createElement("p");
-p.className="muted";p.textContent=d.note;
-row.append(p);
+p.className="muted";p.textContent=d.note;row.append(p);
 }
 if(d.data){
 const tag=document.createElement("span");
-tag.className="tag";tag.textContent="Datei gespeichert";
-row.append(tag);
+tag.className="tag";tag.textContent="Datei gespeichert";row.append(tag);
 }
 const actions=document.createElement("div");
 actions.className="itemActions";
 const view=document.createElement("button");
 view.className="secondary";view.textContent="Ansehen";
-view.disabled=!d.data;
-view.onclick=()=>viewDoc(d);
+view.disabled=!d.data;view.onclick=()=>viewDoc(d);
 const edit=document.createElement("button");
-edit.className="secondary";edit.textContent="Bearbeiten";
-edit.onclick=()=>openDoc(d.id);
+edit.className="secondary";edit.textContent="Bearbeiten";edit.onclick=()=>openDoc(d.id);
 const del=document.createElement("button");
 del.className="secondary";del.textContent="Löschen";
 del.onclick=()=>{
@@ -1592,56 +1524,40 @@ function viewDoc(d){
 if(!d.data)return;
 viewingDoc=d;
 $("viewDocTitle").textContent=d.name;
-const box=$("docPreview");
-box.replaceChildren();
+const box=$("docPreview");box.replaceChildren();
 if(d.data.startsWith("data:image/")){
 const img=document.createElement("img");
-img.src=d.data;img.className="docPreview";img.alt=d.name;
-box.append(img);
+img.src=d.data;img.className="docPreview";img.alt=d.name;box.append(img);
 }else if(d.data.startsWith("data:application/pdf")){
-const p=document.createElement("p");
-p.textContent="PDF gespeichert. Über den Button kannst du die Datei öffnen bzw. herunterladen.";
-box.append(p);
-}else{
-box.textContent="Datei kann nicht angezeigt werden.";
-}
+box.textContent="PDF gespeichert. Über den Button kannst du die Datei herunterladen.";
+}else box.textContent="Datei kann nicht angezeigt werden.";
 $("viewDocDialog").showModal();
 }
-
 $("closeViewDoc").onclick=()=>$("viewDocDialog").close();
 $("downloadDoc").onclick=()=>{
 if(!viewingDoc?.data)return;
 const a=document.createElement("a");
 a.href=viewingDoc.data;
-a.download=viewingDoc.fileName||"Steuerunterlage";
-a.click();
+a.download=viewingDoc.fileName||"Steuerunterlage";a.click();
 };
 
 $("exportDocs").onclick=()=>{
 const year=$("docYear").value;
 const docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year));
 const lines=[["Datum","Bezeichnung","Kategorie","Betrag","Notiz","Datei"]];
-docs.forEach(d=>lines.push([
-d.date,d.name,d.category,num(d.amount),d.note,d.fileName
-]));
+docs.forEach(d=>lines.push([d.date,d.name,d.category,num(d.amount),d.note,d.fileName]));
 lines.push(["","Gesamt","",num(docs.reduce((s,d)=>s+Number(d.amount||0),0))]);
 csvDownload("MoneyHero-Steueruebersicht-"+year+".csv",lines);
 };
 
-function suggestDocFromEntry(x){
-if(!taxSuggestion((x.name||"")+" "+(x.store||"")))return;
-return true;
-}
-
-/* BACKUP EXPORT UND IMPORT */
+/* BACKUP */
 
 function exportBackup(onlyDocs=false){
 const data=onlyDocs?
 {version:3,type:"taxDocs",taxDocs}:
 {version:3,type:"moneyhero",entries,budgets,receiptTaxes,taxDocs};
 downloadFile(
-onlyDocs?"MoneyHero-Steuerunterlagen-Backup.json":
-"MoneyHero-Backup-"+today()+".json",
+onlyDocs?"MoneyHero-Steuerunterlagen-Backup.json":"MoneyHero-Backup-"+today()+".json",
 JSON.stringify(data,null,2),"application/json"
 );
 }
@@ -1652,8 +1568,7 @@ $("import").onclick=()=>$("backup").click();
 $("importDocs").onclick=()=>$("backup").click();
 
 function validDoc(d){
-return d&&typeof d.name==="string"&&
-typeof d.date==="string"&&
+return d&&typeof d.name==="string"&&typeof d.date==="string"&&
 Number.isFinite(Number(d.amount))&&Number(d.amount)>=0&&
 (!d.data||typeof d.data==="string"&&
 (/^data:image\//.test(d.data)||/^data:application\/pdf/.test(d.data)));
@@ -1677,16 +1592,13 @@ if(data.taxDocs&&(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc)))t
 if(data.budgets&&(typeof data.budgets!=="object"||Array.isArray(data.budgets)))throw Error();
 if(data.receiptTaxes&&!Array.isArray(data.receiptTaxes))throw Error();
 }
-
 const message=onlyDocs?
 "Vorhandene Steuerunterlagen durch dieses Backup ersetzen?":
 "Alle vorhandenen MoneyHero-Daten durch dieses Backup ersetzen?";
 if(!confirm(message)){e.target.value="";return}
-
 const old={entries,budgets,receiptTaxes,taxDocs};
-if(onlyDocs){
-taxDocs=data.taxDocs;
-}else{
+if(onlyDocs)taxDocs=data.taxDocs;
+else{
 entries=imported;
 budgets=Array.isArray(data)?{}:(data.budgets||{});
 receiptTaxes=Array.isArray(data)?[]:(data.receiptTaxes||[]);
@@ -1695,28 +1607,15 @@ taxDocs=Array.isArray(data)?[]:(data.taxDocs||[]);
 if(!persist()){
 entries=old.entries;budgets=old.budgets;
 receiptTaxes=old.receiptTaxes;taxDocs=old.taxDocs;
-try{
-localStorage.setItem(KEY,JSON.stringify(entries));
-localStorage.setItem(BKEY,JSON.stringify(budgets));
-localStorage.setItem(TKEY,JSON.stringify(receiptTaxes));
-localStorage.setItem(DKEY,JSON.stringify(taxDocs));
-}catch{}
 render();
-}else{
-alert("Backup erfolgreich importiert.");
-}
-}catch{
-alert("Ungültiges oder nicht unterstütztes Backup.");
-}
+}else alert("Backup erfolgreich importiert.");
+}catch{alert("Ungültiges oder nicht unterstütztes Backup.")}
 e.target.value="";
 };
 
-/* GESAMTANSICHT */
-
 function render(){
 renderHome();
-const sorted=entries.slice().reverse().sort((a,b)=>
-String(b.date).localeCompare(String(a.date)));
+const sorted=entries.slice().reverse().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 list("recent",sorted.slice(0,5));
 list("allItems",sorted);
 list("relevantList",sorted.filter(x=>x.relevant));
