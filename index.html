@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -63,7 +62,7 @@ button:disabled{opacity:.5}
 .secondary{background:var(--line);color:var(--ink)}
 .danger{background:var(--danger);color:white}
 label{display:block;font-size:13px;margin:12px 0 5px}
-input,select{
+input,select,textarea{
 width:100%;padding:11px;border-radius:10px;
 border:1px solid var(--line);background:var(--card);
 color:var(--ink);font-size:16px;
@@ -87,7 +86,7 @@ color:var(--ink);padding:0;
 }
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
 .price{font-weight:bold;color:var(--primary);white-space:nowrap}
-.itemActions{display:flex;gap:8px;margin-top:12px}
+.itemActions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .itemActions button{flex:1;padding:8px;font-size:13px}
 .section{margin:18px 0 12px}
 .scanrow{
@@ -168,6 +167,14 @@ td:last-child,th:last-child{text-align:right}
 padding:12px;border-radius:12px;background:var(--bg);
 margin:10px 0;font-size:14px;
 }
+.docPreview{
+width:100%;max-height:350px;object-fit:contain;
+border-radius:12px;margin-top:10px;
+}
+.tag{
+display:inline-block;background:var(--line);
+border-radius:20px;padding:5px 10px;font-size:12px;
+}
 </style>
 </head>
 
@@ -183,9 +190,7 @@ margin:10px 0;font-size:14px;
 <div class="hero">
 <small>Dein Monatsbudget</small>
 <div class="amount" id="remaining">–</div>
-<div class="line">
-<small id="budgetLabel">Budget noch nicht eingestellt</small>
-</div>
+<div class="line"><small id="budgetLabel"></small></div>
 <div class="track"><div class="fill" id="homeBar"></div></div>
 <small id="budgetStatus"></small>
 <button class="full secondary" id="setupBudget">
@@ -396,12 +401,41 @@ Positives Restbudget des Vormonats übertragen
 <p class="muted">Deine Daten werden lokal gespeichert.</p>
 <button class="full secondary" id="export">Daten exportieren</button>
 <button class="full secondary" id="import">Backup importieren</button>
-<input type="file" id="backup" accept=".json" hidden>
+<input type="file" id="backup" accept=".json,application/json" hidden>
 </div>
 
 <div class="panel">
-<h2>Steuerlich relevante Belege</h2>
-<p class="muted">Manuell markierte mögliche Steuerbelege.</p>
+<h2>🧾 Steuerunterlagen</h2>
+<p class="muted">
+Arztkosten, Apothekenbelege, Rechnungen und weitere
+möglicherweise steuerlich relevante Unterlagen.
+</p>
+<button class="full" id="newDoc">＋ Steuerunterlage hinzufügen</button>
+
+<label>Steuerjahr</label>
+<select id="docYear"></select>
+
+<div class="notice">
+<div class="line"><span>Gesamtsumme</span><b id="docTotal">0,00 €</b></div>
+<div class="line"><span>Unterlagen</span><b id="docCount">0</b></div>
+</div>
+
+<button class="full secondary" id="exportDocs">
+Steuerübersicht als CSV exportieren
+</button>
+<button class="full secondary" id="backupDocs">
+Steuerunterlagen als Backup exportieren
+</button>
+<button class="full secondary" id="importDocs">
+Backup importieren
+</button>
+
+<div id="docList" class="section"></div>
+</div>
+
+<div class="panel">
+<h3>Markierte Einkäufe</h3>
+<p class="muted">Manuell als möglicherweise steuerlich relevant markiert.</p>
 <div id="relevantList"></div>
 </div>
 </section>
@@ -434,7 +468,7 @@ Positives Restbudget des Vormonats übertragen
 </div>
 <label>Kategorie</label><select id="editCategory"></select>
 <label>Geschäft</label><input id="editStore">
-<label>Datum</label><input id="editDate" type="date" required>
+<label>Datum</label><input type="date" id="editDate" required>
 <label>Enthaltene MwSt. gesamt (€)</label>
 <input id="editTax" type="number" min="0" step=".01"
 placeholder="Unbekannt">
@@ -448,11 +482,51 @@ Möglicherweise steuerlich relevant
 </form>
 </dialog>
 
+<dialog id="docDialog">
+<h2 id="docTitle">Steuerunterlage hinzufügen</h2>
+<form id="docForm">
+<label>Bezeichnung</label>
+<input id="docName" placeholder="z. B. Apothekenrechnung" required>
+<label>Datum</label>
+<input id="docDate" type="date" required>
+<label>Betrag (€)</label>
+<input id="docAmount" type="number" min="0" step=".01" required>
+<label>Kategorie</label>
+<select id="docCategory">
+<option>Arztkosten</option>
+<option>Apotheke / Medikamente</option>
+<option>Zahnarzt</option>
+<option>Krankenhaus</option>
+<option>Therapie</option>
+<option>Hilfsmittel</option>
+<option>Fahrtkosten</option>
+<option>Arbeitsmittel</option>
+<option>Versicherung</option>
+<option>Sonstiges</option>
+</select>
+<label>Notizen / Grund der möglichen Relevanz</label>
+<textarea id="docNote" rows="3" placeholder="Optional"></textarea>
+<label>Foto oder PDF</label>
+<input id="docFile" type="file" accept="image/*,application/pdf">
+<p class="muted" id="docFileInfo"></p>
+<button class="full" type="submit">Unterlage speichern</button>
+<button class="full secondary" type="button" id="closeDoc">Abbrechen</button>
+</form>
+</dialog>
+
+<dialog id="viewDocDialog">
+<h2 id="viewDocTitle"></h2>
+<div id="docPreview"></div>
+<button class="full secondary" id="downloadDoc">Datei herunterladen</button>
+<button class="full secondary" id="closeViewDoc">Schließen</button>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const KEY="moneyhero_items_v1";
 const BKEY="moneyhero_budget_v1";
 const TKEY="moneyhero_receipt_tax_v1";
+const DKEY="moneyhero_tax_docs_v1";
 
 const cats=[
 "Lebensmittel","Getränke","Süßigkeiten","Drogerie",
@@ -484,11 +558,16 @@ return value??fallback;
 let entries=read(KEY,[]);
 let budgets=read(BKEY,{});
 let receiptTaxes=read(TKEY,[]);
+let taxDocs=read(DKEY,[]);
+
 if(!Array.isArray(entries))entries=[];
 if(!Array.isArray(receiptTaxes))receiptTaxes=[];
+if(!Array.isArray(taxDocs))taxDocs=[];
 if(!budgets||Array.isArray(budgets)||typeof budgets!=="object")budgets={};
 
 let editingIndex=-1;
+let editingDocId=null;
+let viewingDoc=null;
 let currentPage="home";
 
 function persist(){
@@ -496,10 +575,11 @@ try{
 localStorage.setItem(KEY,JSON.stringify(entries));
 localStorage.setItem(BKEY,JSON.stringify(budgets));
 localStorage.setItem(TKEY,JSON.stringify(receiptTaxes));
+localStorage.setItem(DKEY,JSON.stringify(taxDocs));
 render();
 return true;
 }catch{
-alert("Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.");
+alert("Speichern fehlgeschlagen. Speicherplatz prüfen und Backup erstellen.");
 return false;
 }
 }
@@ -538,6 +618,10 @@ if(/brot|milch|käse|butter|reis|nudel|obst|apfel|fleisch|joghurt/.test(n))retur
 return "Sonstiges";
 }
 
+function taxSuggestion(text){
+return /apotheke|medikament|rezept|arzt|ärzt|zahnarzt|zahnersatz|therapie|krankenhaus|heilmittel|hilfsmittel|patient|rechnung|quittung|versicher|brille|physiotherapie/i.test(text||"");
+}
+
 function options(selected){
 const all=cats.slice();
 if(selected&&!all.includes(selected))all.push(selected);
@@ -561,6 +645,7 @@ $("addArticle").hidden=id!=="home";
 currentPage=id;
 if(id==="budget")loadBudgetForm();
 if(id==="analysis")renderAnalysis();
+if(id==="settings")renderDocs();
 window.scrollTo(0,0);
 }
 
@@ -579,10 +664,8 @@ page(id);
 }
 
 window.addEventListener("popstate",e=>{
-if($("editDialog").open){
-$("editDialog").close();
+document.querySelectorAll("dialog[open]").forEach(d=>d.close());
 editingIndex=-1;
-}
 page(e.state?.moneyhero?e.state.page:"home");
 });
 
@@ -666,6 +749,7 @@ const configured=b.total>0;
 const day=Number(today().slice(8));
 const days=daysInMonth(m);
 const daysLeft=days-day+1;
+
 $("monthTotal").textContent=money(spent);
 $("remaining").textContent=configured?money(remaining):"–";
 $("daily").textContent=configured?
@@ -674,41 +758,29 @@ $("forecast").textContent=money(spent/day*days);
 $("budgetLabel").textContent=configured?
 "Von "+money(b.total)+" Monatsbudget":
 "Budget noch nicht eingestellt";
+
 const pct=configured?spent/b.total*100:0;
 $("homeBar").style.width=clamp(pct,0,100)+"%";
-$("homeBar").style.background=pct>=100?"#ff7777":
-pct>=80?"#ffc45c":"#8ee4b0";
+$("homeBar").style.background=pct>=100?"#ff6868":"#8ee4b0";
 $("budgetStatus").textContent=configured?
 Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig":
-"Einmal einrichten, danach automatisch.";
-$("setupBudget").textContent=configured?"Budget bearbeiten":"Budget einstellen";
+"Lege dein Budget fest.";
 
 $("homeTax").textContent=money(taxFor(monthEntries(m),m+"-01",m+"-31").total);
 
 const prev=previousMonth(m);
-const prevSpent=sum(monthEntries(prev));
-const prevDay=Math.min(day,daysInMonth(prev));
-const prevComparable=sum(monthEntries(prev).filter(x=>
-Number(String(x.date).slice(8,10))<=prevDay));
-if(prevComparable>0){
-const diff=(spent-prevComparable)/prevComparable*100;
-$("comparison").textContent=
-Math.abs(diff).toFixed(1).replace(".",",")+" % "+
-(diff>=0?"mehr":"weniger")+" ausgegeben als im gleichen Zeitraum des Vormonats.";
-}else{
-$("comparison").textContent=prevSpent>0?
-"Vormonat: "+money(prevSpent):"Noch keine Vergleichsdaten.";
-}
+const prevSum=sum(monthEntries(prev));
+const diff=round(spent-prevSum);
+$("comparison").textContent=prevSum?
+"Vormonat: "+money(prevSum)+" · "+
+(diff>=0?"+":"")+money(diff)+" bisher":
+"Keine Vergleichsdaten im Vormonat.";
+
 $("homeCategories").hidden=!categoryBudgetList("homeCategoryList",m);
 }
 
-function loadBudgetForm(){
-const m=$("budgetMonth").value||today().slice(0,7);
-$("budgetMonth").value=m;
-const b=budgets[m]||{};
-$("budgetAmount").value=b.amount??"";
-$("rollover").checked=!!b.rollover;
-$("budgetFields").replaceChildren();
+/* BUDGET */
+
 cats.forEach(c=>{
 const label=document.createElement("label");
 label.textContent=c+" (€)";
@@ -716,49 +788,22 @@ const input=document.createElement("input");
 input.type="number";input.min="0";input.step=".01";
 input.dataset.cat=c;
 input.placeholder="Optional";
-input.value=b.categories?.[c]||"";
 $("budgetFields").append(label,input);
 });
-renderBudget();
-}
 
-function renderBudget(){
+function loadBudgetForm(){
 const m=$("budgetMonth").value||today().slice(0,7);
-const b=budgetInfo(m);
-const spent=sum(monthEntries(m));
-const box=$("budgetOverview");
-box.replaceChildren();
-const panel=document.createElement("div");
-panel.className="panel";
-const h=document.createElement("h3");
-h.textContent="Budgetübersicht";
-panel.append(h);
-const p=document.createElement("p");
-p.textContent="Ausgegeben: "+money(spent);
-panel.append(p);
-if(b.total>0){
-const rest=document.createElement("p");
-rest.textContent="Verbleibend: "+money(b.total-spent);
-panel.append(rest,progressBar(spent,b.total));
-if(b.carry>0){
-const c=document.createElement("small");
-c.textContent="Übertrag: "+money(b.carry);
-panel.append(c);
-}
-if(spent>=b.total*.8){
-const w=document.createElement("p");
-w.className=spent>=b.total?"bad":"warn";
-w.textContent=spent>=b.total?
-"Budget erreicht oder überschritten.":
-"80 % des Budgets erreicht.";
-panel.append(w);
-}
-}
-box.append(panel);
+$("budgetMonth").value=m;
+const b=budgets[m]||{};
+$("budgetAmount").value=b.amount??"";
+$("rollover").checked=!!b.rollover;
+$("budgetFields").querySelectorAll("input").forEach(i=>{
+i.value=b.categories?.[i.dataset.cat]??"";
+});
 }
 
-$("budgetMonth").value=today().slice(0,7);
 $("budgetMonth").onchange=loadBudgetForm;
+
 $("budgetForm").onsubmit=e=>{
 e.preventDefault();
 const m=$("budgetMonth").value;
@@ -766,15 +811,43 @@ const categories={};
 $("budgetFields").querySelectorAll("input").forEach(i=>{
 if(Number(i.value)>0)categories[i.dataset.cat]=Number(i.value);
 });
+const old=budgets[m];
 budgets[m]={
 amount:Number($("budgetAmount").value),
 rollover:$("rollover").checked,categories
 };
-if(persist()){
-renderBudget();
-alert("Budget gespeichert.");
-}
+if(persist())alert("Budget gespeichert.");
+else if(old)budgets[m]=old;
+else delete budgets[m];
 };
+
+function renderBudget(){
+const box=$("budgetOverview");
+box.replaceChildren();
+Object.keys(budgets).sort().reverse().forEach(m=>{
+const b=budgetInfo(m);
+const spent=sum(monthEntries(m));
+const p=document.createElement("div");
+p.className="panel";
+const h=document.createElement("h3");
+h.textContent=m;
+const l=document.createElement("div");
+l.className="line";
+l.textContent=money(spent)+" / "+money(b.total);
+p.append(h,l,progressBar(spent,b.total));
+if(b.carry){
+const s=document.createElement("small");
+s.textContent="Übertrag: "+money(b.carry);
+p.append(s);
+}
+const c=document.createElement("div");
+c.id="budgetCats-"+m;
+p.append(c);box.append(p);
+categoryBudgetList(c.id,m);
+});
+}
+
+/* ARTIKEL */
 
 function editEntry(index){
 const x=entries[index];
@@ -792,6 +865,7 @@ $("editDialog").showModal();
 }
 
 $("closeEdit").onclick=()=>$("editDialog").close();
+
 $("editForm").onsubmit=e=>{
 e.preventDefault();
 if(editingIndex<0||!entries[editingIndex])return;
@@ -899,13 +973,13 @@ if(members.length!==r.count)return;
 const gross=sum(members);
 if(Math.abs(gross-r.gross)>.005)return;
 if(r.tax===null||r.tax===undefined)return;
-members.forEach(x=>covered.add(x.id));
+members.forEach(x=>covered.add(x));
 rows.push({date:r.date,name:r.store||"Kassenbon",
 gross,tax:Number(r.tax)});
 total+=Number(r.tax);
 });
 items.forEach(x=>{
-if(covered.has(x.id))return;
+if(covered.has(x))return;
 const tax=x.tax===null||x.tax===undefined||x.tax===""?
 null:Number(x.tax);
 rows.push({date:x.date,name:x.name,gross:cost(x),tax});
@@ -951,7 +1025,7 @@ td.textContent=v;td.style.fontWeight="bold";tr.append(td);
 $("taxFoot").append(tr);
 $("taxHint").textContent=tax.unknown?
 tax.unknown+" Positionen ohne bekannte MwSt. sind nicht in der Steuersumme enthalten.":
-"Nur erfasste Steuerbeträge. Keine Steuerberatung.";
+"Nur erfasste Steuerbeträge.";
 
 const groups=categoryGroups(items);
 $("categoryList").replaceChildren();
@@ -996,7 +1070,7 @@ const blob=new Blob([content],{type});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
 a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
+setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
 function csvCell(v){
@@ -1005,19 +1079,24 @@ if(/^[=+\-@\t\r]/.test(s))s="'"+s;
 return '"'+s.replace(/"/g,'""')+'"';
 }
 
+function csvDownload(name,lines){
+downloadFile(name,"\ufeff"+
+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),
+"text/csv;charset=utf-8");
+}
+
+const num=n=>n===null?"":Number(n).toFixed(2).replace(".",",");
+
 $("exportTax").onclick=()=>{
 const [from,to]=periodRange();
 const items=entries.filter(x=>x.date>=from&&x.date<=to);
 const t=taxFor(items,from,to);
-const num=n=>n===null?"":Number(n).toFixed(2).replace(".",",");
 const lines=[["Datum","Artikel oder Beleg","Brutto","MwSt."]];
 t.rows.forEach(r=>lines.push([
 r.date,r.name,num(r.gross),num(r.tax)
 ]));
 lines.push(["","Gesamt",num(sum(items)),num(t.total)]);
-downloadFile("MoneyHero-MwSt.csv","\ufeff"+
-lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),
-"text/csv;charset=utf-8");
+csvDownload("MoneyHero-MwSt.csv",lines);
 };
 
 /* BELEGSCANNER */
@@ -1132,6 +1211,7 @@ ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
 ctx.imageSmoothingQuality="high";
 ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
 bitmap.close();
+
 const img=ctx.getImageData(0,0,canvas.width,canvas.height);
 const d=img.data,hist=new Array(256).fill(0);
 for(let i=0;i<d.length;i+=4){
@@ -1231,7 +1311,7 @@ const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
 $("scanStore").value=lines[0]||"";
 $("scanDate").value=today();
 $("scanTaxTotal").value="";
-$("scanRelevant").checked=false;
+$("scanRelevant").checked=taxSuggestion(text);
 if(/\bdm\b|drogerie/i.test(text))$("scanStore").value="dm";
 const date=text.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
 if(date){
@@ -1371,37 +1451,267 @@ selectedFile=null;
 if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
 };
 
-/* BACKUP */
+/* STEUERUNTERLAGEN */
 
-$("export").onclick=()=>{
-downloadFile("moneyhero-backup.json",JSON.stringify({
-version:2,entries,budgets,receiptTaxes
-},null,2),"application/json");
+function fileToDataURL(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>reject(Error("Datei konnte nicht gelesen werden."));
+reader.readAsDataURL(file);
+});
+}
+
+function openDoc(id=null){
+editingDocId=id;
+const d=taxDocs.find(x=>x.id===id);
+$("docTitle").textContent=d?
+"Steuerunterlage bearbeiten":"Steuerunterlage hinzufügen";
+$("docName").value=d?.name||"";
+$("docDate").value=d?.date||today();
+$("docAmount").value=d?.amount??"";
+$("docCategory").value=d?.category||"Sonstiges";
+$("docNote").value=d?.note||"";
+$("docFile").value="";
+$("docFileInfo").textContent=d?.fileName?
+"Gespeicherte Datei: "+d.fileName:
+"Optional: Foto oder PDF hinzufügen.";
+$("docDialog").showModal();
+}
+
+$("newDoc").onclick=()=>openDoc();
+$("closeDoc").onclick=()=>$("docDialog").close();
+
+$("docForm").onsubmit=async e=>{
+e.preventDefault();
+const name=$("docName").value.trim();
+if(!name)return;
+const file=$("docFile").files[0];
+const old=taxDocs.slice();
+const existing=taxDocs.find(d=>d.id===editingDocId);
+let data=existing?.data||null;
+let fileName=existing?.fileName||"";
+if(file){
+if(!file.type.startsWith("image/")&&file.type!=="application/pdf"){
+alert("Bitte ein Bild oder PDF auswählen.");return;
+}
+if(file.size>2500000){
+alert("Bitte eine Datei unter 2,5 MB auswählen, damit der lokale Speicher nicht überläuft.");
+return;
+}
+try{
+data=await fileToDataURL(file);
+fileName=file.name;
+}catch(err){alert(err.message);return}
+}
+const doc={
+id:existing?.id||uid(),
+name,date:$("docDate").value,
+amount:Number($("docAmount").value),
+category:$("docCategory").value,
+note:$("docNote").value.trim(),
+data,fileName
 };
+if(existing)taxDocs=taxDocs.map(d=>d.id===existing.id?doc:d);
+else taxDocs.push(doc);
+if(persist()){
+$("docDialog").close();
+$("docYear").value=doc.date.slice(0,4);
+renderDocs();
+}else taxDocs=old;
+};
+
+function renderDocs(){
+const selected=$("docYear").value||today().slice(0,4);
+const years=new Set([today().slice(0,4),selected]);
+taxDocs.forEach(d=>{if(d.date)years.add(d.date.slice(0,4))});
+$("docYear").replaceChildren();
+["all",...Array.from(years).sort().reverse()].forEach(y=>{
+const o=document.createElement("option");
+o.value=y;o.textContent=y==="all"?"Alle Jahre":y;
+o.selected=y===selected;
+$("docYear").append(o);
+});
+const year=$("docYear").value;
+const docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year))
+.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+$("docTotal").textContent=money(docs.reduce((s,d)=>s+Number(d.amount||0),0));
+$("docCount").textContent=docs.length;
+const box=$("docList");
+box.replaceChildren();
+if(!docs.length){
+box.textContent="Noch keine Steuerunterlagen für dieses Jahr.";
+return;
+}
+docs.forEach(d=>{
+const row=document.createElement("div");
+row.className="item";
+const h=document.createElement("h3");
+h.textContent=d.name;
+const sub=document.createElement("small");
+sub.textContent=dateDE(d.date)+" · "+d.category;
+const amount=document.createElement("div");
+amount.className="price";
+amount.textContent=money(d.amount);
+row.append(h,sub,amount);
+if(d.note){
+const p=document.createElement("p");
+p.className="muted";p.textContent=d.note;
+row.append(p);
+}
+if(d.data){
+const tag=document.createElement("span");
+tag.className="tag";tag.textContent="Datei gespeichert";
+row.append(tag);
+}
+const actions=document.createElement("div");
+actions.className="itemActions";
+const view=document.createElement("button");
+view.className="secondary";view.textContent="Ansehen";
+view.disabled=!d.data;
+view.onclick=()=>viewDoc(d);
+const edit=document.createElement("button");
+edit.className="secondary";edit.textContent="Bearbeiten";
+edit.onclick=()=>openDoc(d.id);
+const del=document.createElement("button");
+del.className="secondary";del.textContent="Löschen";
+del.onclick=()=>{
+if(!confirm("Steuerunterlage wirklich löschen?"))return;
+const old=taxDocs.slice();
+taxDocs=taxDocs.filter(x=>x.id!==d.id);
+if(!persist())taxDocs=old;
+};
+actions.append(view,edit,del);
+row.append(actions);box.append(row);
+});
+}
+
+$("docYear").onchange=renderDocs;
+
+function viewDoc(d){
+if(!d.data)return;
+viewingDoc=d;
+$("viewDocTitle").textContent=d.name;
+const box=$("docPreview");
+box.replaceChildren();
+if(d.data.startsWith("data:image/")){
+const img=document.createElement("img");
+img.src=d.data;img.className="docPreview";img.alt=d.name;
+box.append(img);
+}else if(d.data.startsWith("data:application/pdf")){
+const p=document.createElement("p");
+p.textContent="PDF gespeichert. Über den Button kannst du die Datei öffnen bzw. herunterladen.";
+box.append(p);
+}else{
+box.textContent="Datei kann nicht angezeigt werden.";
+}
+$("viewDocDialog").showModal();
+}
+
+$("closeViewDoc").onclick=()=>$("viewDocDialog").close();
+$("downloadDoc").onclick=()=>{
+if(!viewingDoc?.data)return;
+const a=document.createElement("a");
+a.href=viewingDoc.data;
+a.download=viewingDoc.fileName||"Steuerunterlage";
+a.click();
+};
+
+$("exportDocs").onclick=()=>{
+const year=$("docYear").value;
+const docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year));
+const lines=[["Datum","Bezeichnung","Kategorie","Betrag","Notiz","Datei"]];
+docs.forEach(d=>lines.push([
+d.date,d.name,d.category,num(d.amount),d.note,d.fileName
+]));
+lines.push(["","Gesamt","",num(docs.reduce((s,d)=>s+Number(d.amount||0),0))]);
+csvDownload("MoneyHero-Steueruebersicht-"+year+".csv",lines);
+};
+
+function suggestDocFromEntry(x){
+if(!taxSuggestion((x.name||"")+" "+(x.store||"")))return;
+return true;
+}
+
+/* BACKUP EXPORT UND IMPORT */
+
+function exportBackup(onlyDocs=false){
+const data=onlyDocs?
+{version:3,type:"taxDocs",taxDocs}:
+{version:3,type:"moneyhero",entries,budgets,receiptTaxes,taxDocs};
+downloadFile(
+onlyDocs?"MoneyHero-Steuerunterlagen-Backup.json":
+"MoneyHero-Backup-"+today()+".json",
+JSON.stringify(data,null,2),"application/json"
+);
+}
+
+$("export").onclick=()=>exportBackup(false);
+$("backupDocs").onclick=()=>exportBackup(true);
 $("import").onclick=()=>$("backup").click();
+$("importDocs").onclick=()=>$("backup").click();
+
+function validDoc(d){
+return d&&typeof d.name==="string"&&
+typeof d.date==="string"&&
+Number.isFinite(Number(d.amount))&&Number(d.amount)>=0&&
+(!d.data||typeof d.data==="string"&&
+(/^data:image\//.test(d.data)||/^data:application\/pdf/.test(d.data)));
+}
 
 $("backup").onchange=async e=>{
 const file=e.target.files[0];
 if(!file)return;
 try{
 const data=JSON.parse(await file.text());
+const onlyDocs=data?.type==="taxDocs";
 const imported=Array.isArray(data)?data:data.entries;
+if(onlyDocs){
+if(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc))throw Error();
+}else{
 if(!Array.isArray(imported)||!imported.every(x=>
 x&&typeof x.name==="string"&&
 Number.isFinite(Number(x.price))&&Number(x.price)>0&&
 Number.isFinite(Number(x.qty))&&Number(x.qty)>0))throw Error();
-if(confirm("Vorhandene Daten durch Backup ersetzen?")){
-const old={entries,budgets,receiptTaxes};
+if(data.taxDocs&&(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc)))throw Error();
+if(data.budgets&&(typeof data.budgets!=="object"||Array.isArray(data.budgets)))throw Error();
+if(data.receiptTaxes&&!Array.isArray(data.receiptTaxes))throw Error();
+}
+
+const message=onlyDocs?
+"Vorhandene Steuerunterlagen durch dieses Backup ersetzen?":
+"Alle vorhandenen MoneyHero-Daten durch dieses Backup ersetzen?";
+if(!confirm(message)){e.target.value="";return}
+
+const old={entries,budgets,receiptTaxes,taxDocs};
+if(onlyDocs){
+taxDocs=data.taxDocs;
+}else{
 entries=imported;
 budgets=Array.isArray(data)?{}:(data.budgets||{});
 receiptTaxes=Array.isArray(data)?[]:(data.receiptTaxes||[]);
+taxDocs=Array.isArray(data)?[]:(data.taxDocs||[]);
+}
 if(!persist()){
-entries=old.entries;budgets=old.budgets;receiptTaxes=old.receiptTaxes;
+entries=old.entries;budgets=old.budgets;
+receiptTaxes=old.receiptTaxes;taxDocs=old.taxDocs;
+try{
+localStorage.setItem(KEY,JSON.stringify(entries));
+localStorage.setItem(BKEY,JSON.stringify(budgets));
+localStorage.setItem(TKEY,JSON.stringify(receiptTaxes));
+localStorage.setItem(DKEY,JSON.stringify(taxDocs));
+}catch{}
+render();
+}else{
+alert("Backup erfolgreich importiert.");
 }
+}catch{
+alert("Ungültiges oder nicht unterstütztes Backup.");
 }
-}catch{alert("Ungültiges Backup.")}
 e.target.value="";
 };
+
+/* GESAMTANSICHT */
 
 function render(){
 renderHome();
@@ -1412,6 +1722,7 @@ list("allItems",sorted);
 list("relevantList",sorted.filter(x=>x.relevant));
 renderAnalysis();
 renderBudget();
+renderDocs();
 }
 
 render();
