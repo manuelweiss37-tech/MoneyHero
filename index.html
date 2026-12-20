@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -30,8 +29,9 @@ padding-bottom:100px;
 header,main{max-width:680px;margin:auto;padding:16px}
 header{display:flex;align-items:center;gap:12px}
 .logo{
-background:var(--accent);color:white;width:46px;height:46px;
-border-radius:15px;display:grid;place-items:center;font-size:26px;
+background:var(--accent);color:white;
+width:46px;height:46px;border-radius:15px;
+display:grid;place-items:center;font-size:26px;
 }
 h1,h2,h3{margin:0}
 small,.muted{color:var(--muted)}
@@ -49,8 +49,9 @@ border-radius:16px;padding:16px;margin-bottom:12px;
 .stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile strong{font-size:25px;display:block}
 button{
-border:0;border-radius:12px;padding:13px;font-size:15px;
-font-weight:600;cursor:pointer;background:var(--accent);color:white;
+border:0;border-radius:12px;padding:13px;
+font-size:15px;font-weight:600;cursor:pointer;
+background:var(--accent);color:white;
 touch-action:manipulation;
 }
 button:disabled{opacity:.5}
@@ -71,15 +72,16 @@ padding:8px 2px calc(8px + env(safe-area-inset-bottom));
 z-index:20;
 }
 nav button{
-background:transparent;color:var(--muted);padding:5px;font-size:11px;
+background:transparent;color:var(--muted);
+padding:5px;font-size:11px;
 }
 nav button span{display:block;font-size:23px}
 nav button.active{color:var(--primary);font-weight:bold}
-
 .itemTop{
-display:flex;justify-content:space-between;align-items:center;
-gap:10px;cursor:pointer;width:100%;text-align:left;
-background:transparent;color:var(--ink);padding:0;
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;cursor:pointer;
+width:100%;text-align:left;background:transparent;
+color:var(--ink);padding:0;
 }
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
 .price{font-weight:bold;color:var(--primary);white-space:nowrap}
@@ -93,21 +95,19 @@ padding:12px;margin:12px 0;
 }
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%}
-
 #addArticle{
 position:fixed;right:20px;
 bottom:calc(86px + env(safe-area-inset-bottom));
 width:62px;height:62px;border-radius:50%;
 background:var(--accent);color:white;font-size:38px;
-font-weight:400;display:grid;place-items:center;padding:0;
-box-shadow:0 4px 14px #0005;z-index:19;
+font-weight:400;display:grid;place-items:center;
+padding:0;box-shadow:0 4px 14px #0005;z-index:19;
 }
 #home{padding-bottom:75px}
-
 #cropStage{
 position:relative;width:100%;margin:18px auto;
 overflow:hidden;border-radius:10px;background:#111;
-touch-action:none;user-select:none;-webkit-user-select:none;
+touch-action:none;user-select:none;
 }
 #cropImage{
 display:block;width:100%;height:auto;
@@ -126,18 +126,17 @@ display:grid;place-items:center;touch-action:none;z-index:3;
 .handle::after{
 content:"";width:22px;height:22px;
 border:3px solid white;background:#168b52;
-border-radius:50%;box-shadow:0 1px 5px #0008;
+border-radius:50%;
 }
 .handle[data-h="tl"]{left:0;top:0;transform:translate(-50%,-50%)}
 .handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
 .handle[data-h="bl"]{left:0;bottom:0;transform:translate(-50%,50%)}
 .handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
-
 dialog{
 width:calc(100% - 28px);max-width:480px;
 border:1px solid var(--line);border-radius:20px;
-background:var(--card);color:var(--ink);padding:20px;
-max-height:85vh;overflow:auto;
+background:var(--card);color:var(--ink);
+padding:20px;max-height:85vh;overflow:auto;
 }
 dialog::backdrop{background:#0009}
 </style>
@@ -372,26 +371,71 @@ return o;
 $("category").append(...options("Lebensmittel"));
 $("date").value=today();
 
+/* NEU: ZURÜCK-GESTE FÜR DIE APP */
+
+let currentPage="home";
+
 function page(id){
+if(!document.getElementById(id)?.classList.contains("screen"))return;
+
 document.querySelectorAll(".screen").forEach(s=>
 s.classList.toggle("active",s.id===id));
+
 document.querySelectorAll("nav button").forEach(b=>
 b.classList.toggle("active",b.dataset.page===id));
+
 $("addArticle").hidden=id!=="home";
+currentPage=id;
 window.scrollTo(0,0);
 }
 
+history.replaceState({moneyhero:true,page:"home"},"",location.href);
+
+function navigate(id){
+if(id===currentPage)return;
+
+if(id==="home"){
+page("home");
+history.replaceState({moneyhero:true,page:"home"},"",location.href);
+return;
+}
+
+if(currentPage==="home"){
+history.pushState({moneyhero:true,page:id},"",location.href);
+}else{
+history.replaceState({moneyhero:true,page:id},"",location.href);
+}
+
+page(id);
+}
+
+window.addEventListener("popstate",e=>{
+if($("editDialog").open){
+$("editDialog").close();
+editingIndex=-1;
+}
+
+if(e.state&&e.state.moneyhero){
+page(e.state.page||"home");
+}else{
+page("home");
+history.replaceState({moneyhero:true,page:"home"},"",location.href);
+}
+});
+
 document.querySelectorAll("nav button").forEach(b=>{
-b.onclick=()=>page(b.dataset.page);
+b.onclick=()=>navigate(b.dataset.page);
 });
 
 $("addArticle").onclick=()=>{
-page("receipts");
+navigate("receipts");
 $("manualPanel").scrollIntoView({
 behavior:"smooth",block:"start"
 });
 setTimeout(()=>$("name").focus({preventScroll:true}),350);
 };
+
+/* AUSWERTUNG */
 
 function sum(a){
 return a.reduce((s,x)=>
@@ -408,13 +452,23 @@ $("editQty").value=x.qty||1;
 $("editStore").value=x.store||"";
 $("editDate").value=x.date||today();
 $("editCategory").replaceChildren(...options(x.category||"Sonstiges"));
+
+history.pushState({moneyhero:true,page:currentPage,dialog:true},"",location.href);
 $("editDialog").showModal();
 }
 
-$("closeEdit").onclick=()=>{
+function closeEdit(){
 $("editDialog").close();
 editingIndex=-1;
-};
+if(history.state?.dialog)history.back();
+}
+
+$("closeEdit").onclick=closeEdit;
+
+$("editDialog").addEventListener("cancel",e=>{
+e.preventDefault();
+closeEdit();
+});
 
 $("editForm").onsubmit=e=>{
 e.preventDefault();
@@ -423,18 +477,15 @@ const name=$("editName").value.trim();
 if(!name){alert("Bitte Produktname eingeben.");return;}
 const old={...entries[editingIndex]};
 entries[editingIndex]={
-...old,
-name,
+...old,name,
 price:Number($("editPrice").value),
 qty:Number($("editQty").value),
 category:$("editCategory").value,
 store:$("editStore").value.trim(),
 date:$("editDate").value
 };
-if(save()){
-$("editDialog").close();
-editingIndex=-1;
-}else entries[editingIndex]=old;
+if(save())closeEdit();
+else entries[editingIndex]=old;
 };
 
 $("deleteEdit").onclick=()=>{
@@ -442,13 +493,11 @@ if(editingIndex<0||!entries[editingIndex])return;
 if(!confirm("Diesen Artikel wirklich löschen?"))return;
 const old=entries.slice();
 entries.splice(editingIndex,1);
-if(save()){
-$("editDialog").close();
-editingIndex=-1;
-}else entries=old;
+if(save())closeEdit();
+else entries=old;
 };
 
-/* Artikel mit ausklappbaren Optionen */
+/* ARTIKELLISTEN */
 
 function list(target,items){
 const box=$(target);
@@ -461,7 +510,6 @@ return;
 
 items.forEach(x=>{
 const index=entries.indexOf(x);
-
 const row=document.createElement("div");
 row.className="item";
 
@@ -471,7 +519,6 @@ top.className="itemTop";
 top.setAttribute("aria-expanded","false");
 
 const left=document.createElement("div");
-
 const name=document.createElement("b");
 name.textContent=x.name;
 
@@ -490,7 +537,6 @@ left.append(name,sub);
 const price=document.createElement("span");
 price.className="price";
 price.textContent=money(Number(x.price)*(Number(x.qty)||1));
-
 top.append(left,price);
 
 const actions=document.createElement("div");
@@ -579,11 +625,11 @@ date:$("date").value
 if(save()){
 e.target.reset();
 $("date").value=today();
-page("home");
+navigate("home");
 }else entries.pop();
 };
 
-/* Belegscanner */
+/* BELEGSCANNER */
 
 let busy=false,worker=null,ocrPromise=null;
 let selectedFile=null,previewURL=null;
@@ -982,7 +1028,7 @@ previewURL=null;
 }
 };
 
-/* Backup */
+/* BACKUP */
 
 $("export").onclick=()=>{
 const blob=new Blob([JSON.stringify(entries,null,2)],{
@@ -1021,6 +1067,7 @@ e.target.value="";
 };
 
 render();
+page("home");
 </script>
 </body>
 </html>
