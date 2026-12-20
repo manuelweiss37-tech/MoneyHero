@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -6,1109 +7,452 @@
 <meta name="theme-color" content="#173b35">
 <link rel="manifest" href="/MoneyHero/manifest.webmanifest">
 <title>MoneyHero</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
---bg:#f3f7f4;
---card:#ffffff;
---primary:#173b35;
---ink:#172522;
---muted:#697b72;
---line:#dce5df;
-}
+:root{--bg:#f3f7f4;--card:#fff;--primary:#173b35;--ink:#172522;--muted:#697b72;--line:#dce5df}
 @media(prefers-color-scheme:dark){
-:root{
---bg:#101914;
---card:#1c2922;
---primary:#a4e7c4;
---ink:#edf5f0;
---muted:#a4b5ad;
---line:#35463e;
-}
+:root{--bg:#101914;--card:#1c2922;--primary:#a4e7c4;--ink:#edf5f0;--muted:#a4b5ad;--line:#35463e}
 }
 [hidden]{display:none!important}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font-family:system-ui,Arial,sans-serif;
-padding-bottom:100px;
-}
-header,main{
-max-width:680px;
-margin:auto;
-padding:16px;
-}
-header{
-display:flex;
-align-items:center;
-gap:12px;
-}
-.logo{
-background:#173b35;
-color:white;
-width:46px;
-height:46px;
-border-radius:15px;
-display:grid;
-place-items:center;
-font-size:26px;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;padding-bottom:100px}
+header,main{max-width:680px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:12px}
+.logo{background:#173b35;color:white;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:26px}
 h1,h2,h3{margin:0}
 small,.muted{color:var(--muted)}
 .screen{display:none}
 .screen.active{display:block}
-.hero{
-background:linear-gradient(135deg,#173b35,#285d4f);
-color:white;
-padding:24px;
-border-radius:22px;
-}
-.amount{
-font-size:36px;
-font-weight:800;
-margin:8px 0;
-}
-.panel,.tile,.item{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:16px;
-padding:16px;
-margin-bottom:12px;
-}
-.stats,.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-}
-.tile strong{
-font-size:25px;
-display:block;
-}
-button{
-border:0;
-border-radius:12px;
-padding:13px;
-font-size:15px;
-font-weight:600;
-cursor:pointer;
-background:#173b35;
-color:white;
-}
+.hero{background:linear-gradient(135deg,#173b35,#285d4f);color:white;padding:24px;border-radius:22px}
+.amount{font-size:36px;font-weight:800;margin:8px 0}
+.panel,.tile,.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile strong{font-size:25px;display:block}
+button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;background:#173b35;color:white}
 button:disabled{opacity:.5}
 .full{width:100%;margin-top:10px}
-.secondary{
-background:var(--line);
-color:var(--ink);
-}
-label{
-display:block;
-font-size:13px;
-margin:12px 0 5px;
-}
-input,select,textarea{
-width:100%;
-padding:11px;
-border-radius:10px;
-border:1px solid var(--line);
-background:var(--card);
-color:var(--ink);
-font-size:16px;
-}
-nav{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:var(--card);
-border-top:1px solid var(--line);
-display:flex;
-justify-content:space-around;
-padding:8px 2px calc(8px + env(safe-area-inset-bottom));
-z-index:20;
-}
-nav button{
-background:transparent;
-color:var(--muted);
-padding:5px;
-font-size:11px;
-}
-nav button span{
-display:block;
-font-size:23px;
-}
-nav button.active{
-color:var(--primary);
-font-weight:bold;
-}
-.item{
-display:flex;
-justify-content:space-between;
-gap:10px;
-}
-.price{
-font-weight:bold;
-color:var(--primary);
-}
+.secondary{background:var(--line);color:var(--ink)}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{background:transparent;color:var(--muted);padding:5px;font-size:11px}
+nav button span{display:block;font-size:23px}
+nav button.active{color:var(--primary);font-weight:bold}
+.item{display:flex;justify-content:space-between;gap:10px}
+.price{font-weight:bold;color:var(--primary);white-space:nowrap}
 .section{margin:18px 0 12px}
-.scanrow{
-border:1px solid var(--line);
-border-radius:12px;
-padding:12px;
-margin:12px 0;
-}
-pre{
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-}
-#preview{
-width:100%;
-max-height:450px;
-object-fit:contain;
-border-radius:12px;
-}
+.scanrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%}
+#cropStage{position:relative;width:100%;margin:12px auto;overflow:hidden;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cropImage{display:block;width:100%;height:auto;pointer-events:none}
+#cropOverlay{position:absolute;inset:0;touch-action:none}
+#cropRect{position:absolute;border:2px solid #68ffac;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;touch-action:none}
+.handle{position:absolute;width:26px;height:26px;border:3px solid white;background:#168b52;border-radius:50%;box-shadow:0 1px 5px #0008;touch-action:none}
+.handle[data-h="tl"]{left:0;top:0;transform:translate(-50%,-50%)}
+.handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
+.handle[data-h="bl"]{left:0;bottom:0;transform:translate(-50%,50%)}
+.handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="logo">€</div>
-<div>
-<h1>MoneyHero</h1>
-<small>Shop smart. Save more.</small>
-</div>
+<div><h1>MoneyHero</h1><small>Shop smart. Save more.</small></div>
 </header>
-
 <main>
-
 <section id="home" class="screen active">
-
-<div class="hero">
-Ausgaben diesen Monat
-<div class="amount" id="monthTotal">0,00 €</div>
-Dein Finanzüberblick
-</div>
-
+<div class="hero">Ausgaben diesen Monat<div class="amount" id="monthTotal">0,00 €</div>Dein Finanzüberblick</div>
 <div class="stats" style="margin-top:12px">
-<div class="tile">
-<strong id="count">0</strong>
-Artikel
+<div class="tile"><strong id="count">0</strong>Artikel</div>
+<div class="tile"><strong id="catCount">0</strong>Kategorien</div>
 </div>
-<div class="tile">
-<strong id="catCount">0</strong>
-Kategorien
-</div>
-</div>
-
-<button class="full" id="homeScan">
-📸 Beleg scannen
-</button>
-
+<button class="full" id="homeScan">📸 Beleg scannen</button>
 <h2 class="section">Letzte Einkäufe</h2>
 <div id="recent"></div>
-
 </section>
-
 <section id="receipts" class="screen">
-
 <div class="panel">
-
 <h2>📸 Beleg scannen</h2>
-
-<p class="muted">
-Fotografiere einen Kassenbon oder wähle ein Bild.
-</p>
-
-<button class="full" id="cameraBtn">
-📷 Kamera öffnen
-</button>
-
-<button class="full secondary" id="galleryBtn">
-🖼️ Foto auswählen
-</button>
-
-<input id="cameraFile" type="file"
-accept="image/*" capture="environment" hidden>
-
-<input id="galleryFile" type="file"
-accept="image/*" hidden>
-
-<img id="preview" alt="Belegvorschau" hidden>
-
+<p class="muted">Fotografiere einen Kassenbon oder wähle ein Bild.</p>
+<button class="full" id="cameraBtn">📷 Kamera öffnen</button>
+<button class="full secondary" id="galleryBtn">🖼️ Foto auswählen</button>
+<input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
+<input id="galleryFile" type="file" accept="image/*" hidden>
 <div id="cropControls" hidden>
-
-<h3 class="section">Bild zuschneiden</h3>
-
-<p class="muted">
-Passe den Ausschnitt so an, dass nur der
-Kassenzettel sichtbar ist.
-</p>
-
-<label>Oben abschneiden</label>
-<input id="cropTop" type="range" min="0" max="40" value="0">
-
-<label>Unten abschneiden</label>
-<input id="cropBottom" type="range" min="0" max="40" value="0">
-
-<label>Links abschneiden</label>
-<input id="cropLeft" type="range" min="0" max="40" value="0">
-
-<label>Rechts abschneiden</label>
-<input id="cropRight" type="range" min="0" max="40" value="0">
-
-<button class="full" id="startScan">
-🔍 Beleg jetzt erkennen
-</button>
-
+<h3 class="section">Ausschnitt einstellen</h3>
+<p class="muted">Ziehe die grünen Ecken mit dem Finger an den Rand des Zettels. Den Rahmen kannst du auch als Ganzes verschieben.</p>
+<div id="cropStage">
+<img id="cropImage" alt="Beleg zum Zuschneiden" draggable="false">
+<div id="cropOverlay">
+<div id="cropRect">
+<div class="handle" data-h="tl"></div>
+<div class="handle" data-h="tr"></div>
+<div class="handle" data-h="bl"></div>
+<div class="handle" data-h="br"></div>
 </div>
-
+</div>
+</div>
+<button class="full secondary" id="resetCrop">Ganzes Bild auswählen</button>
+<button class="full" id="startScan">🔍 Beleg jetzt erkennen</button>
+</div>
 <p id="status" role="status"></p>
-
-<progress id="progress" max="100" value="0" hidden>
-</progress>
-
+<progress id="progress" max="100" value="0" hidden></progress>
 </div>
-
 <div id="review" class="panel" hidden>
-
 <h2>Erkennung überprüfen</h2>
-
-<p class="muted">
-Bitte alle Artikel, Mengen und Preise kontrollieren.
-</p>
-
-<label>Geschäft</label>
-<input id="scanStore">
-
-<label>Kaufdatum</label>
-<input type="date" id="scanDate">
-
+<p class="muted">Bitte Artikel, Mengen und Preise kontrollieren.</p>
+<label>Geschäft</label><input id="scanStore">
+<label>Kaufdatum</label><input type="date" id="scanDate">
 <div id="scanRows"></div>
-
-<button class="full secondary" id="addRow">
-Weitere Position
-</button>
-
-<details style="margin-top:15px">
-<summary>Erkannten Originaltext ansehen</summary>
-<pre id="rawText"></pre>
-</details>
-
-<button class="full" id="saveScan">
-Geprüfte Artikel speichern
-</button>
-
-<button class="full secondary" id="cancelScan">
-Abbrechen
-</button>
-
+<button class="full secondary" id="addRow">Weitere Position</button>
+<details><summary>Erkannten Originaltext ansehen</summary><pre id="rawText"></pre></details>
+<button class="full" id="saveScan">Geprüfte Artikel speichern</button>
+<button class="full secondary" id="cancelScan">Abbrechen</button>
 </div>
-
 <div class="panel">
-
 <h2>Artikel manuell erfassen</h2>
-
 <form id="itemForm">
-
-<label>Produktname</label>
-<input id="name" required>
-
+<label>Produktname</label><input id="name" required>
 <div class="grid">
-
-<div>
-<label>Einzelpreis (€)</label>
-<input id="price" type="number"
-step="0.01" min="0.01" required>
+<div><label>Einzelpreis (€)</label><input id="price" type="number" step="0.01" min="0.01" required></div>
+<div><label>Menge</label><input id="qty" type="number" step="0.01" min="0.01" value="1" required></div>
 </div>
-
-<div>
-<label>Menge</label>
-<input id="qty" type="number"
-step="0.01" min="0.01" value="1" required>
-</div>
-
-</div>
-
-<label>Kategorie</label>
-<select id="category"></select>
-
-<label>Geschäft</label>
-<input id="store">
-
-<label>Datum</label>
-<input id="date" type="date" required>
-
-<button class="full">
-Artikel speichern
-</button>
-
+<label>Kategorie</label><select id="category"></select>
+<label>Geschäft</label><input id="store">
+<label>Datum</label><input id="date" type="date" required>
+<button class="full">Artikel speichern</button>
 </form>
 </div>
-
-<h2 class="section">Alle Einkäufe</h2>
-<div id="allItems"></div>
-
+<h2 class="section">Alle Einkäufe</h2><div id="allItems"></div>
 </section>
-
 <section id="categories" class="screen">
-
-<h2 class="section">Kategorien</h2>
-<div id="categoryList"></div>
-
+<h2 class="section">Kategorien</h2><div id="categoryList"></div>
 </section>
-
 <section id="analysis" class="screen">
-
 <h2 class="section">Auswertung</h2>
-
-<div class="panel">
-Gesamtausgaben
-<div class="amount" id="total">0,00 €</div>
-</div>
-
+<div class="panel">Gesamtausgaben<div class="amount" id="total">0,00 €</div></div>
 <div id="months"></div>
-
 </section>
-
 <section id="settings" class="screen">
-
 <div class="panel">
-
 <h2>Einstellungen</h2>
-
-<p class="muted">
-Einkaufsdaten werden lokal gespeichert.
-</p>
-
-<button class="full secondary" id="export">
-Daten exportieren
-</button>
-
-<button class="full secondary" id="import">
-Backup importieren
-</button>
-
+<p class="muted">Einkaufsdaten werden lokal gespeichert.</p>
+<button class="full secondary" id="export">Daten exportieren</button>
+<button class="full secondary" id="import">Backup importieren</button>
 <input type="file" id="backup" accept=".json" hidden>
-
 </div>
-
 </section>
-
 </main>
-
 <nav>
-
-<button data-page="home" class="active">
-<span>⌂</span>Start
-</button>
-
-<button data-page="receipts">
-<span>▤</span>Belege
-</button>
-
-<button data-page="categories">
-<span>▦</span>Kategorien
-</button>
-
-<button data-page="analysis">
-<span>◷</span>Analyse
-</button>
-
-<button data-page="settings">
-<span>⚙</span>Mehr
-</button>
-
+<button data-page="home" class="active"><span>⌂</span>Start</button>
+<button data-page="receipts"><span>▤</span>Belege</button>
+<button data-page="categories"><span>▦</span>Kategorien</button>
+<button data-page="analysis"><span>◷</span>Analyse</button>
+<button data-page="settings"><span>⚙</span>Mehr</button>
 </nav>
-
 <script>
-
 const $=id=>document.getElementById(id);
-
 const KEY="moneyhero_items_v1";
-
-const cats=[
-"Lebensmittel",
-"Getränke",
-"Süßigkeiten",
-"Drogerie",
-"Tierbedarf",
-"Haushalt",
-"Kleidung",
-"Sonstiges"
-];
-
+const cats=["Lebensmittel","Getränke","Süßigkeiten","Drogerie","Tierbedarf","Haushalt","Kleidung","Sonstiges"];
 function today(){
 const d=new Date();
-return d.getFullYear()+"-"+
-String(d.getMonth()+1).padStart(2,"0")+"-"+
-String(d.getDate()).padStart(2,"0");
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
-
-function money(n){
-return Number(n).toLocaleString("de-DE",{
-style:"currency",
-currency:"EUR"
-});
-}
-
+function money(n){return Number(n).toLocaleString("de-DE",{style:"currency",currency:"EUR"})}
 function load(){
-try{
-const a=JSON.parse(localStorage.getItem(KEY)||"[]");
-return Array.isArray(a)?a:[];
-}catch{return []}
+try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}
+catch{return []}
 }
-
 let entries=load();
-
 function save(){
-try{
-localStorage.setItem(KEY,JSON.stringify(entries));
-render();
-return true;
-}catch{
-alert("Speichern fehlgeschlagen.");
-return false;
+try{localStorage.setItem(KEY,JSON.stringify(entries));render();return true}
+catch{alert("Speichern fehlgeschlagen.");return false}
 }
-}
-
 function categoryFor(name){
 const n=name.toLowerCase();
-
-if(/hund|katze|tier|futter/.test(n))
-return "Tierbedarf";
-
-if(/cola|wasser|saft|bier|limonade|getränk|tee|drink/.test(n))
-return "Getränke";
-
-if(/schoko|gummi|bonbon|keks|süß|chips|riegel/.test(n))
-return "Süßigkeiten";
-
-if(/shampoo|seife|deo|zahnpasta|dusch|dm |kosmetik|tücher/.test(n))
-return "Drogerie";
-
-if(/wasch|spül|reiniger|papier|staubsauger|tasche/.test(n))
-return "Haushalt";
-
-if(/shirt|hose|schuhe|jacke/.test(n))
-return "Kleidung";
-
+if(/hund|katze|tier|futter/.test(n))return "Tierbedarf";
+if(/cola|wasser|saft|bier|limonade|getränk|tee|drink/.test(n))return "Getränke";
+if(/schoko|gummi|bonbon|keks|süß|chips|riegel/.test(n))return "Süßigkeiten";
+if(/shampoo|seife|deo|zahnpasta|dusch|kosmetik|tücher/.test(n))return "Drogerie";
+if(/wasch|spül|reiniger|papier|staubsauger|tasche/.test(n))return "Haushalt";
+if(/shirt|hose|schuhe|jacke/.test(n))return "Kleidung";
 return "Lebensmittel";
 }
-
 function options(selected){
 return cats.map(c=>{
-const o=document.createElement("option");
-o.value=c;
-o.textContent=c;
-o.selected=c===selected;
-return o;
+const o=document.createElement("option");o.value=c;o.textContent=c;o.selected=c===selected;return o;
 });
 }
-
 $("category").append(...options("Lebensmittel"));
 $("date").value=today();
-
 function page(id){
-document.querySelectorAll(".screen").forEach(s=>
-s.classList.toggle("active",s.id===id));
-
-document.querySelectorAll("nav button").forEach(b=>
-b.classList.toggle("active",b.dataset.page===id));
-
+document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 window.scrollTo(0,0);
 }
-
-document.querySelectorAll("nav button").forEach(b=>{
-b.onclick=()=>page(b.dataset.page);
-});
-
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
 $("homeScan").onclick=()=>page("receipts");
-
-function sum(a){
-return a.reduce((s,x)=>
-s+(Number(x.price)||0)*(Number(x.qty)||1),0);
-}
-
+function sum(a){return a.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.qty)||1),0)}
 function list(target,items){
-const box=$(target);
-box.replaceChildren();
-
-if(!items.length){
-box.textContent="Noch keine Einkäufe.";
-return;
-}
-
+const box=$(target);box.replaceChildren();
+if(!items.length){box.textContent="Noch keine Einkäufe.";return}
 items.forEach(x=>{
-const row=document.createElement("div");
-row.className="item";
-
+const row=document.createElement("div");row.className="item";
 const left=document.createElement("div");
-
-const name=document.createElement("b");
-name.textContent=x.name;
-
-const sub=document.createElement("small");
-sub.style.display="block";
-
-sub.textContent=
-(x.category||"Sonstiges")+" · "+
-(x.store||"")+" · "+
-(x.date||"")+" · Menge: "+(x.qty||1);
-
+const name=document.createElement("b");name.textContent=x.name;
+const sub=document.createElement("small");sub.style.display="block";
+sub.textContent=(x.category||"Sonstiges")+" · "+(x.store||"")+" · "+(x.date||"")+" · Menge: "+(x.qty||1);
 left.append(name,sub);
-
-const price=document.createElement("span");
-price.className="price";
+const price=document.createElement("span");price.className="price";
 price.textContent=money(Number(x.price)*(Number(x.qty)||1));
-
-row.append(left,price);
-box.append(row);
+row.append(left,price);box.append(row);
 });
 }
-
 function render(){
-
-$("monthTotal").textContent=money(sum(
-entries.filter(x=>String(x.date).startsWith(today().slice(0,7)))
-));
-
+$("monthTotal").textContent=money(sum(entries.filter(x=>String(x.date).startsWith(today().slice(0,7)))));
 $("count").textContent=entries.length;
-
-$("catCount").textContent=new Set(
-entries.map(x=>x.category)
-).size;
-
+$("catCount").textContent=new Set(entries.map(x=>x.category)).size;
 $("total").textContent=money(sum(entries));
-
-const sorted=entries.slice().sort((a,b)=>
-String(b.date).localeCompare(String(a.date)));
-
-list("recent",sorted.slice(0,5));
-list("allItems",sorted);
-
+const sorted=entries.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+list("recent",sorted.slice(0,5));list("allItems",sorted);
 function groups(target,key){
 const map=new Map();
-
-entries.forEach(x=>{
-const k=key(x);
-map.set(k,(map.get(k)||0)+
-Number(x.price)*(Number(x.qty)||1));
-});
-
-const box=$(target);
-box.replaceChildren();
-
+entries.forEach(x=>{const k=key(x);map.set(k,(map.get(k)||0)+Number(x.price)*(Number(x.qty)||1))});
+const box=$(target);box.replaceChildren();
 map.forEach((v,k)=>{
-const row=document.createElement("div");
-row.className="item";
-row.textContent=k+" – "+money(v);
-box.append(row);
+const row=document.createElement("div");row.className="item";row.textContent=k+" – "+money(v);box.append(row);
 });
 }
-
 groups("categoryList",x=>x.category||"Sonstiges");
 groups("months",x=>String(x.date).slice(0,7));
 }
-
 $("itemForm").onsubmit=e=>{
 e.preventDefault();
-
-entries.push({
-id:Date.now()+"-"+Math.random(),
-name:$("name").value.trim(),
-price:Number($("price").value),
-qty:Number($("qty").value),
-category:$("category").value,
-store:$("store").value.trim(),
-date:$("date").value
-});
-
-save();
-e.target.reset();
-$("date").value=today();
+entries.push({id:Date.now()+"-"+Math.random(),name:$("name").value.trim(),
+price:Number($("price").value),qty:Number($("qty").value),category:$("category").value,
+store:$("store").value.trim(),date:$("date").value});
+if(save()){e.target.reset();$("date").value=today()}else entries.pop();
 };
-
-let busy=false;
-let worker=null;
-let ocrPromise=null;
-let selectedFile=null;
-let previewURL=null;
-
+let busy=false,worker=null,ocrPromise=null,selectedFile=null,previewURL=null;
+let crop={x:0,y:0,w:1,h:1},drag=null;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function drawCrop(){
+const r=$("cropRect");
+r.style.left=(crop.x*100)+"%";r.style.top=(crop.y*100)+"%";
+r.style.width=(crop.w*100)+"%";r.style.height=(crop.h*100)+"%";
+}
+function resetCrop(){crop={x:0,y:0,w:1,h:1};drawCrop()}
+$("resetCrop").onclick=resetCrop;
+const overlay=$("cropOverlay");
+overlay.addEventListener("pointerdown",e=>{
+if(busy)return;
+const handle=e.target.closest(".handle");
+if(!handle&&!e.target.closest("#cropRect"))return;
+e.preventDefault();
+const b=overlay.getBoundingClientRect();
+drag={id:e.pointerId,mode:handle?handle.dataset.h:"move",
+px:e.clientX,py:e.clientY,bw:b.width,bh:b.height,start:{...crop}};
+overlay.setPointerCapture(e.pointerId);
+});
+overlay.addEventListener("pointermove",e=>{
+if(!drag||drag.id!==e.pointerId)return;
+e.preventDefault();
+const dx=(e.clientX-drag.px)/drag.bw,dy=(e.clientY-drag.py)/drag.bh;
+const s=drag.start;
+const minX=Math.min(.12,35/drag.bw),minY=Math.min(.12,35/drag.bh);
+if(drag.mode==="move"){
+crop.x=clamp(s.x+dx,0,1-s.w);crop.y=clamp(s.y+dy,0,1-s.h);
+}else{
+let l=s.x,t=s.y,r=s.x+s.w,b=s.y+s.h;
+if(drag.mode.includes("l"))l=clamp(l+dx,0,r-minX);
+if(drag.mode.includes("r"))r=clamp(r+dx,l+minX,1);
+if(drag.mode.includes("t"))t=clamp(t+dy,0,b-minY);
+if(drag.mode.includes("b"))b=clamp(b+dy,t+minY,1);
+crop={x:l,y:t,w:r-l,h:b-t};
+}
+drawCrop();
+});
+function endDrag(){drag=null}
+overlay.addEventListener("pointerup",endDrag);
+overlay.addEventListener("pointercancel",endDrag);
+overlay.addEventListener("lostpointercapture",endDrag);
 $("cameraBtn").onclick=()=>$("cameraFile").click();
 $("galleryBtn").onclick=()=>$("galleryFile").click();
-
 function selectFile(file){
-
 if(!file||busy)return;
-
 selectedFile=file;
-
 if(previewURL)URL.revokeObjectURL(previewURL);
-
 previewURL=URL.createObjectURL(file);
-
-$("preview").src=previewURL;
-$("preview").hidden=false;
-$("cropControls").hidden=false;
-$("review").hidden=true;
-
-$("status").textContent=
-"Bitte den Bildausschnitt prüfen und anschließend auf Beleg erkennen drücken.";
-
-["cropTop","cropBottom","cropLeft","cropRight"].forEach(id=>{
-$(id).value=0;
-});
-
+$("cropImage").src=previewURL;
+$("cropControls").hidden=false;$("review").hidden=true;
+$("status").textContent="Rahmen einstellen und anschließend Beleg erkennen.";
+resetCrop();
 }
-
 ["cameraFile","galleryFile"].forEach(id=>{
-$(id).onchange=e=>{
-const file=e.target.files[0];
-e.target.value="";
-selectFile(file);
-};
+$(id).onchange=e=>{const file=e.target.files[0];e.target.value="";selectFile(file)};
 });
-
 function loadOCR(){
-
 if(window.Tesseract)return Promise.resolve();
 if(ocrPromise)return ocrPromise;
-
 ocrPromise=new Promise((resolve,reject)=>{
-
 const s=document.createElement("script");
-
 s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-
-s.onload=()=>{
-if(window.Tesseract)resolve();
-else reject(Error("OCR nicht verfügbar"));
-};
-
+s.onload=()=>window.Tesseract?resolve():reject(Error("OCR nicht verfügbar"));
 s.onerror=()=>reject(Error("Texterkennung konnte nicht geladen werden"));
-
 document.head.append(s);
-
-}).catch(e=>{
-ocrPromise=null;
-throw e;
-});
-
+}).catch(e=>{ocrPromise=null;throw e});
 return ocrPromise;
 }
-
 async function prepare(file){
-
 const bitmap=await createImageBitmap(file);
-
-const w=bitmap.width;
-const h=bitmap.height;
-
-const left=Number($("cropLeft").value)/100;
-const right=Number($("cropRight").value)/100;
-const top=Number($("cropTop").value)/100;
-const bottom=Number($("cropBottom").value)/100;
-
-const sx=Math.round(w*left);
-const sy=Math.round(h*top);
-
-const sw=Math.max(1,Math.round(w*(1-left-right)));
-const sh=Math.max(1,Math.round(h*(1-top-bottom)));
-
+const w=bitmap.width,h=bitmap.height;
+const sx=Math.round(crop.x*w),sy=Math.round(crop.y*h);
+const sw=Math.max(1,Math.min(w-sx,Math.round(crop.w*w)));
+const sh=Math.max(1,Math.min(h-sy,Math.round(crop.h*h)));
 const scale=Math.min(3,3200/Math.max(sw,sh));
-
 const canvas=document.createElement("canvas");
-
 canvas.width=Math.max(1,Math.round(sw*scale));
 canvas.height=Math.max(1,Math.round(sh*scale));
-
-const ctx=canvas.getContext("2d",{
-willReadFrequently:true
-});
-
-ctx.fillStyle="#ffffff";
-ctx.fillRect(0,0,canvas.width,canvas.height);
-
-ctx.imageSmoothingEnabled=true;
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
 ctx.imageSmoothingQuality="high";
-
-ctx.drawImage(
-bitmap,
-sx,sy,sw,sh,
-0,0,canvas.width,canvas.height
-);
-
+ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
 bitmap.close();
-
-const img=ctx.getImageData(
-0,0,canvas.width,canvas.height
-);
-
-const d=img.data;
-const hist=new Array(256).fill(0);
-
+const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+const d=img.data,hist=new Array(256).fill(0);
 for(let i=0;i<d.length;i+=4){
-
-const g=Math.round(
-d[i]*0.299+
-d[i+1]*0.587+
-d[i+2]*0.114
-);
-
-d[i]=d[i+1]=d[i+2]=g;
-hist[g]++;
-
+const g=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);
+d[i]=d[i+1]=d[i+2]=g;hist[g]++;
 }
-
 const pixels=d.length/4;
-
-let low=0;
-let high=255;
-let n=0;
-
-while(low<255&&n<pixels*0.02){
-n+=hist[low];
-low++;
-}
-
+let low=0,high=255,n=0;
+while(low<255&&n<pixels*.02)n+=hist[low++];
 n=0;
-
-while(high>low&&n<pixels*0.02){
-n+=hist[high];
-high--;
-}
-
+while(high>low&&n<pixels*.02)n+=hist[high--];
 const range=Math.max(1,high-low);
-
 for(let i=0;i<d.length;i+=4){
-
-let g=(d[i]-low)*255/range;
-
-g=Math.max(0,Math.min(255,g));
-
+const g=clamp((d[i]-low)*255/range,0,255);
 d[i]=d[i+1]=d[i+2]=g;
-
 }
-
 ctx.putImageData(img,0,0);
-
 return canvas;
 }
-
 function addRow(name="",price="",qty=1){
-
-const row=document.createElement("div");
-row.className="scanrow";
-
+const row=document.createElement("div");row.className="scanrow";
 row.innerHTML=`
-<label>Produkt</label>
-<input class="sName">
-
+<label>Produkt</label><input class="sName">
 <div class="grid">
-
-<div>
-<label>Einzelpreis €</label>
-<input class="sPrice" type="number" step="0.01">
+<div><label>Einzelpreis €</label><input class="sPrice" type="number" step="0.01"></div>
+<div><label>Menge</label><input class="sQty" type="number" step="0.01"></div>
 </div>
-
-<div>
-<label>Menge</label>
-<input class="sQty" type="number" step="0.01">
-</div>
-
-</div>
-
-<label>Kategorie</label>
-<select class="sCat"></select>
-
-<button type="button" class="secondary full sRemove">
-Position entfernen
-</button>
-`;
-
+<label>Kategorie</label><select class="sCat"></select>
+<button type="button" class="secondary full sRemove">Position entfernen</button>`;
 row.querySelector(".sName").value=name;
 row.querySelector(".sPrice").value=price;
 row.querySelector(".sQty").value=qty;
-
-row.querySelector(".sCat").append(
-...options(categoryFor(name))
-);
-
+row.querySelector(".sCat").append(...options(categoryFor(name)));
 row.querySelector(".sRemove").onclick=()=>row.remove();
-
 $("scanRows").append(row);
 }
-
 $("addRow").onclick=()=>addRow();
-
 function parseReceipt(text){
-
-const lines=text.split(/\r?\n/)
-.map(x=>x.trim())
-.filter(Boolean);
-
+const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
 $("scanRows").replaceChildren();
-
 $("scanStore").value=lines[0]||"";
 $("scanDate").value=today();
-
-if(/\bdm\b|drogerie/i.test(text)){
-$("scanStore").value="dm";
-}
-
-const date=text.match(
-/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/
-);
-
+if(/\bdm\b|drogerie/i.test(text))$("scanStore").value="dm";
+const date=text.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
 if(date){
-
-const day=Number(date[1]);
-const month=Number(date[2]);
-const year=Number(date[3]);
-
+const day=Number(date[1]),month=Number(date[2]);
 if(day>=1&&day<=31&&month>=1&&month<=12){
-
-$("scanDate").value=
-year+"-"+
-String(month).padStart(2,"0")+"-"+
-String(day).padStart(2,"0");
-
+$("scanDate").value=date[3]+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
 }
-
 }
-
 let count=0;
-
 for(const line of lines){
-
-if(/summe|gesamt|mwst|ust\b|rückgeld|gegeben|zahlung|karte|steuer|rabatt|pfand|eur\b|wechselgeld|total|netto|brutto|bezahlt|mastercard|visa|payback|punkte|punktestand|fiskal|signatur|öffnungszeiten/i.test(line))
-continue;
-
-const m=line.match(
-/^(.+?)\s+(\d{1,4}[,.]\d{2})\s*(?:[A-Z*]|\d)?\s*$/i
-);
-
+if(/summe|gesamt|mwst|ust\b|rückgeld|gegeben|zahlung|karte|steuer|rabatt|pfand|eur\b|wechselgeld|total|netto|brutto|bezahlt|mastercard|visa|payback|punkte|punktestand|fiskal|signatur|öffnungszeiten/i.test(line))continue;
+const m=line.match(/^(.+?)\s+(\d{1,4}[,.]\d{2})\s*(?:[A-Z*]|\d)?\s*$/i);
 if(!m)continue;
-
-let name=m[1].trim();
-const price=Number(m[2].replace(",","."));
-
-if(name.length<3||price<=0)continue;
-if(!/[a-zäöüß]/i.test(name))continue;
-if(/^\d+$/.test(name))continue;
-
-addRow(name,price,1);
-count++;
-
+const name=m[1].trim(),price=Number(m[2].replace(",","."));
+if(name.length<3||price<=0||!/[a-zäöüß]/i.test(name))continue;
+addRow(name,price,1);count++;
 }
-
 if(!count)addRow();
-
-$("rawText").textContent=text;
-$("review").hidden=false;
-
-$("status").textContent=count?
-count+" mögliche Artikel erkannt. Bitte überprüfen.":
-"Keine sicheren Artikel erkannt. Bitte Originaltext prüfen.";
-
+$("rawText").textContent=text;$("review").hidden=false;
+$("status").textContent=count?count+" mögliche Artikel erkannt. Bitte überprüfen.":"Keine sicheren Artikel erkannt. Originaltext prüfen.";
 }
-
 async function scan(){
-
 if(!selectedFile||busy)return;
-
-busy=true;
-
-$("review").hidden=true;
-$("cameraBtn").disabled=true;
-$("galleryBtn").disabled=true;
-$("startScan").disabled=true;
-
-$("progress").hidden=false;
-$("progress").value=0;
-
+busy=true;$("review").hidden=true;
+$("cameraBtn").disabled=true;$("galleryBtn").disabled=true;
+$("startScan").disabled=true;$("resetCrop").disabled=true;
+$("progress").hidden=false;$("progress").value=0;
 $("status").textContent="Scanner wird geladen …";
-
 try{
-
 await loadOCR();
-
-$("status").textContent="Bild wird optimiert …";
-
+$("status").textContent="Ausschnitt wird optimiert …";
 const image=await prepare(selectedFile);
-
-worker=await Tesseract.createWorker(
-"deu+eng",1,{
+worker=await Tesseract.createWorker("deu+eng",1,{
 logger:m=>{
-
 if(m.status==="recognizing text"){
-
 const p=Math.round(m.progress*100);
-
-$("status").textContent=
-"Texterkennung: "+p+" %";
-
-$("progress").value=p;
-
-}else{
-
-$("status").textContent=
-"Scanner lädt: "+m.status;
-
-}
-
+$("status").textContent="Texterkennung: "+p+" %";$("progress").value=p;
+}else{$("status").textContent="Scanner lädt: "+m.status}
 }
 });
-
-await worker.setParameters({
-tessedit_pageseg_mode:"6",
-preserve_interword_spaces:"1",
-user_defined_dpi:"300"
-});
-
+await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"300"});
 const result=await worker.recognize(image);
-
 parseReceipt(result.data.text||"");
-
 }catch(error){
-
-$("status").textContent=
-"Scan fehlgeschlagen: "+error.message+
-". Bitte Internetverbindung prüfen.";
-
+$("status").textContent="Scan fehlgeschlagen: "+error.message+". Bitte Internetverbindung prüfen.";
 }finally{
-
-if(worker){
-try{await worker.terminate()}catch{}
-worker=null;
+if(worker){try{await worker.terminate()}catch{}worker=null}
+busy=false;$("cameraBtn").disabled=false;$("galleryBtn").disabled=false;
+$("startScan").disabled=false;$("resetCrop").disabled=false;$("progress").hidden=true;
 }
-
-busy=false;
-
-$("cameraBtn").disabled=false;
-$("galleryBtn").disabled=false;
-$("startScan").disabled=false;
-$("progress").hidden=true;
-
 }
-
-}
-
 $("startScan").onclick=scan;
-
 $("cancelScan").onclick=()=>{
-
-$("review").hidden=true;
-$("status").textContent="Scan abgebrochen.";
-
+$("review").hidden=true;$("status").textContent="Scan abgebrochen.";
 };
-
 $("saveScan").onclick=()=>{
-
-const rows=[...$("scanRows").querySelectorAll(".scanrow")];
-const items=[];
-
+const rows=[...$("scanRows").querySelectorAll(".scanrow")],items=[];
 for(const r of rows){
-
 const name=r.querySelector(".sName").value.trim();
 const price=Number(r.querySelector(".sPrice").value);
 const qty=Number(r.querySelector(".sQty").value);
-
-if(!name||!Number.isFinite(price)||price<=0||
-!Number.isFinite(qty)||qty<=0){
-
-alert("Bitte alle Positionen und Preise überprüfen.");
-return;
-
+if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<=0){
+alert("Bitte alle Positionen und Preise überprüfen.");return;
 }
-
-items.push({
-id:Date.now()+"-"+Math.random(),
-name,
-price,
-qty,
-category:r.querySelector(".sCat").value,
-store:$("scanStore").value.trim(),
-date:$("scanDate").value||today()
-});
-
+items.push({id:Date.now()+"-"+Math.random(),name,price,qty,
+category:r.querySelector(".sCat").value,store:$("scanStore").value.trim(),
+date:$("scanDate").value||today()});
 }
-
 if(!items.length)return;
-
 entries.push(...items);
-
-if(!save()){
-entries.splice(entries.length-items.length,items.length);
-return;
-}
-
-$("review").hidden=true;
-$("cropControls").hidden=true;
-$("preview").hidden=true;
-
-$("status").textContent=
-items.length+" Artikel gespeichert.";
-
+if(!save()){entries.splice(entries.length-items.length,items.length);return}
+$("review").hidden=true;$("cropControls").hidden=true;
+$("status").textContent=items.length+" Artikel gespeichert.";
 selectedFile=null;
-
-if(previewURL){
-URL.revokeObjectURL(previewURL);
-previewURL=null;
-}
-
+if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
 };
-
 $("export").onclick=()=>{
-
-const blob=new Blob(
-[JSON.stringify(entries,null,2)],
-{type:"application/json"}
-);
-
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-
-a.href=url;
-a.download="moneyhero-backup.json";
-a.click();
-
+const blob=new Blob([JSON.stringify(entries,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="moneyhero-backup.json";a.click();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
-
 };
-
 $("import").onclick=()=>$("backup").click();
-
 $("backup").onchange=async e=>{
-
-const file=e.target.files[0];
-if(!file)return;
-
+const file=e.target.files[0];if(!file)return;
 try{
-
 const data=JSON.parse(await file.text());
-
 if(!Array.isArray(data))throw Error();
-
-if(confirm("Vorhandene Daten durch Backup ersetzen?")){
-entries=data;
-save();
-}
-
-}catch{
-alert("Ungültiges Backup.");
-}
-
+if(confirm("Vorhandene Daten durch Backup ersetzen?")){entries=data;save()}
+}catch{alert("Ungültiges Backup.")}
 e.target.value="";
-
 };
-
 render();
-
 </script>
-
 </body>
 </html>
