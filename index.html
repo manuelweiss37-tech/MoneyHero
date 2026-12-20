@@ -6,50 +6,14 @@
 <meta name="theme-color" content="#090a0d">
 <link rel="manifest" href="/MoneyHero/manifest.webmanifest">
 <title>MoneyHero</title>
-
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-color-scheme:dark;
---bg:#090a0d;
---card:#17191f;
---soft:#22252d;
---primary:#36e4df;
---accent:#13c7d0;
---ink:#f3f5fa;
---muted:#a1a7b6;
---line:#ffffff22;
---danger:#ff8196;
---green:#63dfb2;
---orange:#ffd29b;
---purple:#c3a3ff;
---radius:17px;
---shadow:0 5px 18px #0005;
-}
+:root{color-scheme:dark;--bg:#090a0d;--card:#17191f;--soft:#22252d;--primary:#36e4df;--accent:#13c7d0;--ink:#f3f5fa;--muted:#a1a7b6;--line:#ffffff22;--danger:#ff8196;--green:#63dfb2;--orange:#ffd29b;--purple:#c3a3ff;--radius:17px;--shadow:0 5px 18px #0005}
 [hidden]{display:none!important}
-body{
-margin:0;color:var(--ink);
-font:14px/1.45 system-ui,Arial,sans-serif;
-background:
-radial-gradient(ellipse at 100% 0%,#123c43 0%,transparent 34%),
-radial-gradient(ellipse at 0% 60%,#1d192b 0%,transparent 35%),
-#090a0d;
-background-attachment:fixed;
-padding-bottom:calc(90px + env(safe-area-inset-bottom));
-}
+body{margin:0;color:var(--ink);font:14px/1.45 system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 100% 0%,#123c43 0%,transparent 34%),radial-gradient(ellipse at 0% 60%,#1d192b 0%,transparent 35%),#090a0d;background-attachment:fixed;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 header,main{max-width:680px;margin:auto}
-header{
-display:flex;align-items:center;gap:10px;
-padding:14px 15px 7px;
-}
-.logo{
-width:37px;height:37px;
-display:grid;place-items:center;
-background:linear-gradient(145deg,#c1fffb,#35e3df 48%,#138b9f);
-color:#07252c;border-radius:12px;
-font-size:23px;font-weight:800;
-border:1px solid #b5ffff;
-}
+header{display:flex;align-items:center;gap:10px;padding:14px 15px 7px}
+.logo{width:37px;height:37px;display:grid;place-items:center;background:linear-gradient(145deg,#c1fffb,#35e3df 48%,#138b9f);color:#07252c;border-radius:12px;font-size:23px;font-weight:800;border:1px solid #b5ffff}
 h1,h2,h3,p{margin:0}
 h1{font-size:22px;letter-spacing:-.9px}
 h2{font-size:18px;letter-spacing:-.4px}
@@ -58,113 +22,35 @@ small,.muted{color:var(--muted);font-size:12px}
 main{padding:9px 12px}
 .screen{display:none}
 .screen.active{display:block}
-.hero{
-position:relative;overflow:hidden;
-background:
-radial-gradient(ellipse at 100% 0%,#3adfdc35,transparent 58%),
-linear-gradient(135deg,#252a32,#10151c 55%,#12343b);
-border:1px solid #71e9e65c;
-border-top-color:#b4faff80;
-border-radius:21px;padding:15px 17px;
-box-shadow:0 6px 24px #0007;
-}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#3adfdc35,transparent 58%),linear-gradient(135deg,#252a32,#10151c 55%,#12343b);border:1px solid #71e9e65c;border-top-color:#b4faff80;border-radius:21px;padding:15px 17px;box-shadow:0 6px 24px #0007}
 .hero small{color:#c0d0d9}
-.amount{
-font-size:32px;font-weight:750;
-letter-spacing:-1.5px;margin:3px 0;
-color:#eaffff;
-}
-.panel,.tile,.item,.scanrow{
-background:linear-gradient(145deg,#24272f,#16191f 55%,#11141a);
-border:1px solid var(--line);
-border-top-color:#ffffff38;
-border-radius:var(--radius);
-padding:12px;
-box-shadow:var(--shadow);
-margin-bottom:8px;
-}
-.stats,.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:8px;
-}
+.amount{font-size:32px;font-weight:750;letter-spacing:-1.5px;margin:3px 0;color:#eaffff}
+.panel,.tile,.item,.scanrow{background:linear-gradient(145deg,#24272f,#16191f 55%,#11141a);border:1px solid var(--line);border-top-color:#ffffff38;border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);margin-bottom:8px}
+.stats,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stats{margin:9px 0}
 .tile{padding:10px 12px;margin:0}
-.tile strong{
-font-size:21px;letter-spacing:-.6px;
-display:block;margin:2px 0;color:#e5faff;
-}
+.tile strong{font-size:21px;letter-spacing:-.6px;display:block;margin:2px 0;color:#e5faff}
 .tile:nth-child(2) strong{color:#b6a7ff}
 .tile:nth-child(3) strong{color:#ffd39e}
 .tile:nth-child(4) strong{color:#f3a8c8}
-button{
-border:1px solid #aafff780;
-border-radius:11px;padding:9px 12px;
-font:600 13px system-ui,Arial,sans-serif;
-cursor:pointer;touch-action:manipulation;
-background:linear-gradient(145deg,#8bfff5,#30e0d9 55%,#12aebd);
-color:#071b20;
-transition:transform .15s;
-}
+button{border:1px solid #aafff780;border-radius:11px;padding:9px 12px;font:600 13px system-ui,Arial,sans-serif;cursor:pointer;touch-action:manipulation;background:linear-gradient(145deg,#8bfff5,#30e0d9 55%,#12aebd);color:#071b20;transition:transform .15s}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45}
 .full{width:100%;margin-top:7px}
-.secondary,.hero .secondary{
-background:linear-gradient(145deg,#30343e,#191c24);
-color:#e0e5ef;border-color:#ffffff25;
-}
-.danger{
-background:linear-gradient(145deg,#602630,#35151d);
-color:#ffd5dc;border:1px solid #e7657e;
-}
+.secondary,.hero .secondary{background:linear-gradient(145deg,#30343e,#191c24);color:#e0e5ef;border-color:#ffffff25}
+.danger{background:linear-gradient(145deg,#602630,#35151d);color:#ffd5dc;border:1px solid #e7657e}
 .danger:active{background:#852d40}
-.deleteArea{
-border-top:1px solid var(--line);
-margin-top:13px;padding-top:10px;
-}
+.deleteArea{border-top:1px solid var(--line);margin-top:13px;padding-top:10px}
 .deleteArea h3{color:var(--danger)}
-label{
-display:block;font-size:12px;
-color:var(--muted);margin:9px 0 3px;
-}
-input,select,textarea{
-width:100%;padding:8px 10px;
-border:1px solid #ffffff26;border-radius:10px;
-background:#10131b;color:var(--ink);
-font-size:15px;min-height:37px;
-}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #ffffff26;border-radius:10px;background:#10131b;color:var(--ink);font-size:15px;min-height:37px}
 input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}
-input:focus,select:focus,textarea:focus{
-outline:2px solid #32e5dc;outline-offset:1px;
-}
-nav{
-position:fixed;bottom:0;left:0;right:0;
-display:flex;justify-content:space-around;
-padding:5px 5px calc(5px + env(safe-area-inset-bottom));
-background:#11141bf2;
-backdrop-filter:blur(20px);
--webkit-backdrop-filter:blur(20px);
-border-top:1px solid #ffffff25;
-box-shadow:0 -5px 25px #0006;z-index:20;
-}
-nav button{
-flex:1;background:transparent;color:var(--muted);
-box-shadow:none;border:1px solid transparent;
-border-radius:12px;padding:4px 2px;font-size:10px;
-}
-nav button span{
-display:block;font-size:21px;line-height:1.2;
-}
-nav button.active{
-background:linear-gradient(145deg,#1c444b,#142a33);
-border-color:#48e8de45;color:#69f7ef;
-}
-.itemTop{
-display:flex;justify-content:space-between;
-align-items:center;gap:8px;width:100%;text-align:left;
-background:transparent;color:var(--ink);
-padding:0;border:0;box-shadow:none;
-}
+input:focus,select:focus,textarea:focus{outline:2px solid #32e5dc;outline-offset:1px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#11141bf2;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #ffffff25;box-shadow:0 -5px 25px #0006;z-index:20}
+nav button{flex:1;background:transparent;color:var(--muted);box-shadow:none;border:1px solid transparent;border-radius:12px;padding:4px 2px;font-size:10px}
+nav button span{display:block;font-size:21px;line-height:1.2}
+nav button.active{background:linear-gradient(145deg,#1c444b,#142a33);border-color:#48e8de45;color:#69f7ef}
+.itemTop{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;color:var(--ink);padding:0;border:0;box-shadow:none}
 .itemTop>div{min-width:0;overflow-wrap:anywhere}
 .price{font-weight:700;color:var(--primary);white-space:nowrap}
 .itemActions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -173,83 +59,23 @@ padding:0;border:0;box-shadow:none;
 .scanrow{padding:10px;margin:8px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%;accent-color:var(--accent)}
-#addArticle{
-position:fixed;right:18px;
-bottom:calc(76px + env(safe-area-inset-bottom));
-width:49px;height:49px;border-radius:50%;
-background:linear-gradient(145deg,#b1fff8,#24e4d8 50%,#079bad);
-color:#06282c;border:1px solid #caffff;
-font-size:29px;font-weight:400;padding:0;
-box-shadow:0 4px 16px #0006;
-z-index:19;
-}
+#addArticle{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:49px;height:49px;border-radius:50%;background:linear-gradient(145deg,#b1fff8,#24e4d8 50%,#079bad);color:#06282c;border:1px solid #caffff;font-size:29px;font-weight:400;padding:0;box-shadow:0 4px 16px #0006;z-index:19}
 #home{padding-bottom:58px}
-
-/* BELEGBILD: SCROLLEN ERLAUBEN */
-
-#cropStage{
-position:relative;width:100%;margin:10px auto;
-overflow:hidden;border-radius:10px;
-background:#111;
-touch-action:pan-y pinch-zoom;
-user-select:none;
--webkit-user-select:none;
-}
-#cropImage{
-display:block;width:100%;height:auto;
-pointer-events:none;
-}
-#cropOverlay{
-position:absolute;inset:0;
-touch-action:pan-y pinch-zoom;
-pointer-events:none;
-}
-#cropRect{
-position:absolute;border:2px solid #49f4e7;
-box-shadow:0 0 0 9999px #0009;
-cursor:default;
-touch-action:pan-y pinch-zoom;
-pointer-events:none;
-}
-.handle{
-position:absolute;width:34px;height:34px;
-display:grid;place-items:center;
-touch-action:none;
-pointer-events:auto;
-cursor:grab;
-z-index:5;
-}
-.handle:after{
-content:"";width:16px;height:16px;
-border:2px solid white;
-background:#18cfc7;border-radius:50%;
-}
+#cropStage{position:relative;width:100%;margin:10px auto;overflow:hidden;border-radius:10px;background:#111;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#cropImage{display:block;width:100%;height:auto;pointer-events:none}
+#cropOverlay{position:absolute;inset:0;touch-action:pan-y pinch-zoom;pointer-events:none}
+#cropRect{position:absolute;border:2px solid #49f4e7;box-shadow:0 0 0 9999px #0009;cursor:default;touch-action:pan-y pinch-zoom;pointer-events:none}
+.handle{position:absolute;width:34px;height:34px;display:grid;place-items:center;touch-action:none;pointer-events:auto;cursor:grab;z-index:5}
+.handle:after{content:"";width:16px;height:16px;border:2px solid white;background:#18cfc7;border-radius:50%}
 .handle[data-h="tl"]{left:0;top:0;transform:translate(-50%,-50%)}
 .handle[data-h="tr"]{right:0;top:0;transform:translate(50%,-50%)}
 .handle[data-h="bl"]{left:0;bottom:0;transform:translate(-50%,50%)}
 .handle[data-h="br"]{right:0;bottom:0;transform:translate(50%,50%)}
-
-dialog{
-width:calc(100% - 24px);max-width:470px;
-border:1px solid #ffffff35;border-radius:20px;
-background:linear-gradient(145deg,#252932,#11141c);
-color:var(--ink);padding:16px;max-height:88vh;overflow:auto;
-box-shadow:0 12px 50px #0009;
-}
+dialog{width:calc(100% - 24px);max-width:470px;border:1px solid #ffffff35;border-radius:20px;background:linear-gradient(145deg,#252932,#11141c);color:var(--ink);padding:16px;max-height:88vh;overflow:auto;box-shadow:0 12px 50px #0009}
 dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
-.track{
-height:6px;background:#ffffff16;border-radius:20px;
-overflow:hidden;margin:6px 0;
-}
-.fill{
-height:100%;
-background:linear-gradient(90deg,#148ca9,#39eee1);
-border-radius:20px;transition:width .25s;
-}
-.line{
-display:flex;justify-content:space-between;
-align-items:center;gap:7px;margin:4px 0;
-}
+.track{height:6px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:6px 0}
+.fill{height:100%;background:linear-gradient(90deg,#148ca9,#39eee1);border-radius:20px;transition:width .25s}
+.line{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:4px 0}
 .hero .track{background:#ffffff33}
 .warn{color:var(--orange)}
 .bad{color:var(--danger)}
@@ -258,39 +84,18 @@ details{margin-top:8px}
 summary{cursor:pointer;font-weight:600;font-size:13px}
 .tableWrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{
-padding:7px 5px;border-bottom:1px solid var(--line);
-text-align:left;white-space:nowrap;
-}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{color:var(--muted)}
 td:last-child,th:last-child{text-align:right}
-.notice{
-padding:9px;border-radius:10px;
-background:#ffffff0b;margin:7px 0;font-size:13px;
-border:1px solid #ffffff12;
-}
-.docPreview{
-width:100%;max-height:350px;object-fit:contain;
-border-radius:10px;margin-top:8px;
-}
-.tag{
-display:inline-block;background:var(--soft);
-border-radius:20px;padding:3px 8px;font-size:11px;
-}
-@media(prefers-reduced-motion:reduce){
-*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+.notice{padding:9px;border-radius:10px;background:#ffffff0b;margin:7px 0;font-size:13px;border:1px solid #ffffff12}
+.docPreview{width:100%;max-height:350px;object-fit:contain;border-radius:10px;margin-top:8px}
+.tag{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 8px;font-size:11px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">€</div>
-<div><h1>MoneyHero</h1><small>Finanzübersicht</small></div>
-</header>
-
+<header><div class="logo">€</div><div><h1>MoneyHero</h1><small>Finanzübersicht</small></div></header>
 <main>
-
 <section id="home" class="screen active">
 <div class="hero">
 <small>Verfügbares Monatsbudget</small>
@@ -299,224 +104,110 @@ border-radius:20px;padding:3px 8px;font-size:11px;
 <small id="budgetStatus"></small>
 <button class="full secondary" id="setupBudget">Budget einstellen</button>
 </div>
-
 <div class="stats">
 <div class="tile"><small>Ausgaben</small><strong id="monthTotal">0 €</strong></div>
 <div class="tile"><small>Tagesbudget</small><strong id="daily">–</strong></div>
 <div class="tile"><small>Monatsprognose</small><strong id="forecast">–</strong></div>
 <div class="tile"><small>Enthaltene MwSt.</small><strong id="homeTax">0 €</strong></div>
 </div>
-
-<div class="panel">
-<h3>Monatsvergleich</h3>
-<div id="comparison" class="muted"></div>
-</div>
-
-<div class="panel" id="homeCategories" hidden>
-<h3>Kategorienbudget</h3>
-<div id="homeCategoryList"></div>
-</div>
-
-<h2 class="section">Letzte Einkäufe</h2>
-<div id="recent"></div>
+<div class="panel"><h3>Monatsvergleich</h3><div id="comparison" class="muted"></div></div>
+<div class="panel" id="homeCategories" hidden><h3>Kategorienbudget</h3><div id="homeCategoryList"></div></div>
+<h2 class="section">Letzte Einkäufe</h2><div id="recent"></div>
 </section>
-
 <section id="receipts" class="screen">
 <div class="panel">
-<h2>Belegscanner</h2>
-<p class="muted">Beleg fotografieren oder auswählen.</p>
-
-<div class="grid">
-<button class="full" id="cameraBtn">📷 Kamera</button>
-<button class="full secondary" id="galleryBtn">▧ Galerie</button>
-</div>
-
+<h2>Belegscanner</h2><p class="muted">Beleg fotografieren oder auswählen.</p>
+<div class="grid"><button class="full" id="cameraBtn">📷 Kamera</button><button class="full secondary" id="galleryBtn">▧ Galerie</button></div>
 <input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
 <input id="galleryFile" type="file" accept="image/*" hidden>
-
 <div id="cropControls" hidden>
 <h3 class="section">Ausschnitt einstellen</h3>
-<small>
-An den türkisen Ecken ziehen, um den Ausschnitt zu ändern.
-Auf dem Bild wischen, um die Seite zu scrollen.
-</small>
-
-<div id="cropStage">
-<img id="cropImage" alt="Beleg" draggable="false">
-<div id="cropOverlay">
-<div id="cropRect">
-<div class="handle" data-h="tl"></div>
-<div class="handle" data-h="tr"></div>
-<div class="handle" data-h="bl"></div>
-<div class="handle" data-h="br"></div>
-</div>
-</div>
-</div>
-
+<small>An den türkisen Ecken ziehen, um den Ausschnitt zu ändern. Auf dem Bild wischen, um die Seite zu scrollen.</small>
+<div id="cropStage"><img id="cropImage" alt="Beleg" draggable="false"><div id="cropOverlay"><div id="cropRect"><div class="handle" data-h="tl"></div><div class="handle" data-h="tr"></div><div class="handle" data-h="bl"></div><div class="handle" data-h="br"></div></div></div></div>
 <button class="full secondary" id="resetCrop">Ganzes Bild</button>
 <button class="full" id="startScan">Beleg erkennen</button>
 </div>
-
-<p id="status" class="muted" role="status"></p>
-<progress id="progress" max="100" value="0" hidden></progress>
+<p id="status" class="muted" role="status"></p><progress id="progress" max="100" value="0" hidden></progress>
 </div>
-
 <div id="review" class="panel" hidden>
 <h2>Erkennung überprüfen</h2>
 <label>Geschäft</label><input id="scanStore">
 <label>Kaufdatum</label><input type="date" id="scanDate">
 <div id="scanRows"></div>
 <button class="full secondary" id="addRow">＋ Position</button>
-<label>Gesamte MwSt. laut Beleg (€)</label>
-<input id="scanTaxTotal" type="number" step=".01" min="0" placeholder="Optional">
+<label>Gesamte MwSt. laut Beleg (€)</label><input id="scanTaxTotal" type="number" step=".01" min="0" placeholder="Optional">
 <label><input type="checkbox" id="scanRelevant"> Möglicherweise steuerlich relevant</label>
 <details><summary>Erkannten Text ansehen</summary><pre id="rawText"></pre></details>
 <button class="full" id="saveScan">Artikel speichern</button>
 <button class="full secondary" id="cancelScan">Abbrechen</button>
 </div>
-
 <div class="panel" id="manualPanel">
 <h2>Artikel erfassen</h2>
 <form id="itemForm">
 <label>Produktname</label><input id="name" required>
-<div class="grid">
-<div><label>Einzelpreis (€)</label><input id="price" type="number" step=".01" min=".01" required></div>
-<div><label>Menge</label><input id="qty" type="number" step=".01" min=".01" value="1" required></div>
-</div>
+<div class="grid"><div><label>Einzelpreis (€)</label><input id="price" type="number" step=".01" min=".01" required></div><div><label>Menge</label><input id="qty" type="number" step=".01" min=".01" value="1" required></div></div>
 <label>Kategorie</label><select id="category"></select>
 <label>Geschäft</label><input id="store">
 <label>Datum</label><input type="date" id="date" required>
-<label>Enthaltene MwSt. gesamt (€)</label>
-<input id="itemTax" type="number" step=".01" min="0" placeholder="Optional">
+<label>Enthaltene MwSt. gesamt (€)</label><input id="itemTax" type="number" step=".01" min="0" placeholder="Optional">
 <label><input type="checkbox" id="itemRelevant"> Möglicherweise steuerlich relevant</label>
 <button class="full">Artikel speichern</button>
 </form>
 </div>
-
-<h2 class="section">Alle Einkäufe</h2>
-<div id="allItems"></div>
+<h2 class="section">Alle Einkäufe</h2><div id="allItems"></div>
 </section>
-
 <section id="budget" class="screen">
 <h2 class="section">Budgetplanung</h2>
 <div class="panel">
 <form id="budgetForm">
 <label>Monat</label><input id="budgetMonth" type="month" required>
-<label>Gesamtbudget (€)</label>
-<input id="budgetAmount" type="number" min="0" step=".01" required>
+<label>Gesamtbudget (€)</label><input id="budgetAmount" type="number" min="0" step=".01" required>
 <label><input type="checkbox" id="rollover"> Restbudget des Vormonats übertragen</label>
 <details><summary>Kategorienbudgets</summary><div id="budgetFields"></div></details>
 <button class="full">Budget speichern</button>
 </form>
-</div>
-<div id="budgetOverview"></div>
+</div><div id="budgetOverview"></div>
 </section>
-
 <section id="analysis" class="screen">
 <h2 class="section">Auswertung</h2>
 <div class="panel">
-<label>Zeitraum</label>
-<select id="analysisPeriod">
-<option value="month">Aktueller Monat</option>
-<option value="year">Aktuelles Jahr</option>
-<option value="all">Gesamter Zeitraum</option>
-<option value="custom">Benutzerdefiniert</option>
-</select>
-<div id="customPeriod" hidden>
-<label>Von</label><input type="date" id="fromDate">
-<label>Bis</label><input type="date" id="toDate">
+<label>Zeitraum</label><select id="analysisPeriod"><option value="month">Aktueller Monat</option><option value="year">Aktuelles Jahr</option><option value="all">Gesamter Zeitraum</option><option value="custom">Benutzerdefiniert</option></select>
+<div id="customPeriod" hidden><label>Von</label><input type="date" id="fromDate"><label>Bis</label><input type="date" id="toDate"></div>
 </div>
-</div>
-
-<div class="stats">
-<div class="tile"><small>Gesamtausgaben</small><strong id="total">0 €</strong></div>
-<div class="tile"><small>Enthaltene MwSt.</small><strong id="taxTotal">0 €</strong></div>
-</div>
-
+<div class="stats"><div class="tile"><small>Gesamtausgaben</small><strong id="total">0 €</strong></div><div class="tile"><small>Enthaltene MwSt.</small><strong id="taxTotal">0 €</strong></div></div>
 <div class="panel">
 <h3>Mehrwertsteuer</h3>
-<div class="tableWrap">
-<table>
-<thead><tr><th>Datum</th><th>Artikel</th><th>Brutto</th><th>MwSt.</th></tr></thead>
-<tbody id="taxRows"></tbody>
-<tfoot id="taxFoot"></tfoot>
-</table>
+<div class="tableWrap"><table><thead><tr><th>Datum</th><th>Artikel</th><th>Brutto</th><th>MwSt.</th></tr></thead><tbody id="taxRows"></tbody><tfoot id="taxFoot"></tfoot></table></div>
+<p id="taxHint" class="muted"></p><button class="full secondary" id="exportTax">CSV exportieren</button>
 </div>
-<p id="taxHint" class="muted"></p>
-<button class="full secondary" id="exportTax">CSV exportieren</button>
-</div>
-
-<div class="panel">
-<h3>Ausgaben nach Kategorie</h3>
-<div id="categoryList"></div>
-</div>
-
-<div class="panel">
-<h3>Monatsübersicht</h3>
-<div id="months"></div>
-</div>
+<div class="panel"><h3>Ausgaben nach Kategorie</h3><div id="categoryList"></div></div>
+<div class="panel"><h3>Monatsübersicht</h3><div id="months"></div></div>
 </section>
-
 <section id="settings" class="screen">
 <h2 class="section">Mehr</h2>
-
 <div class="panel">
-<h3>🧾 Steuerunterlagen</h3>
-<p class="muted">Arztkosten, Apothekenbelege und weitere Unterlagen.</p>
+<h3>🧾 Steuerunterlagen</h3><p class="muted">Arztkosten, Apothekenbelege und weitere Unterlagen.</p>
 <button class="full" id="newDoc">＋ Unterlage hinzufügen</button>
-
-<label>Steuerjahr</label>
-<select id="docYear"></select>
-
-<div class="notice">
-<div class="line"><span>Gesamtsumme</span><b id="docTotal">0 €</b></div>
-<div class="line"><span>Unterlagen</span><b id="docCount">0</b></div>
+<label>Steuerjahr</label><select id="docYear"></select>
+<div class="notice"><div class="line"><span>Gesamtsumme</span><b id="docTotal">0 €</b></div><div class="line"><span>Unterlagen</span><b id="docCount">0</b></div></div>
+<div class="grid"><button class="secondary" id="exportDocs">CSV exportieren</button><button class="secondary" id="backupDocs">Backup exportieren</button></div>
+<button class="full secondary" id="importDocs">Backup importieren</button><div id="docList" class="section"></div>
 </div>
-
-<div class="grid">
-<button class="secondary" id="exportDocs">CSV exportieren</button>
-<button class="secondary" id="backupDocs">Backup exportieren</button>
-</div>
-<button class="full secondary" id="importDocs">Backup importieren</button>
-<div id="docList" class="section"></div>
-</div>
-
+<div class="panel"><h3>Markierte Einkäufe</h3><p class="muted">Möglicherweise steuerlich relevant.</p><div id="relevantList"></div></div>
 <div class="panel">
-<h3>Markierte Einkäufe</h3>
-<p class="muted">Möglicherweise steuerlich relevant.</p>
-<div id="relevantList"></div>
-</div>
-
-<div class="panel">
-<h3>⚙ Einstellungen & Backup</h3>
-<p class="muted">Alle Daten werden lokal gespeichert.</p>
-
+<h3>⚙ Einstellungen & Backup</h3><p class="muted">Alle Daten werden lokal gespeichert.</p>
 <button class="full secondary" id="export">Gesamtes Backup exportieren</button>
 <button class="full secondary" id="import">Backup importieren</button>
 <input type="file" id="backup" accept=".json,application/json" hidden>
-
 <div class="deleteArea">
-<h3>Daten löschen</h3>
-<p class="muted">Achtung: Die Löschung kann nicht rückgängig gemacht werden.</p>
-
-<button class="full danger" id="deleteAllEntries">
-🗑 Alle Einträge auf den Müll
-</button>
-
-<button class="full danger" id="deleteAllTaxDocs">
-🗑 Alle Steuerbelege löschen
-</button>
-
-<p class="muted" style="margin-top:8px">
-Budgets bleiben beim Löschen erhalten.
-</p>
-</div>
-</div>
+<h3>Daten löschen</h3><p class="muted">Achtung: Die Löschung kann nicht rückgängig gemacht werden.</p>
+<button class="full danger" id="deleteAllEntries">🗑 Alle Einträge auf den Müll</button>
+<button class="full danger" id="deleteAllTaxDocs">🗑 Alle Steuerbelege löschen</button>
+<p class="muted" style="margin-top:8px">Budgets bleiben beim Löschen erhalten.</p>
+</div></div>
 </section>
 </main>
-
 <button id="addArticle" aria-label="Artikel hinzufügen">+</button>
-
 <nav>
 <button data-page="home" class="active"><span>⌂</span>Start</button>
 <button data-page="receipts"><span>▤</span>Belege</button>
@@ -524,15 +215,11 @@ Budgets bleiben beim Löschen erhalten.
 <button data-page="analysis"><span>◷</span>Analyse</button>
 <button data-page="settings"><span>⚙</span>Mehr</button>
 </nav>
-
 <dialog id="editDialog">
 <h2>Artikel bearbeiten</h2>
 <form id="editForm">
 <label>Produktname</label><input id="editName" required>
-<div class="grid">
-<div><label>Einzelpreis (€)</label><input id="editPrice" type="number" step=".01" min=".01" required></div>
-<div><label>Menge</label><input id="editQty" type="number" step=".01" min=".01" required></div>
-</div>
+<div class="grid"><div><label>Einzelpreis (€)</label><input id="editPrice" type="number" step=".01" min=".01" required></div><div><label>Menge</label><input id="editQty" type="number" step=".01" min=".01" required></div></div>
 <label>Kategorie</label><select id="editCategory"></select>
 <label>Geschäft</label><input id="editStore">
 <label>Datum</label><input type="date" id="editDate" required>
@@ -543,7 +230,6 @@ Budgets bleiben beim Löschen erhalten.
 <button class="full secondary" type="button" id="closeEdit">Abbrechen</button>
 </form>
 </dialog>
-
 <dialog id="docDialog">
 <h2 id="docTitle">Steuerunterlage</h2>
 <form id="docForm">
@@ -551,137 +237,53 @@ Budgets bleiben beim Löschen erhalten.
 <label>Datum</label><input id="docDate" type="date" required>
 <label>Betrag (€)</label><input id="docAmount" type="number" min="0" step=".01" required>
 <label>Kategorie</label>
-<select id="docCategory">
-<option>Arztkosten</option>
-<option>Apotheke / Medikamente</option>
-<option>Zahnarzt</option>
-<option>Krankenhaus</option>
-<option>Therapie</option>
-<option>Hilfsmittel</option>
-<option>Fahrtkosten</option>
-<option>Arbeitsmittel</option>
-<option>Versicherung</option>
-<option>Sonstiges</option>
-</select>
+<select id="docCategory"><option>Arztkosten</option><option>Apotheke / Medikamente</option><option>Zahnarzt</option><option>Krankenhaus</option><option>Therapie</option><option>Hilfsmittel</option><option>Fahrtkosten</option><option>Arbeitsmittel</option><option>Versicherung</option><option>Sonstiges</option></select>
 <label>Notizen</label><textarea id="docNote" rows="2"></textarea>
-<label>Foto oder PDF</label>
-<input id="docFile" type="file" accept="image/*,application/pdf">
+<label>Foto oder PDF</label><input id="docFile" type="file" accept="image/*,application/pdf">
 <p class="muted" id="docFileInfo"></p>
 <button class="full">Unterlage speichern</button>
 <button class="full secondary" type="button" id="closeDoc">Abbrechen</button>
 </form>
 </dialog>
-
 <dialog id="viewDocDialog">
-<h2 id="viewDocTitle"></h2>
-<div id="docPreview"></div>
+<h2 id="viewDocTitle"></h2><div id="docPreview"></div>
 <button class="full secondary" id="downloadDoc">Datei herunterladen</button>
 <button class="full secondary" id="closeViewDoc">Schließen</button>
 </dialog>
-
 <script>
 const $=id=>document.getElementById(id);
-const KEY="moneyhero_items_v1";
-const BKEY="moneyhero_budget_v1";
-const TKEY="moneyhero_receipt_tax_v1";
-const DKEY="moneyhero_tax_docs_v1";
-
-const cats=[
-"Lebensmittel","Getränke","Süßigkeiten","Drogerie",
-"Tierbedarf","Haushalt","Kleidung","Elektronik",
-"Tabak","Sonstiges"
-];
-
-const catColors={
-"Lebensmittel":"#ffd39e",
-"Getränke":"#45e5e3",
-"Süßigkeiten":"#f5a8d1",
-"Drogerie":"#c3a3ff",
-"Tierbedarf":"#ffb48e",
-"Haushalt":"#8bbcff",
-"Kleidung":"#d6a5ff",
-"Elektronik":"#8de6ff",
-"Tabak":"#d8bd9a",
-"Sonstiges":"#b9bfce"
-};
-
+const KEY="moneyhero_items_v1",BKEY="moneyhero_budget_v1",TKEY="moneyhero_receipt_tax_v1",DKEY="moneyhero_tax_docs_v1";
+const cats=["Lebensmittel","Getränke","Süßigkeiten","Drogerie","Tierbedarf","Haushalt","Kleidung","Elektronik","Tabak","Sonstiges"];
+const catColors={"Lebensmittel":"#ffd39e","Getränke":"#45e5e3","Süßigkeiten":"#f5a8d1","Drogerie":"#c3a3ff","Tierbedarf":"#ffb48e","Haushalt":"#8bbcff","Kleidung":"#d6a5ff","Elektronik":"#8de6ff","Tabak":"#d8bd9a","Sonstiges":"#b9bfce"};
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
-const money=n=>Number(n||0).toLocaleString("de-DE",{
-style:"currency",currency:"EUR"
-});
+const money=n=>Number(n||0).toLocaleString("de-DE",{style:"currency",currency:"EUR"});
 const uid=()=>Date.now()+"-"+Math.random().toString(36).slice(2);
-
-function today(){
-const d=new Date();
-return d.getFullYear()+"-"+
-String(d.getMonth()+1).padStart(2,"0")+"-"+
-String(d.getDate()).padStart(2,"0");
-}
-
-function read(key,fallback){
-try{return JSON.parse(localStorage.getItem(key))??fallback}
-catch{return fallback}
-}
-
-let entries=read(KEY,[]);
-let budgets=read(BKEY,{});
-let receiptTaxes=read(TKEY,[]);
-let taxDocs=read(DKEY,[]);
-
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+let entries=read(KEY,[]),budgets=read(BKEY,{}),receiptTaxes=read(TKEY,[]),taxDocs=read(DKEY,[]);
 if(!Array.isArray(entries))entries=[];
 if(!Array.isArray(receiptTaxes))receiptTaxes=[];
 if(!Array.isArray(taxDocs))taxDocs=[];
 if(!budgets||Array.isArray(budgets)||typeof budgets!=="object")budgets={};
-
-let editingIndex=-1;
-let editingDocId=null;
-let viewingDoc=null;
-let currentPage="home";
-
+let editingIndex=-1,editingDocId=null,viewingDoc=null,currentPage="home";
 function persist(){
-const values=[
-[KEY,entries],[BKEY,budgets],
-[TKEY,receiptTaxes],[DKEY,taxDocs]
-];
+const values=[[KEY,entries],[BKEY,budgets],[TKEY,receiptTaxes],[DKEY,taxDocs]];
 const old=values.map(([k])=>[k,localStorage.getItem(k)]);
-try{
-values.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));
-}catch{
-old.forEach(([k,v])=>{
-try{
-if(v===null)localStorage.removeItem(k);
-else localStorage.setItem(k,v);
-}catch{}
-});
-alert("Speichern fehlgeschlagen. Speicherplatz prüfen und Backup erstellen.");
-return false;
+try{values.forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))}
+catch{
+old.forEach(([k,v])=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}});
+alert("Speichern fehlgeschlagen. Speicherplatz prüfen und Backup erstellen.");return false
 }
-render();
-return true;
+render();return true
 }
-
 function cost(x){return round((Number(x.price)||0)*(Number(x.qty)||1))}
 function sum(a){return round(a.reduce((s,x)=>s+cost(x),0))}
 function monthOf(x){return String(x.date||"").slice(0,7)}
 function monthEntries(m){return entries.filter(x=>monthOf(x)===m)}
-
-function previousMonth(m){
-const [y,n]=m.split("-").map(Number);
-const d=new Date(y,n-2,1);
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
-}
-
-function daysInMonth(m){
-const [y,n]=m.split("-").map(Number);
-return new Date(y,n,0).getDate();
-}
-
-function dateDE(s){
-const a=String(s||"").split("-");
-return a.length===3?a.reverse().join("."):s;
-}
-
+function previousMonth(m){const [y,n]=m.split("-").map(Number),d=new Date(y,n-2,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function daysInMonth(m){const [y,n]=m.split("-").map(Number);return new Date(y,n,0).getDate()}
+function dateDE(s){const a=String(s||"").split("-");return a.length===3?a.reverse().join("."):s}
 function categoryFor(name){
 const n=name.toLowerCase();
 if(/hund|katze|tier|futter/.test(n))return "Tierbedarf";
@@ -693,1081 +295,468 @@ if(/shampoo|seife|deo|zahnpasta|dusch|kosmetik|tücher|schminke|creme/.test(n))r
 if(/wasch|spül|reiniger|papier|staubsauger|tasche/.test(n))return "Haushalt";
 if(/shirt|hose|schuhe|jacke/.test(n))return "Kleidung";
 if(/brot|milch|käse|butter|reis|nudel|obst|apfel|fleisch|joghurt/.test(n))return "Lebensmittel";
-return "Sonstiges";
+return "Sonstiges"
 }
-
-function taxSuggestion(text){
-return /apotheke|medikament|rezept|arzt|ärzt|zahnarzt|zahnersatz|therapie|krankenhaus|heilmittel|hilfsmittel|patient|rechnung|quittung|versicher|brille|physiotherapie/i.test(text||"");
-}
-
+function taxSuggestion(text){return /apotheke|medikament|rezept|arzt|ärzt|zahnarzt|zahnersatz|therapie|krankenhaus|heilmittel|hilfsmittel|patient|rechnung|quittung|versicher|brille|physiotherapie/i.test(text||"")}
 function options(selected){
-const all=cats.slice();
-if(selected&&!all.includes(selected))all.push(selected);
-return all.map(c=>{
-const o=document.createElement("option");
-o.value=c;o.textContent=c;o.selected=c===selected;
-return o;
-});
+const all=cats.slice();if(selected&&!all.includes(selected))all.push(selected);
+return all.map(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;o.selected=c===selected;return o})
 }
-
-$("category").append(...options("Lebensmittel"));
-$("date").value=today();
-
+$("category").append(...options("Lebensmittel"));$("date").value=today();
 function page(id){
 if(!$(id)?.classList.contains("screen"))return;
 document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-$("addArticle").hidden=id!=="home";
-currentPage=id;
-if(id==="budget")loadBudgetForm();
-if(id==="analysis")renderAnalysis();
-if(id==="settings")renderDocs();
-window.scrollTo(0,0);
+$("addArticle").hidden=id!=="home";currentPage=id;
+if(id==="budget")loadBudgetForm();if(id==="analysis")renderAnalysis();if(id==="settings")renderDocs();
+window.scrollTo(0,0)
 }
-
 history.replaceState({moneyhero:true,page:"home"},"",location.href);
-
 function navigate(id){
 if(id===currentPage)return;
-if(id==="home"){
-history.replaceState({moneyhero:true,page:"home"},"",location.href);
-}else if(currentPage==="home"){
-history.pushState({moneyhero:true,page:id},"",location.href);
-}else{
-history.replaceState({moneyhero:true,page:id},"",location.href);
+if(id==="home")history.replaceState({moneyhero:true,page:"home"},"",location.href);
+else if(currentPage==="home")history.pushState({moneyhero:true,page:id},"",location.href);
+else history.replaceState({moneyhero:true,page:id},"",location.href);
+page(id)
 }
-page(id);
-}
-
-window.addEventListener("popstate",e=>{
-document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-editingIndex=-1;
-page(e.state?.moneyhero?e.state.page:"home");
-});
-
-document.querySelectorAll("nav button").forEach(b=>{
-b.onclick=()=>navigate(b.dataset.page);
-});
-
-$("addArticle").onclick=()=>{
-navigate("receipts");
-$("manualPanel").scrollIntoView({behavior:"smooth"});
-};
+window.addEventListener("popstate",e=>{document.querySelectorAll("dialog[open]").forEach(d=>d.close());editingIndex=-1;page(e.state?.moneyhero?e.state.page:"home")});
+document.querySelectorAll("nav button").forEach(b=>{b.onclick=()=>navigate(b.dataset.page)});
+$("addArticle").onclick=()=>{navigate("receipts");$("manualPanel").scrollIntoView({behavior:"smooth"})};
 $("setupBudget").onclick=()=>navigate("budget");
-
 function budgetInfo(m){
-const b=budgets[m]||{};
-const base=Number(b.amount)||0;
-let carry=0;
-if(b.rollover){
-const prev=previousMonth(m);
-const p=budgets[prev];
-if(p)carry=Math.max(0,(Number(p.amount)||0)-sum(monthEntries(prev)));
+const b=budgets[m]||{},base=Number(b.amount)||0;let carry=0;
+if(b.rollover){const prev=previousMonth(m),p=budgets[prev];if(p)carry=Math.max(0,(Number(p.amount)||0)-sum(monthEntries(prev)))}
+return {base,carry:round(carry),total:round(base+carry),categories:b.categories||{}}
 }
-return {base,carry:round(carry),total:round(base+carry),categories:b.categories||{}};
-}
-
 function progressBar(value,max){
-const track=document.createElement("div");
-track.className="track";
-const fill=document.createElement("div");
-fill.className="fill";
-const pct=max>0?value/max*100:0;
-fill.style.width=clamp(pct,0,100)+"%";
-if(pct>=100)fill.style.background="var(--danger)";
-else if(pct>=80)fill.style.background="var(--orange)";
-track.append(fill);
-return track;
+const track=document.createElement("div");track.className="track";
+const fill=document.createElement("div");fill.className="fill";
+const pct=max>0?value/max*100:0;fill.style.width=clamp(pct,0,100)+"%";
+if(pct>=100)fill.style.background="var(--danger)";else if(pct>=80)fill.style.background="var(--orange)";
+track.append(fill);return track
 }
-
 function categoryGroups(items){
-const map=new Map();
-items.forEach(x=>{
-const k=x.category||"Sonstiges";
-map.set(k,round((map.get(k)||0)+cost(x)));
-});
-return map;
+const map=new Map();items.forEach(x=>{const k=x.category||"Sonstiges";map.set(k,round((map.get(k)||0)+cost(x)))});return map
 }
-
 function categoryBudgetList(target,m){
-const box=$(target);
-box.replaceChildren();
-const b=budgetInfo(m);
-const groups=categoryGroups(monthEntries(m));
+const box=$(target);box.replaceChildren();const b=budgetInfo(m),groups=categoryGroups(monthEntries(m));
 const configured=Object.entries(b.categories).filter(([k,v])=>Number(v)>0);
 configured.forEach(([k,v])=>{
-const spent=groups.get(k)||0;
-const line=document.createElement("div");
-line.className="line";
-const name=document.createElement("span");
-name.textContent=k;
-name.style.color=catColors[k]||"var(--ink)";
-const amount=document.createElement("small");
-amount.textContent=money(spent)+" / "+money(v);
-line.append(name,amount);
-box.append(line,progressBar(spent,Number(v)));
-});
-return configured.length;
+const spent=groups.get(k)||0,line=document.createElement("div");line.className="line";
+const name=document.createElement("span");name.textContent=k;name.style.color=catColors[k]||"var(--ink)";
+const amount=document.createElement("small");amount.textContent=money(spent)+" / "+money(v);
+line.append(name,amount);box.append(line,progressBar(spent,Number(v)))
+});return configured.length
 }
-
 function renderHome(){
-const m=today().slice(0,7);
-const spent=sum(monthEntries(m));
-const b=budgetInfo(m);
-const remaining=round(b.total-spent);
-const configured=b.total>0;
-const day=Number(today().slice(8));
-const days=daysInMonth(m);
-const daysLeft=days-day+1;
-
-$("monthTotal").textContent=money(spent);
-$("remaining").textContent=configured?money(remaining):"–";
+const m=today().slice(0,7),spent=sum(monthEntries(m)),b=budgetInfo(m),remaining=round(b.total-spent),configured=b.total>0;
+const day=Number(today().slice(8)),days=daysInMonth(m),daysLeft=days-day+1;
+$("monthTotal").textContent=money(spent);$("remaining").textContent=configured?money(remaining):"–";
 $("daily").textContent=configured?money(Math.max(0,remaining)/daysLeft):"–";
 $("forecast").textContent=money(spent/day*days);
-
 const pct=configured?spent/b.total*100:0;
 $("homeBar").style.width=clamp(pct,0,100)+"%";
 $("homeBar").style.background=pct>=100?"#ff6868":"linear-gradient(90deg,#168fa9,#49eee2)";
-$("budgetStatus").textContent=configured?
-Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig · "+money(b.total)+" Budget":
-"Budget noch nicht eingestellt";
-
+$("budgetStatus").textContent=configured?Math.round(pct)+" % verbraucht · "+daysLeft+" Tage übrig · "+money(b.total)+" Budget":"Budget noch nicht eingestellt";
 $("homeTax").textContent=money(taxFor(monthEntries(m),m+"-01",m+"-31").total);
-const prevSum=sum(monthEntries(previousMonth(m)));
-const diff=round(spent-prevSum);
-$("comparison").textContent=prevSum?
-"Vormonat: "+money(prevSum)+" · Differenz: "+(diff>=0?"+":"")+money(diff):
-"Keine Vergleichsdaten im Vormonat.";
-$("homeCategories").hidden=!categoryBudgetList("homeCategoryList",m);
+const prevSum=sum(monthEntries(previousMonth(m))),diff=round(spent-prevSum);
+$("comparison").textContent=prevSum?"Vormonat: "+money(prevSum)+" · Differenz: "+(diff>=0?"+":"")+money(diff):"Keine Vergleichsdaten im Vormonat.";
+$("homeCategories").hidden=!categoryBudgetList("homeCategoryList",m)
 }
-
 cats.forEach(c=>{
-const label=document.createElement("label");
-label.textContent=c+" (€)";
-label.style.color=catColors[c];
-const input=document.createElement("input");
-input.type="number";input.min="0";input.step=".01";
-input.dataset.cat=c;input.placeholder="Optional";
-$("budgetFields").append(label,input);
+const label=document.createElement("label");label.textContent=c+" (€)";label.style.color=catColors[c];
+const input=document.createElement("input");input.type="number";input.min="0";input.step=".01";input.dataset.cat=c;input.placeholder="Optional";
+$("budgetFields").append(label,input)
 });
-
 function loadBudgetForm(){
-const m=$("budgetMonth").value||today().slice(0,7);
-$("budgetMonth").value=m;
-const b=budgets[m]||{};
-$("budgetAmount").value=b.amount??"";
-$("rollover").checked=!!b.rollover;
-$("budgetFields").querySelectorAll("input").forEach(i=>{
-i.value=b.categories?.[i.dataset.cat]??"";
-});
+const m=$("budgetMonth").value||today().slice(0,7);$("budgetMonth").value=m;
+const b=budgets[m]||{};$("budgetAmount").value=b.amount??"";$("rollover").checked=!!b.rollover;
+$("budgetFields").querySelectorAll("input").forEach(i=>{i.value=b.categories?.[i.dataset.cat]??""})
 }
 $("budgetMonth").onchange=loadBudgetForm;
-
 $("budgetForm").onsubmit=e=>{
-e.preventDefault();
-const m=$("budgetMonth").value;
-const categories={};
-$("budgetFields").querySelectorAll("input").forEach(i=>{
-if(Number(i.value)>0)categories[i.dataset.cat]=Number(i.value);
-});
-const old=budgets[m];
-budgets[m]={amount:Number($("budgetAmount").value),rollover:$("rollover").checked,categories};
-if(persist())alert("Budget gespeichert.");
-else if(old)budgets[m]=old;
-else delete budgets[m];
+e.preventDefault();const m=$("budgetMonth").value,categories={};
+$("budgetFields").querySelectorAll("input").forEach(i=>{if(Number(i.value)>0)categories[i.dataset.cat]=Number(i.value)});
+const old=budgets[m];budgets[m]={amount:Number($("budgetAmount").value),rollover:$("rollover").checked,categories};
+if(persist())alert("Budget gespeichert.");else if(old)budgets[m]=old;else delete budgets[m]
 };
-
 function renderBudget(){
-const box=$("budgetOverview");
-box.replaceChildren();
+const box=$("budgetOverview");box.replaceChildren();
 Object.keys(budgets).sort().reverse().forEach(m=>{
-const b=budgetInfo(m);
-const spent=sum(monthEntries(m));
-const p=document.createElement("div");
-p.className="panel";
-const h=document.createElement("h3");
-h.textContent=m;
-const l=document.createElement("div");
-l.className="line";
-l.textContent=money(spent)+" / "+money(b.total);
+const b=budgetInfo(m),spent=sum(monthEntries(m)),p=document.createElement("div");p.className="panel";
+const h=document.createElement("h3");h.textContent=m;
+const l=document.createElement("div");l.className="line";l.textContent=money(spent)+" / "+money(b.total);
 p.append(h,l,progressBar(spent,b.total));
-if(b.carry){
-const s=document.createElement("small");
-s.textContent="Übertrag: "+money(b.carry);p.append(s);
+if(b.carry){const s=document.createElement("small");s.textContent="Übertrag: "+money(b.carry);p.append(s)}
+const c=document.createElement("div");c.id="budgetCats-"+m;p.append(c);box.append(p);categoryBudgetList(c.id,m)
+})
 }
-const c=document.createElement("div");
-c.id="budgetCats-"+m;
-p.append(c);box.append(p);
-categoryBudgetList(c.id,m);
-});
-}
-
 function editEntry(index){
-const x=entries[index];
-if(!x)return;
-editingIndex=index;
-$("editName").value=x.name||"";
-$("editPrice").value=x.price;
-$("editQty").value=x.qty||1;
-$("editStore").value=x.store||"";
-$("editDate").value=x.date||today();
-$("editTax").value=x.tax??"";
-$("editRelevant").checked=!!x.relevant;
-$("editCategory").replaceChildren(...options(x.category||"Sonstiges"));
-$("editDialog").showModal();
+const x=entries[index];if(!x)return;editingIndex=index;
+$("editName").value=x.name||"";$("editPrice").value=x.price;$("editQty").value=x.qty||1;
+$("editStore").value=x.store||"";$("editDate").value=x.date||today();$("editTax").value=x.tax??"";
+$("editRelevant").checked=!!x.relevant;$("editCategory").replaceChildren(...options(x.category||"Sonstiges"));$("editDialog").showModal()
 }
 $("closeEdit").onclick=()=>$("editDialog").close();
-
 $("editForm").onsubmit=e=>{
-e.preventDefault();
-if(editingIndex<0||!entries[editingIndex])return;
-const old=entries[editingIndex];
-const price=Number($("editPrice").value);
-const qty=Number($("editQty").value);
-const tax=$("editTax").value===""?null:Number($("editTax").value);
-if(tax!==null&&tax>round(price*qty)){
-alert("MwSt. darf nicht höher als der Bruttopreis sein.");return;
-}
-entries[editingIndex]={
-...old,name:$("editName").value.trim(),price,qty,tax,
-category:$("editCategory").value,store:$("editStore").value.trim(),
-date:$("editDate").value,relevant:$("editRelevant").checked
+e.preventDefault();if(editingIndex<0||!entries[editingIndex])return;
+const old=entries[editingIndex],price=Number($("editPrice").value),qty=Number($("editQty").value),tax=$("editTax").value===""?null:Number($("editTax").value);
+if(tax!==null&&tax>round(price*qty)){alert("MwSt. darf nicht höher als der Bruttopreis sein.");return}
+entries[editingIndex]={...old,name:$("editName").value.trim(),price,qty,tax,category:$("editCategory").value,store:$("editStore").value.trim(),date:$("editDate").value,relevant:$("editRelevant").checked};
+if(persist()){$("editDialog").close();editingIndex=-1}else entries[editingIndex]=old
 };
-if(persist()){$("editDialog").close();editingIndex=-1}
-else entries[editingIndex]=old;
-};
-
 $("deleteEdit").onclick=()=>{
 if(editingIndex<0||!confirm("Artikel wirklich löschen?"))return;
-const old=entries.slice();
-entries.splice(editingIndex,1);
-if(persist()){$("editDialog").close();editingIndex=-1}
-else entries=old;
+const old=entries.slice();entries.splice(editingIndex,1);
+if(persist()){$("editDialog").close();editingIndex=-1}else entries=old
 };
-
 function list(target,items){
-const box=$(target);
-box.replaceChildren();
-if(!items.length){box.textContent="Noch keine Einträge.";return}
+const box=$(target);box.replaceChildren();if(!items.length){box.textContent="Noch keine Einträge.";return}
 items.forEach(x=>{
-const index=entries.indexOf(x);
-const row=document.createElement("div");
-row.className="item";
-const top=document.createElement("button");
-top.type="button";top.className="itemTop";
-const left=document.createElement("div");
-const name=document.createElement("b");
-name.textContent=x.name;
-const sub=document.createElement("small");
-sub.style.display="block";
-sub.textContent=(x.category||"Sonstiges")+" · "+
-(x.store?x.store+" · ":"")+dateDE(x.date)+" · Menge: "+(x.qty||1);
-sub.style.color=catColors[x.category]||"var(--muted)";
-left.append(name,sub);
-const price=document.createElement("span");
-price.className="price";price.textContent=money(cost(x));
-top.append(left,price);
-const actions=document.createElement("div");
-actions.className="itemActions";actions.hidden=true;
-const edit=document.createElement("button");
-edit.className="secondary";edit.textContent="Bearbeiten";
-edit.onclick=()=>editEntry(index);
-const del=document.createElement("button");
-del.className="secondary";del.textContent="Löschen";
-del.onclick=()=>{
-if(!confirm("Artikel wirklich löschen?"))return;
-const old=entries.slice();
-entries.splice(index,1);
-if(!persist())entries=old;
-};
-top.onclick=()=>{actions.hidden=!actions.hidden};
-actions.append(edit,del);
-row.append(top,actions);box.append(row);
-});
+const index=entries.indexOf(x),row=document.createElement("div");row.className="item";
+const top=document.createElement("button");top.type="button";top.className="itemTop";
+const left=document.createElement("div"),name=document.createElement("b");name.textContent=x.name;
+const sub=document.createElement("small");sub.style.display="block";
+sub.textContent=(x.category||"Sonstiges")+" · "+(x.store?x.store+" · ":"")+dateDE(x.date)+" · Menge: "+(x.qty||1);
+sub.style.color=catColors[x.category]||"var(--muted)";left.append(name,sub);
+const price=document.createElement("span");price.className="price";price.textContent=money(cost(x));top.append(left,price);
+const actions=document.createElement("div");actions.className="itemActions";actions.hidden=true;
+const edit=document.createElement("button");edit.className="secondary";edit.textContent="Bearbeiten";edit.onclick=()=>editEntry(index);
+const del=document.createElement("button");del.className="secondary";del.textContent="Löschen";
+del.onclick=()=>{if(!confirm("Artikel wirklich löschen?"))return;const old=entries.slice();entries.splice(index,1);if(!persist())entries=old};
+top.onclick=()=>{actions.hidden=!actions.hidden};actions.append(edit,del);row.append(top,actions);box.append(row)
+})
 }
-
 $("itemForm").onsubmit=e=>{
-e.preventDefault();
-const name=$("name").value.trim();
-if(!name)return;
-const price=Number($("price").value);
-const qty=Number($("qty").value);
-const tax=$("itemTax").value===""?null:Number($("itemTax").value);
-if(tax!==null&&tax>round(price*qty)){
-alert("MwSt. ist höher als der Bruttopreis.");return;
-}
-entries.push({
-id:uid(),name,price,qty,tax,
-category:$("category").value,store:$("store").value.trim(),
-date:$("date").value,relevant:$("itemRelevant").checked
-});
-if(persist()){
-e.target.reset();$("date").value=today();navigate("home");
-}else entries.pop();
+e.preventDefault();const name=$("name").value.trim();if(!name)return;
+const price=Number($("price").value),qty=Number($("qty").value),tax=$("itemTax").value===""?null:Number($("itemTax").value);
+if(tax!==null&&tax>round(price*qty)){alert("MwSt. ist höher als der Bruttopreis.");return}
+entries.push({id:uid(),name,price,qty,tax,category:$("category").value,store:$("store").value.trim(),date:$("date").value,relevant:$("itemRelevant").checked});
+if(persist()){e.target.reset();$("date").value=today();navigate("home")}else entries.pop()
 };
-
 function taxFor(items,from,to){
-const rows=[];
-let total=0,unknown=0;
-const covered=new Set();
+const rows=[];let total=0,unknown=0;const covered=new Set();
 receiptTaxes.filter(r=>r.date>=from&&r.date<=to).forEach(r=>{
-const members=items.filter(x=>x.receiptId===r.id);
-if(!members.length||members.length!==r.count)return;
-const gross=sum(members);
-if(Math.abs(gross-r.gross)>.005)return;
-if(r.tax===null||r.tax===undefined)return;
-members.forEach(x=>covered.add(x));
-rows.push({date:r.date,name:r.store||"Kassenbon",gross,tax:Number(r.tax)});
-total+=Number(r.tax);
+const members=items.filter(x=>x.receiptId===r.id);if(!members.length||members.length!==r.count)return;
+const gross=sum(members);if(Math.abs(gross-r.gross)>.005)return;if(r.tax===null||r.tax===undefined)return;
+members.forEach(x=>covered.add(x));rows.push({date:r.date,name:r.store||"Kassenbon",gross,tax:Number(r.tax)});total+=Number(r.tax)
 });
 items.forEach(x=>{
 if(covered.has(x))return;
 const tax=x.tax===null||x.tax===undefined||x.tax===""?null:Number(x.tax);
-rows.push({date:x.date,name:x.name,gross:cost(x),tax});
-if(tax===null)unknown++;
-else total+=tax;
+rows.push({date:x.date,name:x.name,gross:cost(x),tax});if(tax===null)unknown++;else total+=tax
 });
-rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-return {rows,total:round(total),unknown};
+rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));return {rows,total:round(total),unknown}
 }
-
 function periodRange(){
-const p=$("analysisPeriod").value;
-const t=today();
+const p=$("analysisPeriod").value,t=today();
 if(p==="month")return [t.slice(0,7)+"-01",t.slice(0,7)+"-31"];
 if(p==="year")return [t.slice(0,4)+"-01-01",t.slice(0,4)+"-12-31"];
-if(p==="custom")return [$("fromDate").value||"0000-01-01",$("toDate").value||"9999-12-31"];
-return ["0000-01-01","9999-12-31"];
+if(p==="custom")return [$("fromDate").value||"0000-01-01", $("toDate").value||"9999-12-31"];
+return ["0000-01-01","9999-12-31"]
 }
-
 function renderAnalysis(){
-const [from,to]=periodRange();
-const items=entries.filter(x=>x.date>=from&&x.date<=to);
-const tax=taxFor(items,from,to);
-$("total").textContent=money(sum(items));
-$("taxTotal").textContent=money(tax.total);
-$("taxRows").replaceChildren();
+const [from,to]=periodRange(),items=entries.filter(x=>x.date>=from&&x.date<=to),tax=taxFor(items,from,to);
+$("total").textContent=money(sum(items));$("taxTotal").textContent=money(tax.total);$("taxRows").replaceChildren();
 tax.rows.forEach(r=>{
-const tr=document.createElement("tr");
-[dateDE(r.date),r.name,money(r.gross),r.tax===null?"–":money(r.tax)].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;tr.append(td);
+const tr=document.createElement("tr");[dateDE(r.date),r.name,money(r.gross),r.tax===null?"–":money(r.tax)].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});$("taxRows").append(tr)
 });
-$("taxRows").append(tr);
-});
-$("taxFoot").replaceChildren();
-const tr=document.createElement("tr");
-["","Gesamt",money(sum(items)),money(tax.total)].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;td.style.fontWeight="bold";tr.append(td);
-});
-$("taxFoot").append(tr);
-$("taxHint").textContent=tax.unknown?
-tax.unknown+" Positionen ohne bekannte MwSt. sind nicht in der Steuersumme enthalten.":
-"Nur erfasste Steuerbeträge.";
-
-const groups=categoryGroups(items);
-$("categoryList").replaceChildren();
-const all=sum(items);
+$("taxFoot").replaceChildren();const tr=document.createElement("tr");
+["","Gesamt",money(sum(items)),money(tax.total)].forEach(v=>{const td=document.createElement("td");td.textContent=v;td.style.fontWeight="bold";tr.append(td)});$("taxFoot").append(tr);
+$("taxHint").textContent=tax.unknown?tax.unknown+" Positionen ohne bekannte MwSt. sind nicht in der Steuersumme enthalten.":"Nur erfasste Steuerbeträge.";
+const groups=categoryGroups(items);$("categoryList").replaceChildren();const all=sum(items);
 [...groups.entries()].sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{
-const line=document.createElement("div");
-line.className="line";
-const a=document.createElement("span");a.textContent=k;
-a.style.color=catColors[k]||"var(--ink)";
-const b=document.createElement("b");b.textContent=money(v);
-line.append(a,b);
-const bar=progressBar(v,all);
-bar.firstChild.style.background=catColors[k]||"var(--primary)";
-$("categoryList").append(line,bar);
+const line=document.createElement("div");line.className="line";
+const a=document.createElement("span");a.textContent=k;a.style.color=catColors[k]||"var(--ink)";
+const b=document.createElement("b");b.textContent=money(v);line.append(a,b);
+const bar=progressBar(v,all);bar.firstChild.style.background=catColors[k]||"var(--primary)";$("categoryList").append(line,bar)
 });
-
-const months=new Map();
-items.forEach(x=>{
-const m=monthOf(x);
-months.set(m,round((months.get(m)||0)+cost(x)));
-});
+const months=new Map();items.forEach(x=>{const m=monthOf(x);months.set(m,round((months.get(m)||0)+cost(x)))});
 $("months").replaceChildren();
-[...months.entries()].sort((a,b)=>b[0].localeCompare(a[0])).forEach(([m,v])=>{
-const row=document.createElement("div");
-row.className="line";row.textContent=m+" · "+money(v);
-$("months").append(row);
-});
+[...months.entries()].sort((a,b)=>b[0].localeCompare(a[0])).forEach(([m,v])=>{const row=document.createElement("div");row.className="line";row.textContent=m+" · "+money(v);$("months").append(row)})
 }
-
-$("analysisPeriod").onchange=()=>{
-$("customPeriod").hidden=$("analysisPeriod").value!=="custom";
-renderAnalysis();
-};
-$("fromDate").onchange=renderAnalysis;
-$("toDate").onchange=renderAnalysis;
-$("fromDate").value=today().slice(0,7)+"-01";
-$("toDate").value=today();
-
+$("analysisPeriod").onchange=()=>{$("customPeriod").hidden=$("analysisPeriod").value!=="custom";renderAnalysis()};
+$("fromDate").onchange=renderAnalysis;$("toDate").onchange=renderAnalysis;
+$("fromDate").value=today().slice(0,7)+"-01";$("toDate").value=today();
 function downloadFile(name,content,type){
-const blob=new Blob([content],{type});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
+const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
 }
-
-function csvCell(v){
-let s=String(v??"");
-if(/^[=+\-@\t\r]/.test(s))s="'"+s;
-return '"'+s.replace(/"/g,'""')+'"';
-}
-
-function csvDownload(name,lines){
-downloadFile(name,"\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
-}
-
+function csvCell(v){let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csvDownload(name,lines){downloadFile(name,"\ufeff"+lines.map(r=>r.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8")}
 const num=n=>n===null?"":Number(n).toFixed(2).replace(".",",");
-
 $("exportTax").onclick=()=>{
-const [from,to]=periodRange();
-const items=entries.filter(x=>x.date>=from&&x.date<=to);
-const t=taxFor(items,from,to);
+const [from,to]=periodRange(),items=entries.filter(x=>x.date>=from&&x.date<=to),t=taxFor(items,from,to);
 const lines=[["Datum","Artikel oder Beleg","Brutto","MwSt."]];
 t.rows.forEach(r=>lines.push([r.date,r.name,num(r.gross),num(r.tax)]));
-lines.push(["","Gesamt",num(sum(items)),num(t.total)]);
-csvDownload("MoneyHero-MwSt.csv",lines);
+lines.push(["","Gesamt",num(sum(items)),num(t.total)]);csvDownload("MoneyHero-MwSt.csv",lines)
 };
-
-/* BELEGSCANNER */
-
-let busy=false,worker=null,ocrPromise=null;
-let selectedFile=null,previewURL=null;
+let busy=false,worker=null,ocrPromise=null,selectedFile=null,previewURL=null;
 let crop={x:.05,y:.05,w:.9,h:.9},drag=null;
-
 function drawCrop(){
-const r=$("cropRect");
-r.style.left=crop.x*100+"%";
-r.style.top=crop.y*100+"%";
-r.style.width=crop.w*100+"%";
-r.style.height=crop.h*100+"%";
+const r=$("cropRect");r.style.left=crop.x*100+"%";r.style.top=crop.y*100+"%";r.style.width=crop.w*100+"%";r.style.height=crop.h*100+"%"
 }
-
-$("resetCrop").onclick=()=>{
-crop={x:0,y:0,w:1,h:1};drawCrop();
-};
-
-/* NUR DIE ECKEN FANGEN TOUCH-BEWEGUNGEN AB */
-
+$("resetCrop").onclick=()=>{crop={x:0,y:0,w:1,h:1};drawCrop()};
 const overlay=$("cropOverlay");
-
 overlay.addEventListener("pointerdown",e=>{
-if(busy||drag||!selectedFile)return;
-
-const handle=e.target.closest(".handle");
-
-if(!handle)return;
-
-e.preventDefault();
-e.stopPropagation();
-
-const b=overlay.getBoundingClientRect();
-if(!b.width||!b.height)return;
-
-drag={
-id:e.pointerId,
-mode:handle.dataset.h,
-px:e.clientX,
-py:e.clientY,
-bw:b.width,
-bh:b.height,
-start:{...crop}
-};
-
-handle.setPointerCapture(e.pointerId);
+if(busy||drag||!selectedFile)return;const handle=e.target.closest(".handle");if(!handle)return;
+e.preventDefault();e.stopPropagation();const b=overlay.getBoundingClientRect();if(!b.width||!b.height)return;
+drag={id:e.pointerId,mode:handle.dataset.h,px:e.clientX,py:e.clientY,bw:b.width,bh:b.height,start:{...crop}};
+handle.setPointerCapture(e.pointerId)
 },{passive:false});
-
 overlay.addEventListener("pointermove",e=>{
-if(!drag||drag.id!==e.pointerId)return;
-
-e.preventDefault();
-
-const dx=(e.clientX-drag.px)/drag.bw;
-const dy=(e.clientY-drag.py)/drag.bh;
-const s=drag.start;
-const minX=Math.min(.15,35/drag.bw);
-const minY=Math.min(.15,35/drag.bh);
-
+if(!drag||drag.id!==e.pointerId)return;e.preventDefault();
+const dx=(e.clientX-drag.px)/drag.bw,dy=(e.clientY-drag.py)/drag.bh,s=drag.start;
+const minX=Math.min(.15,35/drag.bw),minY=Math.min(.15,35/drag.bh);
 let l=s.x,t=s.y,r=s.x+s.w,b=s.y+s.h;
-
 if(drag.mode.includes("l"))l=clamp(s.x+dx,0,r-minX);
 if(drag.mode.includes("r"))r=clamp(s.x+s.w+dx,l+minX,1);
 if(drag.mode.includes("t"))t=clamp(s.y+dy,0,b-minY);
 if(drag.mode.includes("b"))b=clamp(s.y+s.h+dy,t+minY,1);
-
-crop={x:l,y:t,w:r-l,h:b-t};
-drawCrop();
+crop={x:l,y:t,w:r-l,h:b-t};drawCrop()
 },{passive:false});
-
-function endDrag(e){
-if(drag&&drag.id===e.pointerId)drag=null;
-}
-
-overlay.addEventListener("pointerup",endDrag);
-overlay.addEventListener("pointercancel",endDrag);
-overlay.addEventListener("lostpointercapture",endDrag);
-
-$("cameraBtn").onclick=()=>$("cameraFile").click();
-$("galleryBtn").onclick=()=>$("galleryFile").click();
-
+function endDrag(e){if(drag&&drag.id===e.pointerId)drag=null}
+overlay.addEventListener("pointerup",endDrag);overlay.addEventListener("pointercancel",endDrag);overlay.addEventListener("lostpointercapture",endDrag);
+$("cameraBtn").onclick=()=>$("cameraFile").click();$("galleryBtn").onclick=()=>$("galleryFile").click();
 function selectFile(file){
-if(!file||busy)return;
-selectedFile=file;
-if(previewURL)URL.revokeObjectURL(previewURL);
-previewURL=URL.createObjectURL(file);
-$("cropImage").src=previewURL;
-$("cropControls").hidden=false;
-$("review").hidden=true;
-$("status").textContent="Rahmen einstellen und Beleg erkennen.";
-crop={x:.05,y:.05,w:.9,h:.9};drawCrop();
+if(!file||busy)return;selectedFile=file;if(previewURL)URL.revokeObjectURL(previewURL);
+previewURL=URL.createObjectURL(file);$("cropImage").src=previewURL;$("cropControls").hidden=false;$("review").hidden=true;
+$("status").textContent="Rahmen einstellen und Beleg erkennen.";crop={x:.05,y:.05,w:.9,h:.9};drawCrop()
 }
-
-["cameraFile","galleryFile"].forEach(id=>{
-$(id).onchange=e=>{
-const file=e.target.files[0];e.target.value="";
-selectFile(file);
-};
-});
-
+["cameraFile","galleryFile"].forEach(id=>{$(id).onchange=e=>{const file=e.target.files[0];e.target.value="";selectFile(file)}});
 function loadOCR(){
-if(window.Tesseract)return Promise.resolve();
-if(ocrPromise)return ocrPromise;
+if(window.Tesseract)return Promise.resolve();if(ocrPromise)return ocrPromise;
 ocrPromise=new Promise((resolve,reject)=>{
-const s=document.createElement("script");
-s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 s.onload=()=>window.Tesseract?resolve():reject(Error("OCR nicht verfügbar"));
-s.onerror=()=>reject(Error("Scanner konnte nicht geladen werden"));
-document.head.append(s);
-}).catch(e=>{ocrPromise=null;throw e});
-return ocrPromise;
+s.onerror=()=>reject(Error("Scanner konnte nicht geladen werden"));document.head.append(s)
+}).catch(e=>{ocrPromise=null;throw e});return ocrPromise
 }
-
 async function prepare(file){
-const bitmap=await createImageBitmap(file);
-const w=bitmap.width,h=bitmap.height;
-const sx=clamp(Math.round(crop.x*w),0,w-1);
-const sy=clamp(Math.round(crop.y*h),0,h-1);
-const sw=clamp(Math.round(crop.w*w),1,w-sx);
-const sh=clamp(Math.round(crop.h*h),1,h-sy);
-const scale=Math.min(3,3600/Math.max(sw,sh));
-const canvas=document.createElement("canvas");
-canvas.width=Math.max(1,Math.round(sw*scale));
-canvas.height=Math.max(1,Math.round(sh*scale));
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
-ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.imageSmoothingQuality="high";
-ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);
-bitmap.close();
-
-const img=ctx.getImageData(0,0,canvas.width,canvas.height);
-const d=img.data,hist=new Array(256).fill(0);
-for(let i=0;i<d.length;i+=4){
-const g=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);
-d[i]=d[i+1]=d[i+2]=g;hist[g]++;
-}
-const pixels=d.length/4;
-let low=0,high=255,n=0;
+const bitmap=await createImageBitmap(file),w=bitmap.width,h=bitmap.height;
+const sx=clamp(Math.round(crop.x*w),0,w-1),sy=clamp(Math.round(crop.y*h),0,h-1);
+const sw=clamp(Math.round(crop.w*w),1,w-sx),sh=clamp(Math.round(crop.h*h),1,h-sy);
+const scale=Math.min(3,3600/Math.max(sw,sh)),canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(sw*scale));canvas.height=Math.max(1,Math.round(sh*scale));
+const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.imageSmoothingQuality="high";ctx.drawImage(bitmap,sx,sy,sw,sh,0,0,canvas.width,canvas.height);bitmap.close();
+const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data,hist=new Array(256).fill(0);
+for(let i=0;i<d.length;i+=4){const g=Math.round(d[i]*.299+d[i+1]*.587+d[i+2]*.114);d[i]=d[i+1]=d[i+2]=g;hist[g]++}
+const pixels=d.length/4;let low=0,high=255,n=0;
 while(low<255&&n<pixels*.01)n+=hist[low++];
-n=0;
-while(high>low&&n<pixels*.01)n+=hist[high--];
+n=0;while(high>low&&n<pixels*.01)n+=hist[high--];
 const range=Math.max(1,high-low);
-for(let i=0;i<d.length;i+=4){
-const g=clamp((d[i]-low)*255/range,0,255);
-d[i]=d[i+1]=d[i+2]=g;
+for(let i=0;i<d.length;i+=4){const g=clamp((d[i]-low)*255/range,0,255);d[i]=d[i+1]=d[i+2]=g}
+ctx.putImageData(img,0,0);return canvas
 }
-ctx.putImageData(img,0,0);
-return canvas;
-}
-
 function cleanLine(s){return s.replace(/[|]/g," ").replace(/\s+/g," ").trim()}
-
-function isNoise(line){
-return /summe|gesamt|mwst|mehrwert|umsatzsteuer|steuer|netto|brutto|rückgeld|gegeben|zahlung|bezahlt|mastercard|visa|payback|punkte|punktestand|fiskal|signatur|öffnungszeiten|kartennr|kartenzahlung|terminal|transaktion|rabatt|pfand|barzahlung/i.test(line);
-}
-
+function isNoise(line){return /summe|gesamt|mwst|mehrwert|umsatzsteuer|steuer|netto|brutto|rückgeld|gegeben|zahlung|bezahlt|mastercard|visa|payback|punkte|punktestand|fiskal|signatur|öffnungszeiten|kartennr|kartenzahlung|terminal|transaktion|rabatt|pfand|barzahlung/i.test(line)}
 function extractItems(text){
 const items=[];
 for(const raw of text.split(/\r?\n/)){
-let line=cleanLine(raw);
-if(!line||isNoise(line))continue;
-const m=line.match(/^(.+?)\s+(\d{1,4}[,.]\d{2})\s*[A-Z*]?\s*$/);
-if(!m)continue;
-let name=m[1].trim();
-const price=Number(m[2].replace(",","."));
-if(name.length<3||price<=0||price>9999)continue;
-if(!/[a-zäöüß]/i.test(name))continue;
+let line=cleanLine(raw);if(!line||isNoise(line))continue;
+const m=line.match(/^(.+?)\s+(\d{1,4}[,.]\d{2})\s*[A-Z*]?\s*$/);if(!m)continue;
+let name=m[1].trim();const price=Number(m[2].replace(",","."));
+if(name.length<3||price<=0||price>9999)continue;if(!/[a-zäöüß]/i.test(name))continue;
 if(/drogerie|straße|strasse|bücher|nürnberg|gmbh|telefon|www|^dm$/i.test(name))continue;
 if(/^\d+\s*[xX]\s*\d/.test(name))continue;
-name=name.replace(/\s+[A-Z]\s*$/,"").trim();
-if(!name||isNoise(name))continue;
-items.push({name,price,qty:1});
+name=name.replace(/\s+[A-Z]\s*$/,"").trim();if(!name||isNoise(name))continue;
+items.push({name,price,qty:1})
+}return items
 }
-return items;
-}
-
-function scoreItems(items){
-return items.reduce((s,x)=>s+3+(/[a-zäöüß]{3}/i.test(x.name)?2:0)+(x.price<100?1:0),0);
-}
-
+function scoreItems(items){return items.reduce((s,x)=>s+3+(/[a-zäöüß]{3}/i.test(x.name)?2:0)+(x.price<100?1:0),0)}
 function mergeResults(a,b){
-const result=a.slice();
-const used=new Set();
+const result=a.slice(),used=new Set();
 for(const item of b){
-const idx=result.findIndex((x,i)=>!used.has(i)&&
-Math.abs(x.price-item.price)<.001&&
-(x.name.toLowerCase()===item.name.toLowerCase()||
-x.name.toLowerCase().includes(item.name.toLowerCase())||
-item.name.toLowerCase().includes(x.name.toLowerCase())));
-if(idx>=0)used.add(idx);
-else{result.push(item);used.add(result.length-1)}
+const idx=result.findIndex((x,i)=>!used.has(i)&&Math.abs(x.price-item.price)<.001&&(x.name.toLowerCase()===item.name.toLowerCase()||x.name.toLowerCase().includes(item.name.toLowerCase())||item.name.toLowerCase().includes(x.name.toLowerCase())));
+if(idx>=0)used.add(idx);else{result.push(item);used.add(result.length-1)}
+}return result
 }
-return result;
-}
-
 function addRow(name="",price="",qty=1){
-const row=document.createElement("div");
-row.className="scanrow";
-row.innerHTML=`
-<label>Produkt</label><input class="sName">
-<div class="grid">
-<div><label>Einzelpreis €</label><input class="sPrice" type="number" step=".01" min=".01"></div>
-<div><label>Menge</label><input class="sQty" type="number" step=".01" min=".01"></div>
-</div>
-<label>Kategorie</label><select class="sCat"></select>
-<label>Enthaltene MwSt. gesamt (€)</label>
-<input class="sTax" type="number" step=".01" min="0" placeholder="Unbekannt">
-<button type="button" class="secondary full sRemove">Position entfernen</button>`;
-row.querySelector(".sName").value=name;
-row.querySelector(".sPrice").value=price;
-row.querySelector(".sQty").value=qty;
-row.querySelector(".sCat").append(...options(categoryFor(name)));
-row.querySelector(".sRemove").onclick=()=>row.remove();
-$("scanRows").append(row);
+const row=document.createElement("div");row.className="scanrow";
+row.innerHTML=`<label>Produkt</label><input class="sName"><div class="grid"><div><label>Einzelpreis €</label><input class="sPrice" type="number" step=".01" min=".01"></div><div><label>Menge</label><input class="sQty" type="number" step=".01" min=".01"></div></div><label>Kategorie</label><select class="sCat"></select><label>Enthaltene MwSt. gesamt (€)</label><input class="sTax" type="number" step=".01" min="0" placeholder="Unbekannt"><button type="button" class="secondary full sRemove">Position entfernen</button>`;
+row.querySelector(".sName").value=name;row.querySelector(".sPrice").value=price;row.querySelector(".sQty").value=qty;
+row.querySelector(".sCat").append(...options(categoryFor(name)));row.querySelector(".sRemove").onclick=()=>row.remove();$("scanRows").append(row)
 }
 $("addRow").onclick=()=>addRow();
-
 function parseReceipt(text,items){
-$("scanRows").replaceChildren();
-const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
-$("scanStore").value=lines[0]||"";
-$("scanDate").value=today();
-$("scanTaxTotal").value="";
-$("scanRelevant").checked=taxSuggestion(text);
+$("scanRows").replaceChildren();const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);
+$("scanStore").value=lines[0]||"";$("scanDate").value=today();$("scanTaxTotal").value="";$("scanRelevant").checked=taxSuggestion(text);
 if(/\bdm\b|drogerie/i.test(text))$("scanStore").value="dm";
 const date=text.match(/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/);
-if(date){
-const day=Number(date[1]),month=Number(date[2]);
-if(day>=1&&day<=31&&month>=1&&month<=12){
-$("scanDate").value=date[3]+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+if(date){const day=Number(date[1]),month=Number(date[2]);if(day>=1&&day<=31&&month>=1&&month<=12)$("scanDate").value=date[3]+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0")}
+items.forEach(x=>addRow(x.name,x.price,x.qty));if(!items.length)addRow();
+$("rawText").textContent=text;$("review").hidden=false;
+$("status").textContent=items.length?items.length+" mögliche Artikel erkannt. Bitte überprüfen.":"Keine sicheren Artikel erkannt. Originaltext prüfen."
 }
-}
-items.forEach(x=>addRow(x.name,x.price,x.qty));
-if(!items.length)addRow();
-$("rawText").textContent=text;
-$("review").hidden=false;
-$("status").textContent=items.length?
-items.length+" mögliche Artikel erkannt. Bitte überprüfen.":
-"Keine sicheren Artikel erkannt. Originaltext prüfen.";
-}
-
 async function scan(){
-if(!selectedFile||busy)return;
-busy=true;
-$("review").hidden=true;
-$("cameraBtn").disabled=true;
-$("galleryBtn").disabled=true;
-$("startScan").disabled=true;
-$("resetCrop").disabled=true;
-$("progress").hidden=false;
-$("progress").value=0;
-$("status").textContent="Scanner wird geladen …";
+if(!selectedFile||busy)return;busy=true;$("review").hidden=true;
+$("cameraBtn").disabled=true;$("galleryBtn").disabled=true;$("startScan").disabled=true;$("resetCrop").disabled=true;
+$("progress").hidden=false;$("progress").value=0;$("status").textContent="Scanner wird geladen …";
 try{
-await loadOCR();
-$("status").textContent="Bild wird optimiert …";
-const image=await prepare(selectedFile);
-worker=await Tesseract.createWorker("deu+eng",1,{
-logger:m=>{
-if(m.status==="recognizing text"){
-const p=Math.round(m.progress*100);
-$("status").textContent="Texterkennung: "+p+" %";
-$("progress").value=p;
-}else $("status").textContent="Scanner lädt: "+m.status;
-}
-});
-await worker.setParameters({
-tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"300"
-});
-const first=await worker.recognize(image);
-const text1=first.data.text||"";
-const items1=extractItems(text1);
+await loadOCR();$("status").textContent="Bild wird optimiert …";const image=await prepare(selectedFile);
+worker=await Tesseract.createWorker("deu+eng",1,{logger:m=>{
+if(m.status==="recognizing text"){const p=Math.round(m.progress*100);$("status").textContent="Texterkennung: "+p+" %";$("progress").value=p}
+else $("status").textContent="Scanner lädt: "+m.status
+}});
+await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"300"});
+const first=await worker.recognize(image),text1=first.data.text||"",items1=extractItems(text1);
 $("status").textContent="Zweiter Erkennungsdurchlauf …";
-await worker.setParameters({
-tessedit_pageseg_mode:"11",preserve_interword_spaces:"1",user_defined_dpi:"300"
-});
-const second=await worker.recognize(image);
-const text2=second.data.text||"";
-const items2=extractItems(text2);
-const best=scoreItems(items1)>=scoreItems(items2)?
-mergeResults(items1,items2):mergeResults(items2,items1);
-parseReceipt(text1+"\n\n--- Zweiter Durchlauf ---\n"+text2,best);
-}catch(error){
-$("status").textContent="Scan fehlgeschlagen: "+error.message+". Internetverbindung prüfen.";
-}finally{
+await worker.setParameters({tessedit_pageseg_mode:"11",preserve_interword_spaces:"1",user_defined_dpi:"300"});
+const second=await worker.recognize(image),text2=second.data.text||"",items2=extractItems(text2);
+const best=scoreItems(items1)>=scoreItems(items2)?mergeResults(items1,items2):mergeResults(items2,items1);
+parseReceipt(text1+"\n\n--- Zweiter Durchlauf ---\n"+text2,best)
+}catch(error){$("status").textContent="Scan fehlgeschlagen: "+error.message+". Internetverbindung prüfen."}
+finally{
 if(worker){try{await worker.terminate()}catch{}worker=null}
-busy=false;
-$("cameraBtn").disabled=false;
-$("galleryBtn").disabled=false;
-$("startScan").disabled=false;
-$("resetCrop").disabled=false;
-$("progress").hidden=true;
+busy=false;$("cameraBtn").disabled=false;$("galleryBtn").disabled=false;$("startScan").disabled=false;$("resetCrop").disabled=false;$("progress").hidden=true
 }
 }
 $("startScan").onclick=scan;
-
-$("cancelScan").onclick=()=>{
-$("review").hidden=true;
-$("status").textContent="Scan abgebrochen.";
-};
-
+$("cancelScan").onclick=()=>{$("review").hidden=true;$("status").textContent="Scan abgebrochen."};
 $("saveScan").onclick=()=>{
-const rows=[...$("scanRows").querySelectorAll(".scanrow")];
-const items=[];
-const receiptId=uid();
-const date=$("scanDate").value||today();
-const store=$("scanStore").value.trim();
-const relevant=$("scanRelevant").checked;
+const rows=[...$("scanRows").querySelectorAll(".scanrow")],items=[],receiptId=uid();
+const date=$("scanDate").value||today(),store=$("scanStore").value.trim(),relevant=$("scanRelevant").checked;
 for(const r of rows){
-const name=r.querySelector(".sName").value.trim();
-const price=Number(r.querySelector(".sPrice").value);
-const qty=Number(r.querySelector(".sQty").value);
-const taxValue=r.querySelector(".sTax").value;
-const tax=taxValue===""?null:Number(taxValue);
-if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<=0){
-alert("Bitte alle Positionen und Preise überprüfen.");return;
-}
-if(tax!==null&&(!Number.isFinite(tax)||tax<0||tax>round(price*qty))){
-alert("Bitte MwSt.-Betrag überprüfen.");return;
-}
-items.push({
-id:uid(),receiptId,name,price,qty,tax,relevant,
-category:r.querySelector(".sCat").value,store,date
-});
+const name=r.querySelector(".sName").value.trim(),price=Number(r.querySelector(".sPrice").value),qty=Number(r.querySelector(".sQty").value);
+const taxValue=r.querySelector(".sTax").value,tax=taxValue===""?null:Number(taxValue);
+if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(qty)||qty<=0){alert("Bitte alle Positionen und Preise überprüfen.");return}
+if(tax!==null&&(!Number.isFinite(tax)||tax<0||tax>round(price*qty))){alert("Bitte MwSt.-Betrag überprüfen.");return}
+items.push({id:uid(),receiptId,name,price,qty,tax,relevant,category:r.querySelector(".sCat").value,store,date})
 }
 if(!items.length)return;
 const totalTax=$("scanTaxTotal").value===""?null:Number($("scanTaxTotal").value);
-if(totalTax!==null&&(!Number.isFinite(totalTax)||totalTax<0||totalTax>sum(items))){
-alert("Gesamte MwSt. bitte überprüfen.");return;
-}
+if(totalTax!==null&&(!Number.isFinite(totalTax)||totalTax<0||totalTax>sum(items))){alert("Gesamte MwSt. bitte überprüfen.");return}
 if(totalTax!==null){
 const known=items.reduce((s,x)=>s+(x.tax||0),0);
-if(known>totalTax+.005){
-alert("Einzelne Steuerbeträge sind höher als die Gesamtsteuer.");return;
-}
-receiptTaxes.push({id:receiptId,date,store,tax:totalTax,gross:sum(items),count:items.length});
+if(known>totalTax+.005){alert("Einzelne Steuerbeträge sind höher als die Gesamtsteuer.");return}
+receiptTaxes.push({id:receiptId,date,store,tax:totalTax,gross:sum(items),count:items.length})
 }
 entries.push(...items);
-if(!persist()){
-entries.splice(entries.length-items.length,items.length);
-if(totalTax!==null)receiptTaxes.pop();
-return;
-}
-$("review").hidden=true;
-$("cropControls").hidden=true;
-$("status").textContent=items.length+" Artikel gespeichert.";
-selectedFile=null;
+if(!persist()){entries.splice(entries.length-items.length,items.length);if(totalTax!==null)receiptTaxes.pop();return}
+$("review").hidden=true;$("cropControls").hidden=true;$("status").textContent=items.length+" Artikel gespeichert.";selectedFile=null;
 if(previewURL){URL.revokeObjectURL(previewURL);previewURL=null}
 };
-
-/* STEUERUNTERLAGEN */
-
 function fileToDataURL(file){
 return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(Error("Datei konnte nicht gelesen werden."));
-reader.readAsDataURL(file);
-});
+const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error("Datei konnte nicht gelesen werden."));reader.readAsDataURL(file)
+})
 }
-
 function openDoc(id=null){
-editingDocId=id;
-const d=taxDocs.find(x=>x.id===id);
+editingDocId=id;const d=taxDocs.find(x=>x.id===id);
 $("docTitle").textContent=d?"Steuerunterlage bearbeiten":"Steuerunterlage hinzufügen";
-$("docName").value=d?.name||"";
-$("docDate").value=d?.date||today();
-$("docAmount").value=d?.amount??"";
-$("docCategory").value=d?.category||"Sonstiges";
-$("docNote").value=d?.note||"";
-$("docFile").value="";
-$("docFileInfo").textContent=d?.fileName?"Gespeicherte Datei: "+d.fileName:"Optional: Foto oder PDF hinzufügen.";
-$("docDialog").showModal();
+$("docName").value=d?.name||"";$("docDate").value=d?.date||today();$("docAmount").value=d?.amount??"";
+$("docCategory").value=d?.category||"Sonstiges";$("docNote").value=d?.note||"";$("docFile").value="";
+$("docFileInfo").textContent=d?.fileName?"Gespeicherte Datei: "+d.fileName:"Optional: Foto oder PDF hinzufügen.";$("docDialog").showModal()
 }
-
-$("newDoc").onclick=()=>openDoc();
-$("closeDoc").onclick=()=>$("docDialog").close();
-
+$("newDoc").onclick=()=>openDoc();$("closeDoc").onclick=()=>$("docDialog").close();
 $("docForm").onsubmit=async e=>{
-e.preventDefault();
-const name=$("docName").value.trim();
-if(!name)return;
-const file=$("docFile").files[0];
-const old=taxDocs.slice();
-const existing=taxDocs.find(d=>d.id===editingDocId);
-let data=existing?.data||null;
-let fileName=existing?.fileName||"";
+e.preventDefault();const name=$("docName").value.trim();if(!name)return;
+const file=$("docFile").files[0],old=taxDocs.slice(),existing=taxDocs.find(d=>d.id===editingDocId);
+let data=existing?.data||null,fileName=existing?.fileName||"";
 if(file){
-if(!file.type.startsWith("image/")&&file.type!=="application/pdf"){
-alert("Bitte ein Bild oder PDF auswählen.");return;
+if(!file.type.startsWith("image/")&&file.type!=="application/pdf"){alert("Bitte ein Bild oder PDF auswählen.");return}
+if(file.size>2500000){alert("Bitte eine Datei unter 2,5 MB auswählen.");return}
+try{data=await fileToDataURL(file);fileName=file.name}catch(err){alert(err.message);return}
 }
-if(file.size>2500000){
-alert("Bitte eine Datei unter 2,5 MB auswählen.");return;
-}
-try{data=await fileToDataURL(file);fileName=file.name}
-catch(err){alert(err.message);return}
-}
-const doc={
-id:existing?.id||uid(),name,date:$("docDate").value,
-amount:Number($("docAmount").value),
-category:$("docCategory").value,note:$("docNote").value.trim(),
-data,fileName
+const doc={id:existing?.id||uid(),name,date:$("docDate").value,amount:Number($("docAmount").value),category:$("docCategory").value,note:$("docNote").value.trim(),data,fileName};
+if(existing)taxDocs=taxDocs.map(d=>d.id===existing.id?doc:d);else taxDocs.push(doc);
+if(persist()){$("docDialog").close();$("docYear").value=doc.date.slice(0,4);renderDocs()}else taxDocs=old
 };
-if(existing)taxDocs=taxDocs.map(d=>d.id===existing.id?doc:d);
-else taxDocs.push(doc);
-if(persist()){
-$("docDialog").close();
-$("docYear").value=doc.date.slice(0,4);
-renderDocs();
-}else taxDocs=old;
-};
-
 function renderDocs(){
-const selected=$("docYear").value||today().slice(0,4);
-const years=new Set([today().slice(0,4),selected]);
-taxDocs.forEach(d=>{if(d.date)years.add(d.date.slice(0,4))});
-$("docYear").replaceChildren();
+const selected=$("docYear").value||today().slice(0,4),years=new Set([today().slice(0,4),selected]);
+taxDocs.forEach(d=>{if(d.date)years.add(d.date.slice(0,4))});$("docYear").replaceChildren();
 ["all",...Array.from(years).filter(y=>y!=="all").sort().reverse()].forEach(y=>{
-const o=document.createElement("option");
-o.value=y;o.textContent=y==="all"?"Alle Jahre":y;
-o.selected=y===selected;
-$("docYear").append(o);
+const o=document.createElement("option");o.value=y;o.textContent=y==="all"?"Alle Jahre":y;o.selected=y===selected;$("docYear").append(o)
 });
-const year=$("docYear").value;
-const docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year))
-.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-$("docTotal").textContent=money(docs.reduce((s,d)=>s+Number(d.amount||0),0));
-$("docCount").textContent=docs.length;
-const box=$("docList");
-box.replaceChildren();
-if(!docs.length){box.textContent="Noch keine Steuerunterlagen für dieses Jahr.";return}
+const year=$("docYear").value,docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year)).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+$("docTotal").textContent=money(docs.reduce((s,d)=>s+Number(d.amount||0),0));$("docCount").textContent=docs.length;
+const box=$("docList");box.replaceChildren();if(!docs.length){box.textContent="Noch keine Steuerunterlagen für dieses Jahr.";return}
 docs.forEach(d=>{
-const row=document.createElement("div");
-row.className="item";
+const row=document.createElement("div");row.className="item";
 const h=document.createElement("h3");h.textContent=d.name;
-const sub=document.createElement("small");
-sub.textContent=dateDE(d.date)+" · "+d.category;
-const amount=document.createElement("div");
-amount.className="price";amount.textContent=money(d.amount);
-row.append(h,sub,amount);
-if(d.note){
-const p=document.createElement("p");
-p.className="muted";p.textContent=d.note;row.append(p);
+const sub=document.createElement("small");sub.textContent=dateDE(d.date)+" · "+d.category;
+const amount=document.createElement("div");amount.className="price";amount.textContent=money(d.amount);row.append(h,sub,amount);
+if(d.note){const p=document.createElement("p");p.className="muted";p.textContent=d.note;row.append(p)}
+if(d.data){const tag=document.createElement("span");tag.className="tag";tag.textContent="Datei gespeichert";row.append(tag)}
+const actions=document.createElement("div");actions.className="itemActions";
+const view=document.createElement("button");view.className="secondary";view.textContent="Ansehen";view.disabled=!d.data;view.onclick=()=>viewDoc(d);
+const edit=document.createElement("button");edit.className="secondary";edit.textContent="Bearbeiten";edit.onclick=()=>openDoc(d.id);
+const del=document.createElement("button");del.className="secondary";del.textContent="Löschen";
+del.onclick=()=>{if(!confirm("Steuerunterlage wirklich löschen?"))return;const old=taxDocs.slice();taxDocs=taxDocs.filter(x=>x.id!==d.id);if(!persist())taxDocs=old};
+actions.append(view,edit,del);row.append(actions);box.append(row)
+})
 }
-if(d.data){
-const tag=document.createElement("span");
-tag.className="tag";tag.textContent="Datei gespeichert";row.append(tag);
-}
-const actions=document.createElement("div");
-actions.className="itemActions";
-const view=document.createElement("button");
-view.className="secondary";view.textContent="Ansehen";
-view.disabled=!d.data;view.onclick=()=>viewDoc(d);
-const edit=document.createElement("button");
-edit.className="secondary";edit.textContent="Bearbeiten";edit.onclick=()=>openDoc(d.id);
-const del=document.createElement("button");
-del.className="secondary";del.textContent="Löschen";
-del.onclick=()=>{
-if(!confirm("Steuerunterlage wirklich löschen?"))return;
-const old=taxDocs.slice();
-taxDocs=taxDocs.filter(x=>x.id!==d.id);
-if(!persist())taxDocs=old;
-};
-actions.append(view,edit,del);
-row.append(actions);box.append(row);
-});
-}
-
 $("docYear").onchange=renderDocs;
-
 function viewDoc(d){
-if(!d.data)return;
-viewingDoc=d;
-$("viewDocTitle").textContent=d.name;
+if(!d.data)return;viewingDoc=d;$("viewDocTitle").textContent=d.name;
 const box=$("docPreview");box.replaceChildren();
-if(d.data.startsWith("data:image/")){
-const img=document.createElement("img");
-img.src=d.data;img.className="docPreview";img.alt=d.name;box.append(img);
-}else if(d.data.startsWith("data:application/pdf")){
-box.textContent="PDF gespeichert. Über den Button kannst du die Datei herunterladen.";
-}else box.textContent="Datei kann nicht angezeigt werden.";
-$("viewDocDialog").showModal();
+if(d.data.startsWith("data:image/")){const img=document.createElement("img");img.src=d.data;img.className="docPreview";img.alt=d.name;box.append(img)}
+else if(d.data.startsWith("data:application/pdf"))box.textContent="PDF gespeichert. Über den Button kannst du die Datei herunterladen.";
+else box.textContent="Datei kann nicht angezeigt werden.";
+$("viewDocDialog").showModal()
 }
 $("closeViewDoc").onclick=()=>$("viewDocDialog").close();
-$("downloadDoc").onclick=()=>{
-if(!viewingDoc?.data)return;
-const a=document.createElement("a");
-a.href=viewingDoc.data;
-a.download=viewingDoc.fileName||"Steuerunterlage";a.click();
-};
-
+$("downloadDoc").onclick=()=>{if(!viewingDoc?.data)return;const a=document.createElement("a");a.href=viewingDoc.data;a.download=viewingDoc.fileName||"Steuerunterlage";a.click()};
 $("exportDocs").onclick=()=>{
-const year=$("docYear").value;
-const docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year));
+const year=$("docYear").value,docs=taxDocs.filter(d=>year==="all"||d.date?.startsWith(year));
 const lines=[["Datum","Bezeichnung","Kategorie","Betrag","Notiz","Datei"]];
 docs.forEach(d=>lines.push([d.date,d.name,d.category,num(d.amount),d.note,d.fileName]));
 lines.push(["","Gesamt","",num(docs.reduce((s,d)=>s+Number(d.amount||0),0))]);
-csvDownload("MoneyHero-Steueruebersicht-"+year+".csv",lines);
+csvDownload("MoneyHero-Steueruebersicht-"+year+".csv",lines)
 };
-
-/* BACKUP */
-
 function exportBackup(onlyDocs=false){
-const data=onlyDocs?
-{version:3,type:"taxDocs",taxDocs}:
-{version:3,type:"moneyhero",entries,budgets,receiptTaxes,taxDocs};
-downloadFile(
-onlyDocs?"MoneyHero-Steuerunterlagen-Backup.json":"MoneyHero-Backup-"+today()+".json",
-JSON.stringify(data,null,2),"application/json"
-);
+const data=onlyDocs?{version:3,type:"taxDocs",taxDocs}:{version:3,type:"moneyhero",entries,budgets,receiptTaxes,taxDocs};
+downloadFile(onlyDocs?"MoneyHero-Steuerunterlagen-Backup.json":"MoneyHero-Backup-"+today()+".json",JSON.stringify(data,null,2),"application/json")
 }
-
-$("export").onclick=()=>exportBackup(false);
-$("backupDocs").onclick=()=>exportBackup(true);
-$("import").onclick=()=>$("backup").click();
-$("importDocs").onclick=()=>$("backup").click();
-
+$("export").onclick=()=>exportBackup(false);$("backupDocs").onclick=()=>exportBackup(true);
+$("import").onclick=()=>$("backup").click();$("importDocs").onclick=()=>$("backup").click();
 function validDoc(d){
-return d&&typeof d.name==="string"&&typeof d.date==="string"&&
-Number.isFinite(Number(d.amount))&&Number(d.amount)>=0&&
-(!d.data||typeof d.data==="string"&&
-(/^data:image\//.test(d.data)||/^data:application\/pdf/.test(d.data)));
+return d&&typeof d.name==="string"&&typeof d.date==="string"&&Number.isFinite(Number(d.amount))&&Number(d.amount)>=0&&(!d.data||typeof d.data==="string"&&(/^data:image\//.test(d.data)||/^data:application\/pdf/.test(d.data)))
 }
-
 $("backup").onchange=async e=>{
-const file=e.target.files[0];
-if(!file)return;
+const file=e.target.files[0];if(!file)return;
 try{
-const data=JSON.parse(await file.text());
-const onlyDocs=data?.type==="taxDocs";
-const imported=Array.isArray(data)?data:data.entries;
-if(onlyDocs){
-if(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc))throw Error();
-}else{
-if(!Array.isArray(imported)||!imported.every(x=>
-x&&typeof x.name==="string"&&
-Number.isFinite(Number(x.price))&&Number(x.price)>0&&
-Number.isFinite(Number(x.qty))&&Number(x.qty)>0))throw Error();
+const data=JSON.parse(await file.text()),onlyDocs=data?.type==="taxDocs",imported=Array.isArray(data)?data:data.entries;
+if(onlyDocs){if(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc))throw Error()}
+else{
+if(!Array.isArray(imported)||!imported.every(x=>x&&typeof x.name==="string"&&Number.isFinite(Number(x.price))&&Number(x.price)>0&&Number.isFinite(Number(x.qty))&&Number(x.qty)>0))throw Error();
 if(data.taxDocs&&(!Array.isArray(data.taxDocs)||!data.taxDocs.every(validDoc)))throw Error();
 if(data.budgets&&(typeof data.budgets!=="object"||Array.isArray(data.budgets)))throw Error();
-if(data.receiptTaxes&&!Array.isArray(data.receiptTaxes))throw Error();
+if(data.receiptTaxes&&!Array.isArray(data.receiptTaxes))throw Error()
 }
-const message=onlyDocs?
-"Vorhandene Steuerunterlagen durch dieses Backup ersetzen?":
-"Alle vorhandenen MoneyHero-Daten durch dieses Backup ersetzen?";
+const message=onlyDocs?"Vorhandene Steuerunterlagen durch dieses Backup ersetzen?":"Alle vorhandenen MoneyHero-Daten durch dieses Backup ersetzen?";
 if(!confirm(message)){e.target.value="";return}
 const old={entries,budgets,receiptTaxes,taxDocs};
 if(onlyDocs)taxDocs=data.taxDocs;
-else{
-entries=imported;
-budgets=Array.isArray(data)?{}:(data.budgets||{});
-receiptTaxes=Array.isArray(data)?[]:(data.receiptTaxes||[]);
-taxDocs=Array.isArray(data)?[]:(data.taxDocs||[]);
-}
-if(!persist()){
-entries=old.entries;budgets=old.budgets;
-receiptTaxes=old.receiptTaxes;taxDocs=old.taxDocs;
-render();
-}else alert("Backup erfolgreich importiert.");
+else{entries=imported;budgets=Array.isArray(data)?{}:(data.budgets||{});receiptTaxes=Array.isArray(data)?[]:(data.receiptTaxes||[]);taxDocs=Array.isArray(data)?[]:(data.taxDocs||[])}
+if(!persist()){entries=old.entries;budgets=old.budgets;receiptTaxes=old.receiptTaxes;taxDocs=old.taxDocs;render()}
+else alert("Backup erfolgreich importiert.")
 }catch{alert("Ungültiges oder nicht unterstütztes Backup.")}
-e.target.value="";
+e.target.value=""
 };
-
-/* ALLE EINKAUFSEINTRÄGE LÖSCHEN */
-
 $("deleteAllEntries").onclick=()=>{
-if(!entries.length){
-alert("Es sind keine Einkaufseinträge vorhanden.");
-return;
-}
-if(!confirm(
-"Alle "+entries.length+" Einkaufseinträge wirklich löschen?"
-))return;
-
-if(!confirm(
-"Letzte Sicherheitsabfrage: Alle Einkaufseinträge und zugehörigen MwSt.-Daten endgültig löschen? Budgets und Steuerunterlagen bleiben erhalten."
-))return;
-
-const oldEntries=entries;
-const oldTaxes=receiptTaxes;
-
-entries=[];
-receiptTaxes=[];
-
-if(persist()){
-alert("Alle Einkaufseinträge wurden gelöscht.");
-}else{
-entries=oldEntries;
-receiptTaxes=oldTaxes;
-render();
-}
+if(!entries.length){alert("Es sind keine Einkaufseinträge vorhanden.");return}
+if(!confirm("Alle "+entries.length+" Einkaufseinträge wirklich löschen?"))return;
+if(!confirm("Letzte Sicherheitsabfrage: Alle Einkaufseinträge und zugehörigen MwSt.-Daten endgültig löschen? Budgets und Steuerunterlagen bleiben erhalten."))return;
+const oldEntries=entries,oldTaxes=receiptTaxes;entries=[];receiptTaxes=[];
+if(persist())alert("Alle Einkaufseinträge wurden gelöscht.");
+else{entries=oldEntries;receiptTaxes=oldTaxes;render()}
 };
-
-/* ALLE STEUERBELEGE LÖSCHEN */
-
 $("deleteAllTaxDocs").onclick=()=>{
-if(!taxDocs.length){
-alert("Es sind keine Steuerbelege vorhanden.");
-return;
-}
-if(!confirm(
-"Alle "+taxDocs.length+" Steuerunterlagen aus sämtlichen Jahren wirklich löschen?"
-))return;
-
-if(!confirm(
-"Letzte Sicherheitsabfrage: Alle Steuerbelege inklusive Fotos und PDFs endgültig löschen? Einkaufseinträge und Budgets bleiben erhalten."
-))return;
-
-const oldDocs=taxDocs;
-taxDocs=[];
-
-if(persist()){
-$("docYear").value=today().slice(0,4);
-renderDocs();
-alert("Alle Steuerbelege wurden gelöscht.");
-}else{
-taxDocs=oldDocs;
-render();
-}
+if(!taxDocs.length){alert("Es sind keine Steuerbelege vorhanden.");return}
+if(!confirm("Alle "+taxDocs.length+" Steuerunterlagen aus sämtlichen Jahren wirklich löschen?"))return;
+if(!confirm("Letzte Sicherheitsabfrage: Alle Steuerbelege inklusive Fotos und PDFs endgültig löschen? Einkaufseinträge und Budgets bleiben erhalten."))return;
+const oldDocs=taxDocs;taxDocs=[];
+if(persist()){$("docYear").value=today().slice(0,4);renderDocs();alert("Alle Steuerbelege wurden gelöscht.")}
+else{taxDocs=oldDocs;render()}
 };
-
-/* GESAMTANSICHT AKTUALISIEREN */
-
 function render(){
-renderHome();
-const sorted=entries.slice().reverse().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-list("recent",sorted.slice(0,5));
-list("allItems",sorted);
-list("relevantList",sorted.filter(x=>x.relevant));
-renderAnalysis();
-renderBudget();
-renderDocs();
+renderHome();const sorted=entries.slice().reverse().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+list("recent",sorted.slice(0,5));list("allItems",sorted);list("relevantList",sorted.filter(x=>x.relevant));
+renderAnalysis();renderBudget();renderDocs()
 }
-
-render();
-page("home");
+render();page("home");
 </script>
 </body>
 </html>
