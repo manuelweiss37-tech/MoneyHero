@@ -264,6 +264,7 @@ border-radius:50%;width:34px;height:34px;padding:0;font-size:24px
 </div>
 </div>
 </div>
+</div>
 
 <button class="full secondary" id="resetCrop">Ganzes Bild</button>
 <button class="full" id="startScan">Beleg erkennen</button>
@@ -307,9 +308,7 @@ border-radius:50%;width:34px;height:34px;padding:0;font-size:24px
 
 <h2 class="section">Alle Einkäufe</h2>
 <div id="allItems"></div>
-</section>
-
-<section id="budget" class="screen">
+</section><section id="budget" class="screen">
 <h2 class="section">Budgetplanung</h2>
 <div class="panel">
 <form id="budgetForm">
@@ -472,7 +471,6 @@ border-radius:50%;width:34px;height:34px;padding:0;font-size:24px
 <button class="full secondary" id="closeViewDoc">Schließen</button>
 </dialog>
 
-<!-- MONEYHERO PREMIUM -->
 <dialog id="premiumDialog">
 <div class="premium-head">
 <h2>💎 MoneyHero Premium</h2>
@@ -850,9 +848,7 @@ if(p==="month")return [t.slice(0,7)+"-01",t.slice(0,7)+"-31"];
 if(p==="year")return [t.slice(0,4)+"-01-01",t.slice(0,4)+"-12-31"];
 if(p==="custom")return [$("fromDate").value||"0000-01-01",$("toDate").value||"9999-12-31"];
 return ["0000-01-01","9999-12-31"]
-}
-
-function renderAnalysis(){
+}function renderAnalysis(){
 const [from,to]=periodRange(),items=entries.filter(x=>x.date>=from&&x.date<=to),tax=taxFor(items,from,to);
 $("total").textContent=money(sum(items));$("taxTotal").textContent=money(tax.total);$("taxRows").replaceChildren();
 tax.rows.forEach(r=>{
@@ -1071,7 +1067,7 @@ const p=Math.round(m.progress*100);$("status").textContent="Texterkennung: "+p+"
 }});
 await worker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1",user_defined_dpi:"300"});
 const first=await worker.recognize(image),text1=first.data.text||"",items1=extractItems(text1);
-$("status").textContent="Zweiter Erkennungsdurchlauf …";
+$("status").textContent="Erkennung wird überprüft …";$("status").textContent="Zweiter Erkennungsdurchlauf …";
 await worker.setParameters({tessedit_pageseg_mode:"11",preserve_interword_spaces:"1",user_defined_dpi:"300"});
 const second=await worker.recognize(image),text2=second.data.text||"",items2=extractItems(text2);
 const best=scoreItems(items1)>=scoreItems(items2)?mergeResults(items1,items2):mergeResults(items2,items1);
@@ -1276,6 +1272,323 @@ renderAnalysis();renderBudget();renderDocs()
 updatePremium();
 render();
 page("home");
+</script><style>
+#securityGate{
+position:fixed;inset:0;z-index:99999;
+background:#090a0d;display:grid;place-items:center;
+padding:18px;overflow:auto
+}
+#securityGate[hidden]{display:none!important}
+#securityBox{
+width:100%;max-width:420px;padding:22px;
+border-radius:22px;border:1px solid #36e4df66;
+background:linear-gradient(145deg,#252932,#10141b);
+box-shadow:0 12px 40px #0008
+}
+#securityBox h2{color:#69f7ef;margin-bottom:8px}
+#securityBox p{margin:8px 0}
+#securityError{color:#ff8196}
+#securityBox button{margin-top:8px}
+</style>
+
+<div id="securityGate" hidden>
+<div id="securityBox">
+<h2 id="securityTitle">🔒 MoneyHero</h2>
+<p id="securityInfo" class="muted"></p>
+
+<form id="securityForm">
+<div id="securityPasswordArea">
+<label>PIN oder Passwort</label>
+<input id="securityPassword" type="password"
+autocomplete="current-password">
+</div>
+
+<div id="securitySetupArea" hidden>
+<label>PIN oder Passwort wiederholen</label>
+<input id="securityConfirm" type="password"
+autocomplete="new-password">
+
+<label>Sicherheitsfrage 1</label>
+<select id="securityQ1"></select>
+<input id="securityA1" placeholder="Antwort">
+
+<label>Sicherheitsfrage 2</label>
+<select id="securityQ2"></select>
+<input id="securityA2" placeholder="Antwort">
+
+<label>Sicherheitsfrage 3</label>
+<select id="securityQ3"></select>
+<input id="securityA3" placeholder="Antwort">
+</div>
+
+<div id="securityRecoveryArea" hidden>
+<label>Antwort auf Frage 1</label>
+<input id="securityR1">
+<label>Antwort auf Frage 2</label>
+<input id="securityR2">
+<label>Antwort auf Frage 3</label>
+<input id="securityR3">
+<label>Aktuelles Monatsbudget (€)</label>
+<input id="securityBudget" type="number" step=".01">
+</div>
+
+<p id="securityError" role="status"></p>
+<button class="full" id="securitySubmit">Entsperren</button>
+</form>
+
+<button class="full secondary" id="securityForgot">
+Passwort vergessen
+</button>
+<button class="full secondary" id="securityBack" hidden>
+Zurück
+</button>
+</div>
+</div>
+
+<script>
+(()=>{
+const S=id=>document.getElementById(id);
+const KEY="moneyhero_security_v1";
+const questions=[
+"Wie hieß dein erstes Haustier?",
+"Wie hieß deine Grundschule?",
+"Wie hieß dein erstes Auto?",
+"Was war dein Lieblingsessen als Kind?",
+"Wie hieß dein erster bester Freund?",
+"Was war dein erstes Hobby?",
+"Wie hieß deine erste Straße?",
+"Was war dein erstes Urlaubsziel?"
+];
+
+let mode="login";
+let unlocked=false;
+let config=null;
+let failures=0;
+let blockedUntil=0;
+
+try{
+config=JSON.parse(localStorage.getItem(KEY)||"null");
+}catch{}
+
+function normalize(s){
+return String(s).trim().toLowerCase().replace(/\s+/g," ")
+}
+
+function randomSalt(){
+return Array.from(crypto.getRandomValues(new Uint8Array(16)),
+x=>x.toString(16).padStart(2,"0")).join("")
+}
+
+async function hash(value,salt){
+const enc=new TextEncoder();
+const key=await crypto.subtle.importKey(
+"raw",enc.encode(value),"PBKDF2",false,["deriveBits"]
+);
+const bits=await crypto.subtle.deriveBits({
+name:"PBKDF2",salt:enc.encode(salt),
+iterations:150000,hash:"SHA-256"
+},key,256);
+return Array.from(new Uint8Array(bits),
+x=>x.toString(16).padStart(2,"0")).join("")
+}
+
+async function secret(value){
+const salt=randomSalt();
+return {salt,hash:await hash(value,salt)}
+}
+
+async function matches(value,stored){
+if(!stored?.salt||!stored?.hash)return false;
+return await hash(value,stored.salt)===stored.hash
+}
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(config))
+}
+
+function show(next){
+mode=next;
+S("securityGate").hidden=false;
+document.querySelector("main").inert=true;
+document.querySelector("nav").inert=true;
+document.querySelector("header").inert=true;
+S("addArticle").hidden=true;
+S("securityError").textContent="";
+S("securityForm").reset();
+
+const setup=mode==="setup";
+const recovery=mode==="recovery";
+const change=mode==="change";
+
+S("securityPasswordArea").hidden=recovery;
+S("securitySetupArea").hidden=!(setup||change);
+S("securityRecoveryArea").hidden=!recovery;
+S("securityForgot").hidden=mode!=="login";
+S("securityBack").hidden=!(recovery||change);
+
+S("securityTitle").textContent=
+setup?"🔐 Zugriffsschutz einrichten":
+change?"🔑 Zugang ändern":
+recovery?"🔓 Zugang wiederherstellen":"🔒 MoneyHero";
+
+S("securityInfo").textContent=
+setup||change?"Wähle einen PIN oder ein Passwort und drei Sicherheitsfragen.":
+recovery?"Beantworte die drei Sicherheitsfragen und gib dein aktuelles Monatsbudget an.":
+"Bitte PIN oder Passwort eingeben.";
+
+S("securitySubmit").textContent=
+setup||change?"Zugang speichern":recovery?"Zugang wiederherstellen":"Entsperren";
+
+for(let i=1;i<=3;i++){
+const select=S("securityQ"+i);
+select.replaceChildren();
+questions.forEach((q,index)=>{
+const o=document.createElement("option");
+o.value=index;o.textContent=q;select.append(o)
+});
+select.value=String(i-1);
+S("securityA"+i).value="";
+if(recovery&&config?.questions?.[i-1]!==undefined){
+S("securityR"+i).placeholder=questions[config.questions[i-1]];
+const label=S("securityR"+i).previousElementSibling;
+label.textContent=questions[config.questions[i-1]];
+}
+}
+S("securityPassword").autocomplete=
+setup||change?"new-password":"current-password";
+S("securityPassword").focus()
+}
+
+function unlock(){
+unlocked=true;failures=0;blockedUntil=0;
+S("securityGate").hidden=true;
+document.querySelector("main").inert=false;
+document.querySelector("nav").inert=false;
+document.querySelector("header").inert=false;
+S("addArticle").hidden=currentPage!=="home"
+}
+
+function lock(){
+if(!config)return;
+unlocked=false;
+document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+show("login")
+}
+
+function error(message){
+S("securityError").textContent=message
+}
+
+function fail(){
+failures++;
+if(failures>=5){
+blockedUntil=Date.now()+60000;
+failures=0;
+error("Zu viele Fehlversuche. Bitte eine Minute warten.")
+}else error("Eingabe nicht korrekt.")
+}
+
+async function setup(){
+const pass=S("securityPassword").value;
+if(pass.length<4){error("Mindestens 4 Zeichen verwenden.");return}
+if(pass!==S("securityConfirm").value){
+error("PIN oder Passwort stimmen nicht überein.");return
+}
+const ids=[1,2,3].map(i=>Number(S("securityQ"+i).value));
+if(new Set(ids).size!==3){
+error("Bitte drei unterschiedliche Fragen auswählen.");return
+}
+const answers=[1,2,3].map(i=>normalize(S("securityA"+i).value));
+if(answers.some(a=>a.length<2)){
+error("Bitte alle drei Sicherheitsfragen beantworten.");return
+}
+const next={
+password:await secret(pass),
+questions:ids,
+answers:await Promise.all(answers.map(secret))
+};
+const old=config;
+config=next;
+try{save()}catch(e){config=old;throw e}
+unlock()
+}
+
+let recoveryVerified=false;
+let busy=false;
+
+S("securityForm").onsubmit=async e=>{
+e.preventDefault();
+if(busy)return;
+if(Date.now()<blockedUntil){
+error("Bitte noch "+Math.ceil((blockedUntil-Date.now())/1000)+" Sekunden warten.");return
+}
+busy=true;S("securitySubmit").disabled=true;
+try{
+if(mode==="setup"||mode==="change"){
+await setup()
+}else if(mode==="login"){
+if(await matches(S("securityPassword").value,config?.password))unlock();
+else fail()
+}else if(mode==="recovery"){
+const answers=[1,2,3].map(i=>normalize(S("securityR"+i).value));
+const checks=await Promise.all(answers.map((a,i)=>matches(a,config?.answers?.[i])));
+const month=today().slice(0,7);
+const budget=budgets[month];
+const entered=S("securityBudget").value;
+if(!budget||entered===""||!checks.every(Boolean)||
+Math.abs(Number(entered)-Number(budget.amount))>200){
+fail();return
+}
+recoveryVerified=true;
+show("change");
+error("Identität bestätigt. Bitte neuen Zugang und neue Sicherheitsfragen festlegen.")
+}
+}catch{
+error("Zugriffsschutz konnte nicht verarbeitet werden. HTTPS und Browser prüfen.")
+}finally{
+busy=false;S("securitySubmit").disabled=false
+}
+};
+
+S("securityForgot").onclick=()=>show("recovery");
+S("securityBack").onclick=()=>show("login");
+
+const panel=document.createElement("div");
+panel.className="panel";
+panel.innerHTML=`
+<h3>🔒 Zugriffsschutz</h3>
+<p class="muted">PIN oder Passwort für MoneyHero.</p>
+<button class="full secondary" id="securityManage">Zugang einrichten / ändern</button>
+<button class="full secondary" id="securityLock">App jetzt sperren</button>
+`;
+S("settings").append(panel);
+
+S("securityManage").onclick=()=>{
+if(!config){show("setup");return}
+const pass=prompt("Aktuelles PIN oder Passwort bestätigen:");
+if(pass===null)return;
+matches(pass,config.password).then(ok=>{
+if(ok)show("change");
+else alert("Falscher Zugang.")
+}).catch(()=>alert("Zugang konnte nicht geprüft werden."))
+};
+
+S("securityLock").onclick=()=>{
+if(!config){show("setup");return}
+lock()
+};
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden&&config&&unlocked)lock()
+});
+
+window.addEventListener("pageshow",e=>{
+if(e.persisted&&config)lock()
+});
+
+if(config)lock();
+})();
 </script>
+
 </body>
 </html>
